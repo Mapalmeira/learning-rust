@@ -3,9 +3,6 @@
 //! Replace each `todo!()` with a working implementation.
 //! Run the tests of this module with `cargo test -p basics`.
 
-// Delete the next line once the exercises are solved, so the compiler can report unused code again.
-#![allow(unused_variables, unused_imports, dead_code)]
-
 /// Exercise 1. Converts degrees Celsius to degrees Fahrenheit.
 ///
 /// The formula is `f = c * 9 / 5 + 32`, so `100.0` becomes `212.0`.
