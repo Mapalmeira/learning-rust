@@ -94,7 +94,7 @@ To sort by several criteria, chain them with `Ordering::then_with`. Floats have 
 
 ## Exercises
 
-Open [`src/lib.rs`](src/lib.rs) and run `cargo test -p collections`.
+Each exercise has its own file in [`src/`](src/), named `exNN_<name>.rs`, with its tests at the bottom. Run them all with `cargo test -p collections`, or one exercise with a filter such as `cargo test -p collections ex02`.
 
 1. `word_count` fills a `HashMap` with the `entry` API.
 2. `squares_of_evens` is a `filter`, `map` and `collect` chain.
@@ -102,6 +102,23 @@ Open [`src/lib.rs`](src/lib.rs) and run `cargo test -p collections`.
 4. `top_n` sorts map entries with a two-level comparison closure.
 5. `is_anagram` combines iterator adapters with sorting. A nested helper function is allowed.
 6. `make_adder` and `apply_twice` practise returning and accepting closures.
+
+### Review exercises
+
+Exercises 7 to 18 practise this lesson again together with ideas from the earlier modules, so that they stay fresh. Each doc comment says which earlier exercise or module it reviews.
+
+- [`ex07_char_frequency.rs`](src/ex07_char_frequency.rs): The `entry` API with `char` keys in a `BTreeMap`.
+- [`ex08_unique_sorted.rs`](src/ex08_unique_sorted.rs): Removes duplicates with a `BTreeSet`.
+- [`ex09_sum_of_odd_squares.rs`](src/ex09_sum_of_odd_squares.rs): An iterator chain that ends in `sum`.
+- [`ex10_running_total.rs`](src/ex10_running_total.rs): A closure that changes captured state.
+- [`ex11_count_where.rs`](src/ex11_count_where.rs): Takes a closure as a predicate.
+- [`ex12_invert.rs`](src/ex12_invert.rs): Turns a borrowed map into a new one.
+- [`ex13_valid_ages.rs`](src/ex13_valid_ages.rs): `filter_map` with module 4's parsing.
+- [`ex14_dot_product.rs`](src/ex14_dot_product.rs): `zip` with an `Option` for mismatched lengths.
+- [`ex15_chunk_sums.rs`](src/ex15_chunk_sums.rs): `chunks` and a nested `sum`.
+- [`ex16_make_counter.rs`](src/ex16_make_counter.rs): Returns an `FnMut` closure that owns its state.
+- [`ex17_compose.rs`](src/ex17_compose.rs): Takes closures and returns a closure.
+- [`ex18_parse_scores.rs`](src/ex18_parse_scores.rs): Collects an iterator of `Result`s into `Result<Vec<_>, _>`.
 
 ## Further reading
 

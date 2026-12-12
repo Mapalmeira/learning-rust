@@ -132,13 +132,28 @@ Operators are traits in `std::ops`. Implementing `Add` gives your type the `+` o
 
 ## Exercises
 
-Open [`src/lib.rs`](src/lib.rs) and run `cargo test -p traits`.
+Each exercise has its own file in [`src/`](src/), named `exNN_<name>.rs`, with its tests at the bottom. Run them all with `cargo test -p traits`, or one exercise with a filter such as `cargo test -p traits ex02`.
 
 1. `largest` is a generic function with two trait bounds.
 2. `Describe` for `Dog` and `Cat` shows default methods and overriding.
 3. `Area` for `Square` and `Circle`, then `total_area`, shows trait objects in a mixed collection.
 4. `Add` and `Mul<f64>` for `Vector2` shows operator overloading.
 5. `Stack<T>` is a generic struct with an `impl<T>` block.
+
+### Review exercises
+
+Exercises 6 to 15 practise this lesson again together with ideas from the earlier modules, so that they stay fresh. Each doc comment says which earlier exercise or module it reviews.
+
+- [`ex06_count_matching.rs`](src/ex06_count_matching.rs): A generic function with a `PartialEq` bound.
+- [`ex07_display_point.rs`](src/ex07_display_point.rs): `Display` and `From` for your own struct.
+- [`ex08_fraction.rs`](src/ex08_fraction.rs): Operator overloading with `Add` and `Mul`, plus module 1's gcd.
+- [`ex09_shape_trait.rs`](src/ex09_shape_trait.rs): Default methods and a generic function with a trait bound.
+- [`ex10_pair.rs`](src/ex10_pair.rs): A generic struct with an `impl` block that only exists for comparable types.
+- [`ex11_countdown.rs`](src/ex11_countdown.rs): Implements `Iterator` and gets all of its adapters for free.
+- [`ex12_sum_all.rs`](src/ex12_sum_all.rs): `Add<Output = T> + Default` bounds, used with a custom type.
+- [`ex13_temperature_newtypes.rs`](src/ex13_temperature_newtypes.rs): Newtypes and `From`/`Into` conversions.
+- [`ex14_plugins.rs`](src/ex14_plugins.rs): Trait objects in a slice, combined with `fold`.
+- [`ex15_frequencies.rs`](src/ex15_frequencies.rs): A generic `HashMap` key with `Eq + Hash + Clone` bounds.
 
 ## Further reading
 

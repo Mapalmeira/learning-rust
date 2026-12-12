@@ -113,12 +113,25 @@ When an error message suggests `'static`, think twice. It is rarely the right fi
 
 ## Exercises
 
-Open [`src/lib.rs`](src/lib.rs) and run `cargo test -p lifetimes`.
+Each exercise has its own file in [`src/`](src/), named `exNN_<name>.rs`, with its tests at the bottom. Run them all with `cargo test -p lifetimes`, or one exercise with a filter such as `cargo test -p lifetimes ex02`.
 
 1. `longest` needs one lifetime parameter, as in the lesson.
 2. `longest_line` returns a slice of its only input, so elision applies.
 3. `Parser` is a struct that holds a slice. Its `next_token` method must return a token that outlives the parser. This is the hardest exercise of the module, and the test `token_outlives_the_parser` checks exactly that.
 4. `words_starting_with` has two reference inputs, but only one of them lives on in the result.
+
+### Review exercises
+
+Exercises 5 to 12 practise this lesson again together with ideas from the earlier modules, so that they stay fresh. Each doc comment says which earlier exercise or module it reviews.
+
+- [`ex05_first_sentence.rs`](src/ex05_first_sentence.rs): Elision with one input reference.
+- [`ex06_longest_of.rs`](src/ex06_longest_of.rs): A slice of references whose result outlives the slice.
+- [`ex07_parse_config.rs`](src/ex07_parse_config.rs): A struct that borrows from the parsed text.
+- [`ex08_split_pair.rs`](src/ex08_split_pair.rs): A tuple of slices tied to one lifetime.
+- [`ex09_fields.rs`](src/ex09_fields.rs): An `Iterator` that yields slices with the text's lifetime.
+- [`ex10_common_prefix.rs`](src/ex10_common_prefix.rs): A result tied to only one of two inputs.
+- [`ex11_count_words.rs`](src/ex11_count_words.rs): A `HashMap` with borrowed `&str` keys.
+- [`ex12_max_by_score.rs`](src/ex12_max_by_score.rs): A lifetime together with a generic type and a closure.
 
 ## Further reading
 

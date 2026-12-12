@@ -27,7 +27,8 @@ Plan about two to three hours per module. Modules 2, 7 and 8 take the longest, b
 ## How to work through a module
 
 1. Read the module's `LESSON.md` in full. Type the examples and change them to see what the compiler says.
-2. Open `src/lib.rs` of the module. Every exercise is a function (or an `impl` block) whose body is `todo!()`, with a doc comment that states the task.
+2. Open the module's `src/` directory. Every exercise has its own file, `exNN_<name>.rs`: a function (or an `impl` block) whose body is `todo!()`, a doc comment that states the task, and the tests at the bottom.
+   The first exercises of each module cover its lesson. The rest are review exercises: they practise the lesson again together with ideas from earlier modules, so that those stay fresh.
 3. Replace `todo!()` with your code. Run the module's tests from the repository root:
 
    ```bash
@@ -35,15 +36,16 @@ Plan about two to three hours per module. Modules 2, 7 and 8 take the longest, b
    ```
 
    The `-p` flag takes the package name, which is the lesson's title in lower case with underscores. The table below lists them.
-4. Run a single test while you debug it:
+4. Run a single exercise, or a single test, while you debug it. The filter matches any part of the test's path, which starts with the file name:
 
    ```bash
+   cargo test -p basics ex05
    cargo test -p basics collatz_of_six
    ```
 5. Read each compiler error from the top. Rust's messages usually name the problem, point to the line and suggest a fix.
 6. Format your code with `cargo fmt` before moving on.
 
-The tests of every module start red, because the exercises are unsolved. `cargo test` at the repository root runs all modules and shows all of them red until you finish the ,course so always pass `-p`.
+The tests of every module start red, because the exercises are unsolved. `cargo test` at the repository root runs all modules and shows all of them red until you finish the course, so always pass `-p`.
 
 | Module | Package name |
 |--------|--------------|
@@ -69,5 +71,6 @@ The official book, [The Rust Programming Language](https://doc.rust-lang.org/boo
 
 ## Repository layout
 
-Each directory under `modules/` is a Cargo package that holds a `LESSON.md` and a `src/` directory with the exercises and their tests.
+Each directory under `modules/` is a Cargo package that holds a `LESSON.md` and a `src/` directory with one file per exercise, each with its own tests. The module's `lib.rs` only declares those files.
+The capstone keeps its project in `command.rs` and `store.rs`, and puts its review exercises in `src/practice/`.
 The root `Cargo.toml` joins them in one workspace, so all packages share one `target/` directory and one toolchain.

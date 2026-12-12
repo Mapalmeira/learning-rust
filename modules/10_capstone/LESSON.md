@@ -86,6 +86,23 @@ Run `cargo test -p capstone`. The exercises are spread over two files. Do them i
 5. Implement `Store::run_line`, which ties parsing and execution together.
 6. Implement `Store::run_script`, which runs many lines.
 
+### Review exercises
+
+The directory [`src/practice/`](src/practice/) holds exercises 7 to 18, one per file. Each one mixes ideas from several modules around the theme of this project. They do not depend on `command` or `store`, so you can do them before or after the project. Run them with `cargo test -p capstone practice`, or one at a time with a filter such as `cargo test -p capstone ex11`.
+
+- [`ex07_parse_duration.rs`](src/practice/ex07_parse_duration.rs): A character-by-character parser with an error enum and `Display`.
+- [`ex08_inventory.rs`](src/practice/ex08_inventory.rs): A `BTreeMap`-backed struct whose methods return `Result`s with explanations.
+- [`ex09_recent_list.rs`](src/practice/ex09_recent_list.rs): A bounded most-recently-used list on a `VecDeque`.
+- [`ex10_tokenize.rs`](src/practice/ex10_tokenize.rs): A lexer that produces an enum per token, using `peekable`.
+- [`ex11_eval_rpn.rs`](src/practice/ex11_eval_rpn.rs): Module 3's stack machine again, with the error handling of module 4.
+- [`ex12_storage_trait.rs`](src/practice/ex12_storage_trait.rs): A trait with a default method and a generic wrapper struct.
+- [`ex13_keys_with_prefix.rs`](src/practice/ex13_keys_with_prefix.rs): Borrowed keys from a `BTreeMap` range, with lifetimes.
+- [`ex14_undo_store.rs`](src/practice/ex14_undo_store.rs): A store with an undo history kept in a `Vec`.
+- [`ex15_shared_store.rs`](src/practice/ex15_shared_store.rs): A store shared by handles through `Rc<RefCell<_>>`.
+- [`ex16_thread_safe_store.rs`](src/practice/ex16_thread_safe_store.rs): The same idea with `Arc<Mutex<_>>`, used from many threads.
+- [`ex17_parse_table.rs`](src/practice/ex17_parse_table.rs): Line-numbered parse errors, with slice patterns.
+- [`ex18_histogram.rs`](src/practice/ex18_histogram.rs): `Display` for a bar chart, with padded formatting.
+
 When all tests pass, try the real program:
 
 ```bash
