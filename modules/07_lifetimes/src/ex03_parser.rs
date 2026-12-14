@@ -24,7 +24,7 @@ mod tests {
     #[test]
     fn parser_yields_tokens_in_order() {
         let mut parser = Parser::new("  let x  =  5 ");
-        let tokens: Vec<_> = std::iter::from_fn(|| parser.next_token()).collect();
+        let tokens: Vec<_> = std::iter::from_fn(|| parser.next_token()).take(100).collect();
         assert_eq!(tokens, vec!["let", "x", "=", "5"]);
     }
 
@@ -49,5 +49,65 @@ mod tests {
             token = parser.next_token();
         }
         assert_eq!(token, Some("first"));
+    }
+
+    #[test]
+    fn parser_of_empty_text_yields_nothing() {
+        assert_eq!(Parser::new("").next_token(), None);
+    }
+
+    #[test]
+    fn parser_yields_a_single_token() {
+        let mut parser = Parser::new("solo");
+        assert_eq!((parser.next_token(), parser.next_token()), (Some("solo"), None));
+    }
+
+    #[test]
+    fn parser_splits_on_tabs_and_newlines() {
+        let mut parser = Parser::new("a\tb\nc\r\nd");
+        let tokens: Vec<_> = std::iter::from_fn(|| parser.next_token()).take(100).collect();
+        assert_eq!(tokens, vec!["a", "b", "c", "d"]);
+    }
+
+    #[test]
+    fn parser_treats_repeated_whitespace_as_one_separator() {
+        let mut parser = Parser::new("a \t\n  b");
+        let tokens: Vec<_> = std::iter::from_fn(|| parser.next_token()).take(100).collect();
+        assert_eq!(tokens, vec!["a", "b"]);
+    }
+
+    #[test]
+    fn parser_ignores_trailing_whitespace() {
+        let mut parser = Parser::new("a   ");
+        assert_eq!((parser.next_token(), parser.next_token()), (Some("a"), None));
+    }
+
+    #[test]
+    fn parser_yields_multibyte_tokens_whole() {
+        let mut parser = Parser::new("é → 🦀x naïve");
+        let tokens: Vec<_> = std::iter::from_fn(|| parser.next_token()).take(100).collect();
+        assert_eq!(tokens, vec!["é", "→", "🦀x", "naïve"]);
+    }
+
+    #[test]
+    fn parser_tokens_are_slices_of_the_input() {
+        let text = String::from("  ab cd");
+        let mut parser = Parser::new(&text);
+        let first = parser.next_token().unwrap();
+        let second = parser.next_token().unwrap();
+        let base = text.as_ptr() as usize;
+        assert_eq!(first.as_ptr() as usize, base + 2);
+        assert_eq!(second.as_ptr() as usize, base + 5);
+    }
+
+    #[test]
+    fn all_tokens_outlive_the_parser() {
+        let text = String::from("one two three");
+        let tokens: Vec<&str>;
+        {
+            let mut parser = Parser::new(&text);
+            tokens = std::iter::from_fn(|| parser.next_token()).take(100).collect();
+        }
+        assert_eq!(tokens, vec!["one", "two", "three"]);
     }
 }

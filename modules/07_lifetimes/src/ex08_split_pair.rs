@@ -24,4 +24,72 @@ mod tests {
     fn split_without_separator() {
         assert_eq!(split_pair("abc", ':'), None);
     }
+
+    #[test]
+    fn separator_at_the_start_gives_an_empty_first_part() {
+        assert_eq!(split_pair(":abc", ':'), Some(("", "abc")));
+    }
+
+    #[test]
+    fn separator_at_the_end_gives_an_empty_second_part() {
+        assert_eq!(split_pair("abc:", ':'), Some(("abc", "")));
+    }
+
+    #[test]
+    fn text_that_is_only_the_separator() {
+        assert_eq!(split_pair(":", ':'), Some(("", "")));
+    }
+
+    #[test]
+    fn repeated_separators_split_at_the_first_only() {
+        assert_eq!(split_pair("a::b", ':'), Some(("a", ":b")));
+        assert_eq!(split_pair("::", ':'), Some(("", ":")));
+    }
+
+    #[test]
+    fn empty_text_has_no_separator() {
+        assert_eq!(split_pair("", ':'), None);
+    }
+
+    #[test]
+    fn multibyte_separator_at_the_start_and_end() {
+        assert_eq!(split_pair("→x", '→'), Some(("", "x")));
+        assert_eq!(split_pair("x→", '→'), Some(("x", "")));
+        assert_eq!(split_pair("→", '→'), Some(("", "")));
+    }
+
+    #[test]
+    fn multibyte_text_around_an_ascii_separator() {
+        assert_eq!(split_pair("é→ü:ñ🦀:z", ':'), Some(("é→ü", "ñ🦀:z")));
+    }
+
+    #[test]
+    fn four_byte_separator() {
+        assert_eq!(split_pair("a🦀b🦀c", '🦀'), Some(("a", "b🦀c")));
+    }
+
+    #[test]
+    fn multibyte_separator_repeated() {
+        assert_eq!(split_pair("a→→b", '→'), Some(("a", "→b")));
+    }
+
+    #[test]
+    fn a_similar_character_is_not_the_separator() {
+        assert_eq!(split_pair("a←b", '→'), None);
+        assert_eq!(split_pair("e é", 'è'), None);
+    }
+
+    #[test]
+    fn parts_are_slices_of_the_text() {
+        let text = String::from("é→b");
+        let (left, right) = split_pair(&text, '→').unwrap();
+        let base = text.as_ptr() as usize;
+        assert_eq!(left.as_ptr() as usize, base);
+        assert_eq!(right.as_ptr() as usize, base + 5);
+    }
+
+    #[test]
+    fn whitespace_is_not_trimmed() {
+        assert_eq!(split_pair(" a : b ", ':'), Some((" a ", " b ")));
+    }
 }

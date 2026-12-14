@@ -34,4 +34,66 @@ mod tests {
         }
         assert_eq!(sentence, "One.");
     }
+
+    #[test]
+    fn exclamation_marks_end_sentences() {
+        assert_eq!(first_sentence("Stop! Now."), "Stop!");
+    }
+
+    #[test]
+    fn the_first_mark_wins_over_later_ones() {
+        assert_eq!(first_sentence("Really? Yes. Ok!"), "Really?");
+        assert_eq!(first_sentence("Ok! Yes. Really?"), "Ok!");
+        assert_eq!(first_sentence("Yes. Ok! Really?"), "Yes.");
+    }
+
+    #[test]
+    fn repeated_marks_end_at_the_first_one() {
+        assert_eq!(first_sentence("Wow!! Next."), "Wow!");
+    }
+
+    #[test]
+    fn a_text_that_is_only_a_mark() {
+        assert_eq!(first_sentence("?"), "?");
+        assert_eq!(first_sentence("  . rest"), ".");
+    }
+
+    #[test]
+    fn empty_text_has_an_empty_sentence() {
+        assert_eq!(first_sentence(""), "");
+    }
+
+    #[test]
+    fn whitespace_only_text_has_an_empty_sentence() {
+        assert_eq!(first_sentence("    "), "");
+    }
+
+    #[test]
+    fn a_mark_at_the_very_end_is_included() {
+        assert_eq!(first_sentence("The end."), "The end.");
+    }
+
+    #[test]
+    fn text_without_mark_keeps_trailing_spaces() {
+        assert_eq!(first_sentence("  open  "), "open  ");
+    }
+
+    #[test]
+    fn all_leading_spaces_are_dropped() {
+        assert_eq!(first_sentence("      Hello."), "Hello.");
+    }
+
+    #[test]
+    fn multibyte_text_before_the_mark() {
+        assert_eq!(first_sentence("Ça → là é 🦀? Oui."), "Ça → là é 🦀?");
+        assert_eq!(first_sentence("  🦀 sans fin"), "🦀 sans fin");
+    }
+
+    #[test]
+    fn sentence_is_a_slice_of_the_text() {
+        let text = String::from("   Hi. There.");
+        let sentence = first_sentence(&text);
+        assert_eq!(sentence.as_ptr() as usize, text.as_ptr() as usize + 3);
+        assert_eq!(sentence.len(), 3);
+    }
 }

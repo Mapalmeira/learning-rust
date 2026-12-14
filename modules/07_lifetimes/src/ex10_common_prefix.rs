@@ -38,4 +38,70 @@ mod tests {
         };
         assert_eq!(prefix, "prefix-");
     }
+
+    #[test]
+    fn identical_strings_share_everything() {
+        assert_eq!(common_prefix("same", "same"), "same");
+    }
+
+    #[test]
+    fn empty_strings_have_an_empty_prefix() {
+        assert_eq!(common_prefix("", "abc"), "");
+        assert_eq!(common_prefix("abc", ""), "");
+        assert_eq!(common_prefix("", ""), "");
+    }
+
+    #[test]
+    fn the_prefix_may_be_a_single_character() {
+        assert_eq!(common_prefix("abc", "axy"), "a");
+    }
+
+    #[test]
+    fn only_the_leading_run_counts() {
+        assert_eq!(common_prefix("abXcd", "abYcd"), "ab");
+    }
+
+    #[test]
+    fn comparison_is_case_sensitive() {
+        assert_eq!(common_prefix("Rust", "rust"), "");
+    }
+
+    #[test]
+    fn characters_with_the_same_first_byte_are_different() {
+        // 'é' is C3 A9 and 'è' is C3 A8.
+        assert_eq!(common_prefix("éa", "èa"), "");
+        assert_eq!(common_prefix("aé", "aè"), "a");
+    }
+
+    #[test]
+    fn a_shared_multibyte_prefix_is_kept_whole() {
+        assert_eq!(common_prefix("→→x", "→→y"), "→→");
+        assert_eq!(common_prefix("🦀🦀", "🦀🦀🦀"), "🦀🦀");
+    }
+
+    #[test]
+    fn a_multibyte_character_against_ascii() {
+        assert_eq!(common_prefix("é", "e"), "");
+        assert_eq!(common_prefix("e", "é"), "");
+    }
+
+    #[test]
+    fn a_combining_accent_is_a_separate_character() {
+        assert_eq!(common_prefix("e\u{301}x", "ey"), "e");
+    }
+
+    #[test]
+    fn the_prefix_is_a_slice_of_the_first_text() {
+        let a = String::from("héllo");
+        let b = String::from("hélium");
+        let prefix = common_prefix(&a, &b);
+        assert_eq!(prefix, "hél");
+        assert_eq!(prefix.as_ptr(), a.as_ptr());
+    }
+
+    #[test]
+    fn the_prefix_is_the_whole_first_text_when_it_is_a_prefix_of_the_second() {
+        let a = "ab";
+        assert!(std::ptr::eq(common_prefix(a, "abc"), a));
+    }
 }
