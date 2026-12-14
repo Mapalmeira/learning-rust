@@ -1,4 +1,4 @@
-/// An arithmetic expression tree. The children are boxed because the enum is recursive.
+/// An arithmetic expression tree.
 #[derive(Debug, Clone, PartialEq)]
 pub enum Expr {
     Num(i64),
@@ -10,7 +10,6 @@ pub enum Expr {
 
 /// Exercise 5a. Evaluates `expr`, or returns `None` when it divides by zero anywhere.
 ///
-/// Review of module 3: a recursive `match` on the enum, with `?` on `Option` to give up early.
 /// Division truncates towards zero, like `/` on integers.
 pub fn eval(expr: &Expr) -> Option<i64> {
     todo!()

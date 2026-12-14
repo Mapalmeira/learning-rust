@@ -35,9 +35,6 @@ impl Plugin for AddN {
 }
 
 /// Exercise 14c. Runs `value` through every plugin in order and returns the result.
-///
-/// Review of exercise 3: a slice of trait objects holds plugins of different types.
-/// Review of module 5: `fold` passes the running value from one plugin to the next.
 pub fn run_plugins(plugins: &[Box<dyn Plugin>], value: i64) -> i64 {
     todo!()
 }

@@ -14,12 +14,9 @@ impl<'a> Guard<'a> {
 }
 
 /// Exercise 3. Pushes `"dropped <name>"` onto the log when the guard goes out of scope.
-///
-/// Rust calls `drop` automatically, in the reverse order of creation.
-/// This is the same idea as C++ destructors or Python's `with` blocks, without any explicit call.
 impl Drop for Guard<'_> {
     fn drop(&mut self) {
-        // Record the drop in the log here. A `todo!()` would panic inside `drop`, so this body stays empty.
+        // A `todo!()` here would panic inside `drop`, so this body starts empty.
     }
 }
 

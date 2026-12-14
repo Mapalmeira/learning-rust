@@ -5,9 +5,7 @@ use std::thread;
 /// Exercise 10. Counts the letters of all `texts` in lower case, one thread per text,
 /// with every thread updating one shared `BTreeMap<char, usize>`.
 ///
-/// Exercise 4 merged per-thread maps sent over a channel; this time the map is shared behind
-/// `Arc<Mutex<...>>`. Count each text into a local map first and lock only once to merge it:
-/// locking for every single letter would make the threads wait on each other.
+/// Each thread locks the shared map once, not once per letter.
 pub fn shared_frequency(texts: Vec<String>) -> BTreeMap<char, usize> {
     todo!()
 }

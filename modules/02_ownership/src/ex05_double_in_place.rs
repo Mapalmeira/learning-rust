@@ -1,6 +1,4 @@
 /// Exercise 5. Doubles every number in `numbers`, in place.
-///
-/// A `&mut [i32]` is a mutable slice: it works for arrays and for vectors alike.
 pub fn double_in_place(numbers: &mut [i32]) {
     todo!()
 }

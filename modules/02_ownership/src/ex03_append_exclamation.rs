@@ -1,6 +1,4 @@
 /// Exercise 3. Appends `!` to the end of `text`, changing the caller's string.
-///
-/// A `&mut String` lets the function modify the string without taking ownership.
 pub fn append_exclamation(text: &mut String) {
     todo!()
 }

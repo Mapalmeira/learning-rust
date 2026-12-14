@@ -8,8 +8,6 @@ pub struct Point {
 }
 
 /// Exercise 7a. Prints a point as `(x, y)`, for example `(3, -4)`.
-///
-/// Review of module 4: `Display` is a trait like any other; implementing it also gives `to_string()`.
 impl fmt::Display for Point {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         todo!()
@@ -24,9 +22,6 @@ impl From<(i32, i32)> for Point {
 }
 
 /// Exercise 7c. Prints a list of points as `[(1, 2), (3, 4)]`.
-///
-/// Because `Point` implements `Display`, a generic helper could print any list; here,
-/// map each point to its text with `to_string`, collect into a `Vec<String>` and `join` with `", "`.
 pub fn format_points(points: &[Point]) -> String {
     todo!()
 }

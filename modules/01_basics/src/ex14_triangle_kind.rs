@@ -2,7 +2,7 @@
 ///
 /// Returns `"invalid"` when a side is 0 or when one side is at least as long as the other two together.
 /// Otherwise it returns `"equilateral"` (three equal sides), `"isosceles"` (exactly two) or `"scalene"` (none).
-/// Review of exercise 4: `a + b` overflows a `u32` for long sides, so add in a `u64`.
+/// The sides may be as long as `u32::MAX`.
 pub fn triangle_kind(a: u32, b: u32, c: u32) -> String {
     todo!()
 }

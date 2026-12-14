@@ -22,8 +22,7 @@ impl fmt::Display for RpnError {
 
 /// Exercise 11b. Evaluates an expression in reverse Polish notation, such as `"3 4 + 2 *"` (which is 14).
 ///
-/// Review of module 3, exercise 5 (the stack machine) with the errors of module 4: numbers are pushed,
-/// and each operator pops two numbers `a` and `b` (`b` was on top) and pushes `a op b`.
+/// Each operator takes the two most recent numbers `a` and `b` (`b` is the latest) and gives `a op b`.
 /// Tokens are separated by whitespace. Numbers may be negative, such as `-3`.
 pub fn eval_rpn(text: &str) -> Result<i64, RpnError> {
     todo!()

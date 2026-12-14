@@ -37,7 +37,6 @@ impl Shape for Rect {
 /// Exercise 9b. A triangle with sides `a`, `b`, `c` keeps the default label.
 ///
 /// Its area follows Heron's formula: with `s = (a + b + c) / 2`, the area is `sqrt(s(s-a)(s-b)(s-c))`.
-/// `f64::sqrt` computes the square root.
 impl Shape for Triangle {
     fn area(&self) -> f64 {
         todo!()
@@ -49,9 +48,6 @@ impl Shape for Triangle {
 }
 
 /// Exercise 9c. Describes any shape as `<label>: area <area>, perimeter <perimeter>`, with two decimals.
-///
-/// A generic function with a trait bound: the compiler writes one copy per shape type (static dispatch),
-/// unlike `Box<dyn Area>` in exercise 3. `{:.2}` prints a float with two decimals.
 pub fn summary<S: Shape>(shape: &S) -> String {
     todo!()
 }

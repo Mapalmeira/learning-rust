@@ -3,9 +3,8 @@ use std::thread;
 
 /// Exercise 3. Squares every input in a worker thread and returns the results in the same order.
 ///
-/// The main thread sends the inputs through one channel; the worker receives them,
-/// and sends each square back through a second channel. A receiver stops waiting once
-/// every sender is dropped, so drop the main thread's sender after sending the last input.
+/// The main thread sends the inputs to the worker through a channel,
+/// and the worker sends the squares back through another one.
 pub fn square_pipeline(inputs: Vec<i32>) -> Vec<i32> {
     todo!()
 }

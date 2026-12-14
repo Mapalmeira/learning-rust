@@ -10,8 +10,6 @@ pub enum DivideError {
 }
 
 /// Exercise 7a. Divides `a` by `b`, reporting why the division is impossible.
-///
-/// Check the two cases yourself, or look at `i32::checked_div`, which returns `None` for both.
 pub fn checked_divide(a: i32, b: i32) -> Result<i32, DivideError> {
     todo!()
 }

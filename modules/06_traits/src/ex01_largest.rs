@@ -1,6 +1,4 @@
 /// Exercise 1. Returns the largest element of `items`, or `None` when `items` is empty.
-///
-/// The bounds say what `T` must support: `PartialOrd` for `>` and `Copy` to return an element by value.
 pub fn largest<T: PartialOrd + Copy>(items: &[T]) -> Option<T> {
     todo!()
 }

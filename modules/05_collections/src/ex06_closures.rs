@@ -1,6 +1,4 @@
 /// Exercise 6a. Returns a closure that adds `amount` to its argument.
-///
-/// The closure captures `amount`. Because it is returned, it must take ownership of it with `move`.
 pub fn make_adder(amount: i32) -> impl Fn(i32) -> i32 {
     move |x| todo!()
 }

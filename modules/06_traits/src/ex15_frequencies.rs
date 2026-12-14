@@ -2,9 +2,6 @@ use std::collections::HashMap;
 use std::hash::Hash;
 
 /// Exercise 15. Counts how often each distinct element occurs in `items`.
-///
-/// Review of module 5, exercise 1, for any element type. To be a `HashMap` key, `T` must be
-/// `Eq + Hash`; `Clone` is needed because the map owns its keys while `items` is only borrowed.
 pub fn frequencies<T: Eq + Hash + Clone>(items: &[T]) -> HashMap<T, usize> {
     todo!()
 }

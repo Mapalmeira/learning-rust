@@ -1,6 +1,4 @@
 /// Exercise 4. Takes ownership of `text` and returns it in upper case.
-///
-/// After the call the caller can no longer use the string it passed in: it was moved.
 pub fn shout(text: String) -> String {
     todo!()
 }

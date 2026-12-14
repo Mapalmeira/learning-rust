@@ -3,9 +3,8 @@ use std::thread;
 /// Exercise 6. Finds the largest number of `numbers` using `workers` scoped threads,
 /// or returns `None` when `numbers` is empty.
 ///
-/// Split the slice into at most `workers` chunks with `chunks`, find each chunk's maximum in its own thread,
-/// then take the maximum of the partial results. `thread::scope` lets the threads borrow the chunks
-/// directly: no `to_vec` and no `Arc` are needed. Review of module 3: the result is an `Option`.
+/// Split the slice into at most `workers` chunks, one thread per chunk, and take the maximum of the partial results.
+/// The threads borrow the data directly: no copies and no `Arc`.
 ///
 /// # Panics
 /// Panics when `workers` is 0, with a message that contains `at least one worker`.

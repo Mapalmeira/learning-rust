@@ -17,10 +17,7 @@ pub struct Color {
 
 /// Exercise 10. Parses a colour written as `#rrggbb`, for example `"#ff8800"`.
 ///
-/// Review of modules 2 and 3: check the shape first, then slice the text into three pairs
-/// (`&digits[0..2]` and so on) and build a `Color` struct.
-/// `u8::from_str_radix(pair, 16)` parses one pair. Beware: slicing in the middle of a multibyte
-/// character panics, so check that the text `is_ascii()` before slicing.
+/// A text that contains non-ASCII characters is a format error, and must never cause a panic.
 pub fn parse_hex_color(text: &str) -> Result<Color, ColorError> {
     todo!()
 }

@@ -1,8 +1,6 @@
 /// Exercise 5. Returns the first sentence of `text`: everything up to and including the first `.`, `!` or `?`.
 ///
 /// When there is no such mark, the whole text is the sentence. Leading spaces are not part of it.
-/// One input reference and one output reference: the elision rules tie them together, no annotation needed.
-/// `str::find` accepts a closure or an array of characters as the pattern.
 pub fn first_sentence(text: &str) -> &str {
     todo!()
 }

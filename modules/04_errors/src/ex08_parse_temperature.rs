@@ -10,9 +10,7 @@ pub enum TemperatureError {
 /// Exercise 8. Parses a temperature such as `"21.5C"` or `"-40F"` and returns it in degrees Celsius.
 ///
 /// The unit is the last character, upper or lower case. Surrounding spaces are ignored.
-/// Review of module 1: Fahrenheit converts with `c = (f - 32) * 5 / 9`.
-/// `str::strip_suffix` removes a suffix and returns `None` when it is not there.
-/// `parse::<f64>()` fails with a `ParseFloatError`; turn it into `BadNumber` with `map_err`.
+/// A Fahrenheit temperature converts with `c = (f - 32) * 5 / 9`.
 pub fn parse_temperature(text: &str) -> Result<f64, TemperatureError> {
     todo!()
 }

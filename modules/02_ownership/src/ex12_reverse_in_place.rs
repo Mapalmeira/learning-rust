@@ -1,7 +1,6 @@
 /// Exercise 12. Reverses the order of `numbers`, in place.
 ///
-/// Review of exercise 6: swap the first and the last element, then the second and the second-to-last,
-/// and so on until the middle. Write the loop yourself instead of calling `reverse`.
+/// Do not call `reverse`: write the algorithm yourself.
 pub fn reverse_in_place(numbers: &mut [i32]) {
     todo!()
 }

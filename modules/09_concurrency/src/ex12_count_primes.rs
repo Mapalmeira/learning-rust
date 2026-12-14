@@ -2,10 +2,7 @@ use std::thread;
 
 /// Exercise 12. Counts the primes below `limit` using `workers` scoped threads.
 ///
-/// Review of module 1, exercise 4: write a private `is_prime` helper in this file.
-/// Give each worker every `workers`-th number (worker `w` checks `w, w + workers, w + 2 * workers, ...`):
-/// `(w..limit).step_by(workers)` builds that range. Small numbers are cheap and large ones expensive,
-/// so this spreads the work more evenly than contiguous chunks.
+/// Give each worker every `workers`-th number: worker `w` checks `w, w + workers, w + 2 * workers, ...`.
 ///
 /// # Panics
 /// Panics when `workers` is 0, with a message that contains `at least one worker`.

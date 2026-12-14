@@ -1,8 +1,6 @@
 use std::collections::VecDeque;
 
 /// The most recently used keys, most recent first, holding at most `capacity` of them.
-///
-/// A `VecDeque` is a vector that grows and shrinks cheaply at both ends.
 #[derive(Debug)]
 pub struct RecentList {
     capacity: usize,
@@ -17,9 +15,6 @@ impl RecentList {
 
     /// Exercise 9b. Marks `key` as used now: it moves to the front, and appears only once.
     /// When the list grows past its capacity, the least recently used key at the back is dropped.
-    ///
-    /// Review of module 5: `iter().position` finds an existing key, and `remove`, `push_front`
-    /// and `pop_back` do the rest.
     pub fn touch(&mut self, key: &str) {
         todo!()
     }

@@ -1,7 +1,6 @@
 /// Exercise 10. Returns the longest common prefix of `a` and `b`, as a slice of `a`.
 ///
-/// The result borrows only from `a`, so only `a` needs the lifetime `'a`; `b` is free to be a short-lived value.
-/// Compare characters, not bytes: walk `a.char_indices()` together with `b.chars()` and stop at the first difference.
+/// Characters are compared, not bytes. The result must stay valid after `b` is gone.
 pub fn common_prefix<'a>(a: &'a str, b: &str) -> &'a str {
     todo!()
 }

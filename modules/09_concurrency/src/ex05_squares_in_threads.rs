@@ -2,9 +2,7 @@ use std::thread;
 
 /// Exercise 5. Computes `0², 1², ..., (n-1)²`, each square in its own thread, and returns them in order.
 ///
-/// Spawn all threads first and keep their handles in a `Vec`, then join them in order:
-/// joining right after each spawn would run the threads one after another.
-/// Each closure needs its own copy of the loop variable, which `move` gives it.
+/// All the threads must run at the same time: no thread is joined before the last one has been started.
 pub fn squares_in_threads(n: u64) -> Vec<u64> {
     todo!()
 }

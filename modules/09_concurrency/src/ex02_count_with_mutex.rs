@@ -4,8 +4,7 @@ use std::thread;
 /// Exercise 2. Starts `threads` threads that each add 1 to one shared counter `increments` times.
 /// Returns the final value, which must be `threads * increments`.
 ///
-/// Share the counter with `Arc<Mutex<usize>>`: `Arc` lets several threads own it,
-/// and `Mutex` lets only one of them change it at a time. Call `lock().unwrap()` to get access.
+/// Share the counter with `Arc<Mutex<usize>>`.
 pub fn count_with_mutex(threads: usize, increments: usize) -> usize {
     todo!()
 }

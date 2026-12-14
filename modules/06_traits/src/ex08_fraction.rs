@@ -9,10 +9,7 @@ pub struct Fraction {
 }
 
 impl Fraction {
-    /// Exercise 8a. Creates the fraction `numerator / denominator` in lowest terms.
-    ///
-    /// Divide both parts by their greatest common divisor (review of module 1, exercise 8),
-    /// and move the sign to the numerator: `Fraction::new(2, -4)` is `-1/2`.
+    /// Exercise 8a. Creates the fraction `numerator / denominator`; `Fraction::new(2, -4)` is `-1/2`.
     ///
     /// # Panics
     /// Panics when `denominator` is 0, with a message that contains `zero denominator`.
@@ -21,7 +18,7 @@ impl Fraction {
     }
 }
 
-/// Exercise 8b. `a + b` adds two fractions: `a/b + c/d = (a*d + c*b) / (b*d)`, reduced by `new`.
+/// Exercise 8b. `a + b` adds two fractions. The result is in lowest terms.
 impl Add for Fraction {
     type Output = Fraction;
 
@@ -30,7 +27,7 @@ impl Add for Fraction {
     }
 }
 
-/// Exercise 8c. `a * b` multiplies two fractions.
+/// Exercise 8c. `a * b` multiplies two fractions. The result is in lowest terms.
 impl Mul for Fraction {
     type Output = Fraction;
 

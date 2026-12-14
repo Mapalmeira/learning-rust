@@ -16,7 +16,6 @@ pub fn parse_direction(c: char) -> Option<Direction> {
 ///
 /// North adds 1 to `y`, south subtracts 1, east adds 1 to `x` and west subtracts 1.
 /// Returns `None` when the path contains a character that is not a direction.
-/// Use `parse_direction(c)?` inside the loop, as in exercise 5.
 pub fn walk(path: &str) -> Option<(i32, i32)> {
     todo!()
 }

@@ -29,9 +29,6 @@ impl Storage for MemoryStorage {
 }
 
 /// Wraps any storage and records every `set` as `"set <key>"`, in order.
-///
-/// Review of module 6: a generic struct over a trait. `LoggingStorage<MemoryStorage>` is a concrete type
-/// checked at compile time, with no `Box` and no dynamic dispatch.
 #[derive(Debug, Default)]
 pub struct LoggingStorage<S: Storage> {
     inner: S,

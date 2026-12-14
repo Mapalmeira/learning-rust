@@ -10,7 +10,6 @@ pub enum KeyValueError {
 /// Exercise 12. Splits a line such as `"name = Ada"` into its trimmed key and value.
 ///
 /// Only the first `=` separates; the value may contain more of them. The value may be empty.
-/// Review of module 2: the key and the value are slices of `line`, not new strings.
 pub fn parse_key_value(line: &str) -> Result<(&str, &str), KeyValueError> {
     todo!()
 }

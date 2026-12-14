@@ -1,4 +1,4 @@
-/// Exercise 6. Swaps the first and the last element oxf `numbers`.
+/// Exercise 6. Swaps the first and the last element of `numbers`.
 ///
 /// Slices with fewer than two elements stay unchanged.
 pub fn swap_ends(numbers: &mut [i32]) {

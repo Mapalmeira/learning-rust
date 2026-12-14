@@ -8,8 +8,7 @@ pub struct Setting<'a> {
 /// Exercise 7. Parses a configuration text with one `key = value` setting per line.
 ///
 /// Keys and values are trimmed. Blank lines, lines starting with `#` and lines without `=` are skipped.
-/// Review of module 4 (`split_once`) and module 5 (`filter_map`). The settings borrow from `text`,
-/// so no string is copied and the result cannot outlive `text`.
+/// No string is copied: the settings borrow from `text`.
 pub fn parse_config<'a>(text: &'a str) -> Vec<Setting<'a>> {
     todo!()
 }

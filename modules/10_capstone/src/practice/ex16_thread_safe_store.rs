@@ -1,8 +1,8 @@
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
 
-/// The multi-threaded counterpart of `SharedStore` (exercise 15): `Arc` instead of `Rc`,
-/// `Mutex` instead of `RefCell`. Cloning gives another handle that can be moved to another thread.
+/// The multi-threaded counterpart of `SharedStore` (exercise 15).
+/// Cloning gives another handle that can be moved to another thread.
 #[derive(Debug, Clone, Default)]
 pub struct ThreadSafeStore {
     data: Arc<Mutex<HashMap<String, i64>>>,
@@ -21,8 +21,7 @@ impl ThreadSafeStore {
 
     /// Exercise 16c. Adds `amount` to the value under `key` (a missing key counts as 0) and returns the new value.
     ///
-    /// Review of module 9: read and write under one single `lock()`. Locking once to read and again to write
-    /// would let another thread change the value in between, and increments would be lost.
+    /// Increments made by several threads at once must never be lost.
     pub fn increment(&self, key: &str, amount: i64) -> i64 {
         todo!()
     }

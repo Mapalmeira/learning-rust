@@ -1,8 +1,5 @@
 /// Exercise 12. Returns a reference to the element of `items` with the highest score, or `None` when `items` is empty.
 /// On a tie the first such element wins.
-///
-/// Review of modules 5 and 6: a generic function that takes a closure. The result borrows from `items`,
-/// hence `'a` on both. The closure receives `&T` and is only used during the call, so it needs no lifetime.
 pub fn max_by_score<'a, T>(items: &'a [T], score: impl Fn(&T) -> i64) -> Option<&'a T> {
     todo!()
 }

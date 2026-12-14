@@ -1,7 +1,6 @@
 /// Exercise 4. Returns `true` when `n` is a prime number.
 ///
-/// `0` and `1` are not prime. Trial division up to the square root of `n` is enough.
-/// Beware: `d * d` overflows a `u32` for large `n`, so do the arithmetic in a wider type.
+/// `0` and `1` are not prime. The result must be correct for every `u32`, including values close to `u32::MAX`.
 pub fn is_prime(n: u32) -> bool {
     todo!()
 }

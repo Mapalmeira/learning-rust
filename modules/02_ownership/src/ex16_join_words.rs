@@ -1,8 +1,6 @@
 /// Exercise 16. Joins `words` into one `String`, putting `separator` between neighbours.
 ///
 /// `join_words(&["a", "b", "c"], "-")` is `"a-b-c"`; no word gives `""`.
-/// Review: the words are borrowed (`&[&str]`) and the result is a new owned `String`.
-/// Write it with `push_str` first; afterwards, compare with the slice method `join`.
 pub fn join_words(words: &[&str], separator: &str) -> String {
     todo!()
 }

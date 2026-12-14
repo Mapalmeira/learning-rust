@@ -4,8 +4,7 @@ use std::thread;
 /// Exercise 7. Starts `threads` threads; thread `i` pushes the text `"hello from <i>"` onto one shared list.
 /// Returns the list sorted, because the threads finish in any order.
 ///
-/// Review of exercise 2 with a `Vec<String>` instead of a number. After joining all threads, the main
-/// thread is the only owner left: `Arc::try_unwrap` and `Mutex::into_inner` take the list out without cloning.
+/// The list is returned without being cloned.
 pub fn collect_messages(threads: usize) -> Vec<String> {
     todo!()
 }

@@ -9,8 +9,6 @@ pub struct Histogram {
 
 impl Histogram {
     /// Exercise 18a. Builds a histogram of the whitespace-separated words of `text`, in lower case.
-    ///
-    /// Review of module 5, exercise 1, inside an associated function.
     pub fn from_words(text: &str) -> Self {
         todo!()
     }
@@ -24,8 +22,7 @@ impl Histogram {
 /// bird | #
 /// ```
 ///
-/// Review of module 6: `Display` for your own type. `{:<width$}` pads a value on the right to `width` characters,
-/// and `"#".repeat(n)` builds the bar. Measure labels in characters.
+/// Labels are measured in characters.
 impl fmt::Display for Histogram {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         todo!()

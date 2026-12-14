@@ -2,8 +2,7 @@ use crate::PointError;
 
 /// Exercise 5. Parses a point written as `"x,y"`, for example `"3,4"` or `" -1 , 5 "`.
 ///
-/// Return `PointError::Format` when there is no comma. Use `split_once(',')` and the `?` operator.
-/// `Option::ok_or` turns a missing value into an error.
+/// Returns `PointError::Format` when there is no comma.
 pub fn parse_point(text: &str) -> Result<(i32, i32), PointError> {
     todo!()
 }

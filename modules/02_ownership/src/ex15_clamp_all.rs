@@ -1,7 +1,6 @@
 /// Exercise 15. Limits every number of `numbers` to the range `low..=high`, in place.
 ///
 /// Numbers below `low` become `low`, numbers above `high` become `high`, and the others stay.
-/// Review of exercise 5: change the elements through a `&mut [i32]`. `iter_mut` yields `&mut i32`.
 pub fn clamp_all(numbers: &mut [i32], low: i32, high: i32) {
     todo!()
 }

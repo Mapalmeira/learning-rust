@@ -1,6 +1,4 @@
 /// Exercise 3. Divides `a` by `b`, or returns `None` when `b` is zero.
-///
-/// `Option<T>` replaces `null`: the type tells the caller that a value may be missing.
 pub fn safe_divide(a: i32, b: i32) -> Option<i32> {
     todo!()
 }

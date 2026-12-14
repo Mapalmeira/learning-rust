@@ -10,8 +10,6 @@ pub struct UndoStore {
 
 impl UndoStore {
     /// Exercise 14a. Stores `value` under `key` and records what it replaced.
-    ///
-    /// `HashMap::insert` returns the previous value, which is exactly what the history needs.
     pub fn set(&mut self, key: &str, value: &str) {
         todo!()
     }
@@ -24,8 +22,7 @@ impl UndoStore {
     /// Exercise 14c. Reverts the most recent `set` that has not been undone yet, and returns `true`,
     /// or returns `false` when there is nothing to undo.
     ///
-    /// When the key had no value before, undoing removes it. Review of modules 3 and 5: `Vec::pop`
-    /// and a `match` on the `Option` that was recorded.
+    /// When the key had no value before, undoing removes it.
     pub fn undo(&mut self) -> bool {
         todo!()
     }

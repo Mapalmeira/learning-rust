@@ -2,7 +2,6 @@
 ///
 /// A year is a leap year when it is divisible by 4, except years divisible by 100,
 /// which are leap years only when they are also divisible by 400.
-/// Practice: boolean operators `&&`, `||` and `!`. The whole body can be one expression.
 pub fn is_leap_year(year: u32) -> bool {
     todo!()
 }

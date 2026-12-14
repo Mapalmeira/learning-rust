@@ -20,10 +20,8 @@ impl fmt::Display for DurationError {
 
 /// Exercise 7b. Parses a duration such as `"1h30m"`, `"45s"` or `"2h5s"` into a number of seconds.
 ///
-/// Review of modules 1, 3 and 4. Walk the characters: digits build up a number
-/// (`c.to_digit(10)` gives it as an `Option<u32>`), and a letter closes it with its unit.
-/// The parts may come in any order and repeat; their values add up. A number at the end without a unit is an error.
-/// Surrounding spaces are ignored.
+/// The parts may come in any order and repeat; their values add up.
+/// A number at the end without a unit is an error. Surrounding spaces are ignored.
 pub fn parse_duration(text: &str) -> Result<u64, DurationError> {
     todo!()
 }

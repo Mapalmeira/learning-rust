@@ -1,6 +1,4 @@
 /// Exercise 11. Counts the numbers of `numbers` for which `predicate` returns `true`.
-///
-/// Review of exercise 6: a function that takes a closure as a parameter. `filter` then `count`.
 pub fn count_where(numbers: &[i32], predicate: impl Fn(i32) -> bool) -> usize {
     todo!()
 }

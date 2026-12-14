@@ -1,7 +1,6 @@
 /// Exercise 15. Adds up all natural numbers below `limit` that are multiples of 3 or 5.
 ///
 /// Below 10 these are 3, 5, 6 and 9, which add up to 23. A number such as 15 counts once.
-/// Review of exercise 2: the same divisibility tests as FizzBuzz, inside a loop with an accumulator.
 pub fn sum_of_multiples(limit: u32) -> u64 {
     todo!()
 }

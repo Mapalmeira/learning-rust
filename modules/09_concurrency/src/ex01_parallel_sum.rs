@@ -3,9 +3,7 @@ use std::thread;
 /// Exercise 1. Adds up `numbers` using `workers` threads.
 ///
 /// Split the numbers into at most `workers` chunks, sum each chunk in its own thread,
-/// then add the partial sums. A spawned thread may outlive the function, so it must own its data:
-/// copy each chunk with `to_vec` and give it to the thread with `move`.
-/// `thread::spawn` returns a handle; `handle.join().unwrap()` waits for the result.
+/// then add the partial sums.
 ///
 /// # Panics
 /// Panics when `workers` is 0.

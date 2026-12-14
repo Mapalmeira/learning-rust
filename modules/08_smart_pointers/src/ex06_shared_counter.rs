@@ -3,10 +3,6 @@ use std::rc::Rc;
 
 /// Exercise 6. Returns two closures that share one counter starting at 0:
 /// the first adds 1 to it, the second reads it.
-///
-/// Review of module 5: closures capture with `move`. Both closures must own the same counter,
-/// so wrap it in `Rc<RefCell<u32>>` and give each closure its own `Rc::clone`.
-/// The closures only need `&self` access, so they are `Fn` even though they change the counter.
 pub fn shared_counter() -> (impl Fn(), impl Fn() -> u32) {
     (move || todo!(), move || todo!())
 }

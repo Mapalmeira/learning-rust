@@ -1,7 +1,4 @@
 /// Exercise 7. Counts how many times `target` occurs in `text`. The comparison is case-sensitive.
-///
-/// Review of exercise 1: the function only reads the text, so it borrows a `&str`.
-/// Iterate with `text.chars()`; a `char` compares with `==`.
 pub fn count_char(text: &str, target: char) -> usize {
     todo!()
 }

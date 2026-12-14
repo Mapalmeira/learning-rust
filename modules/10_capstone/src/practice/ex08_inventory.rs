@@ -32,7 +32,6 @@ impl Inventory {
     /// Exercise 8c. Takes `quantity` units of `item` out and returns how many are left.
     ///
     /// An item whose count reaches 0 is removed from the inventory. A refused operation changes nothing.
-    /// Review of modules 4 and 5: `get_mut` gives a mutable reference into the map, or `None`.
     pub fn remove(&mut self, item: &str, quantity: u32) -> Result<u32, InventoryError> {
         todo!()
     }

@@ -1,7 +1,7 @@
 /// Exercise 18. Returns `numbers` without its first and its last element.
 ///
 /// `inner(&[1, 2, 3, 4])` is `&[2, 3]`. A slice with fewer than three elements gives an empty slice.
-/// Review of exercise 2: the result is a slice into the caller's data, made with a range such as `&numbers[1..n]`.
+/// The result is a slice of `numbers`: nothing is copied.
 pub fn inner(numbers: &[i32]) -> &[i32] {
     todo!()
 }

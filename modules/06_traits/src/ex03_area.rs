@@ -26,8 +26,6 @@ impl Area for Circle {
 }
 
 /// Exercise 3c. Adds up the areas of shapes of different types.
-///
-/// `Box<dyn Area>` is a trait object: the concrete type is looked up at run time, like a Java interface.
 pub fn total_area(shapes: &[Box<dyn Area>]) -> f64 {
     todo!()
 }

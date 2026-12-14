@@ -1,7 +1,6 @@
-/// Exercise 9. Adds up the squares of the odd numbers of `numbers`.
+/// Exercise 9. Adds up the squares of the odd numbers of `numbers`. Negative odd numbers count too.
 ///
-/// Review of exercise 2: one iterator chain, ending in `sum` instead of `collect`.
-/// Beware: `-3 % 2` is `-1` in Rust, not `1`, so test for `n % 2 != 0`.
+/// Solve it with a single iterator chain.
 pub fn sum_of_odd_squares(numbers: &[i64]) -> i64 {
     todo!()
 }

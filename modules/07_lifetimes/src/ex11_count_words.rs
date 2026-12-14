@@ -2,8 +2,7 @@ use std::collections::HashMap;
 
 /// Exercise 11. Counts the whitespace-separated words of `text`, without copying them.
 ///
-/// Review of module 5, exercise 1, with borrowed keys: the map holds `&'a str` slices of `text`
-/// instead of owned `String`s, so it cannot outlive `text`. The count is case-sensitive.
+/// The count is case-sensitive.
 pub fn count_words<'a>(text: &'a str) -> HashMap<&'a str, usize> {
     todo!()
 }

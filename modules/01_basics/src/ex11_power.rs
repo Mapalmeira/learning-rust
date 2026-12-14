@@ -1,7 +1,6 @@
 /// Exercise 11. Returns `base` raised to the power `exp`, so `power(2, 10)` is `1024`.
 ///
-/// Write the loop yourself instead of calling `i64::pow`. Any number to the power 0 is 1.
-/// Practice: the parameter types differ (`i64` and `u32`), which is fine because `exp` only counts loop turns.
+/// Do not call `i64::pow`: write the computation yourself. Any number to the power 0 is 1.
 pub fn power(base: i64, exp: u32) -> i64 {
     todo!()
 }

@@ -1,7 +1,6 @@
 /// Exercise 6. Returns the longest of `words` (the first one on a tie), or `None` when there are none.
 ///
-/// The slice and the strings in it have different lifetimes: `&[&'a str]`. The result is one of the strings,
-/// so it carries `'a`, the strings' lifetime, and stays valid after the slice itself is gone.
+/// The result must stay valid after the slice `words` itself is gone.
 pub fn longest_of<'a>(words: &[&'a str]) -> Option<&'a str> {
     todo!()
 }

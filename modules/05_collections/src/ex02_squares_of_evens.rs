@@ -1,6 +1,6 @@
 /// Exercise 2. Returns the squares of the even numbers in `numbers`, in their original order.
 ///
-/// Solve it with an iterator chain: `iter`, `filter`, `map` and `collect`.
+/// Solve it with an iterator chain, without a `for` loop.
 pub fn squares_of_evens(numbers: &[i32]) -> Vec<i32> {
     todo!()
 }

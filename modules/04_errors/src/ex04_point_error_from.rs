@@ -10,8 +10,6 @@ pub enum PointError {
 }
 
 /// Exercise 4. Converts a `ParseIntError` into `PointError::Number`.
-///
-/// With this impl in place, `?` converts the error automatically inside `parse_point`.
 impl From<ParseIntError> for PointError {
     fn from(error: ParseIntError) -> Self {
         todo!()

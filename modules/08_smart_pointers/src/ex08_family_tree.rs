@@ -3,9 +3,7 @@ use std::rc::{Rc, Weak};
 
 /// A tree node that knows its children and its parent.
 ///
-/// Children are owned with `Rc`. The link to the parent must not own it, or parent and child would keep
-/// each other alive forever (a cycle). `Weak` points to the parent without counting as an owner;
-/// `Weak::upgrade` returns `Some(Rc)` while the parent still exists.
+/// A child does not keep its parent alive.
 #[derive(Debug)]
 pub struct TreeNode {
     pub value: i32,
@@ -23,9 +21,7 @@ impl TreeNode {
         })
     }
 
-    /// Exercise 8a. Makes `child` a child of `parent`: push it onto the children and set its parent link.
-    ///
-    /// `Rc::downgrade(parent)` creates the `Weak` pointer.
+    /// Exercise 8a. Makes `child` a child of `parent`: it is added to the parent's children and its parent link is set.
     pub fn add_child(parent: &Rc<TreeNode>, child: Rc<TreeNode>) {
         todo!()
     }

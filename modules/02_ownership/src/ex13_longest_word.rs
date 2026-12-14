@@ -1,7 +1,7 @@
 /// Exercise 13. Returns the longest space-separated word of `text`. On a tie the first one wins.
 ///
-/// Review of exercise 2: the result is a slice of `text`. An empty text gives `""`.
-/// Measure words in characters (`chars().count()`), not in bytes (`len()`).
+/// The result must be a slice of `text`. An empty text gives `""`.
+/// Words are measured in characters, not in bytes.
 pub fn longest_word(text: &str) -> &str {
     todo!()
 }

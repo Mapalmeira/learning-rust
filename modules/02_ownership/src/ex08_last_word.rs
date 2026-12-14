@@ -1,7 +1,6 @@
 /// Exercise 8. Returns the part of `text` after the last space, or all of `text` when it has no space.
 ///
-/// Review of exercise 2, from the other end. Return a slice of `text`, not a new `String`.
-/// `text.rfind(' ')` gives the byte index of the last space, if there is one, and `&text[i + 1..]` slices after it.
+/// The result must be a slice of `text`, not a new `String`.
 pub fn last_word(text: &str) -> &str {
     todo!()
 }

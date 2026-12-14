@@ -7,8 +7,6 @@ pub struct BankAccount {
 
 impl BankAccount {
     /// Exercise 15a. Opens an account for `owner` with a balance of 0.
-    ///
-    /// Review of module 2: the account must own its name, so convert the `&str` into a `String`.
     pub fn open(owner: &str) -> Self {
         todo!()
     }
@@ -30,8 +28,6 @@ impl BankAccount {
 
     /// Exercise 15e. Takes `amount` cents out and returns the new balance,
     /// or returns `None` and changes nothing when the balance is too low.
-    ///
-    /// `u64::checked_sub` returns `None` instead of overflowing.
     pub fn withdraw(&mut self, amount: u64) -> Option<u64> {
         todo!()
     }

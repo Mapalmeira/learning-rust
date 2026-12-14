@@ -1,7 +1,6 @@
 /// Exercise 4. Returns the words of `text` that start with `prefix`, in order.
 ///
-/// The words are slices of `text`, so the result is tied to `text`'s lifetime `'a`.
-/// The `prefix` is only used during the call and needs no lifetime in the result.
+/// The words must stay valid after `prefix` is gone.
 pub fn words_starting_with<'a>(text: &'a str, prefix: &str) -> Vec<&'a str> {
     todo!()
 }

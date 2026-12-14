@@ -17,15 +17,11 @@ pub fn value_in_cents(coin: Coin) -> u32 {
 }
 
 /// Exercise 8b. Returns the total value of `coins` in cents.
-///
-/// Review of module 2: the coins are borrowed as a slice. `Coin` is `Copy`, so `*coin` gives a value.
 pub fn total_cents(coins: &[Coin]) -> u32 {
     todo!()
 }
 
 /// Exercise 8c. Counts the quarters in `coins`.
-///
-/// Compare with `==`, which works because `Coin` derives `PartialEq`, or use the `matches!` macro.
 pub fn count_quarters(coins: &[Coin]) -> usize {
     todo!()
 }

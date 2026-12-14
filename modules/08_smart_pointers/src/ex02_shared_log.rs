@@ -3,10 +3,7 @@ use std::rc::Rc;
 
 /// A list of messages shared by several owners.
 ///
-/// Cloning a handle does not copy the messages. All handles point to the same list.
-/// `Rc` counts the owners and frees the list when the last one is gone.
-/// `RefCell` allows changing the list through a shared `&` reference,
-/// checking the borrowing rules at run time instead of compile time.
+/// All handles of a log see the same messages.
 pub struct SharedLog {
     entries: Rc<RefCell<Vec<String>>>,
 }
@@ -17,7 +14,7 @@ impl SharedLog {
         todo!()
     }
 
-    /// Exercise 2b. Returns a new handle to the same list. Use `Rc::clone`.
+    /// Exercise 2b. Returns a new handle to the same list.
     pub fn handle(&self) -> SharedLog {
         todo!()
     }

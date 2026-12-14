@@ -9,9 +9,7 @@ pub enum AverageError {
     Parse(ParseIntError),
 }
 
-/// Exercise 9a. Wraps a `ParseIntError` in `AverageError::Parse`, so that `?` converts it.
-///
-/// Review of exercise 4.
+/// Exercise 9a. Wraps a `ParseIntError` in `AverageError::Parse`.
 impl From<ParseIntError> for AverageError {
     fn from(error: ParseIntError) -> Self {
         todo!()
@@ -20,8 +18,7 @@ impl From<ParseIntError> for AverageError {
 
 /// Exercise 9b. Returns the average of the whitespace-separated integers in `input`.
 ///
-/// Return `Empty` when there is no number at all. Review of exercise 3: use `?` on each parse.
-/// Convert the sum and the count to `f64` with `as f64` before dividing.
+/// Returns `Empty` when there is no number at all.
 pub fn average(input: &str) -> Result<f64, AverageError> {
     todo!()
 }

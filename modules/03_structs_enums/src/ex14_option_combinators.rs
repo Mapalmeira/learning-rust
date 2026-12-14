@@ -1,15 +1,13 @@
 /// Exercise 14a. Returns the first number of `numbers` doubled, or `None` when the slice is empty.
 ///
-/// `numbers.first()` returns an `Option<&i32>`. Instead of a `match`, transform the value inside
-/// with `Option::map`, which leaves `None` alone.
+/// Solve it without `match` and without `if let`.
 pub fn double_first(numbers: &[i32]) -> Option<i32> {
     todo!()
 }
 
 /// Exercise 14b. Returns the number of characters of the first word of `text`, or 0 when `text` is blank.
 ///
-/// Review of module 2: `text.split_whitespace().next()` gives the first word as an `Option<&str>`.
-/// `Option::map_or(default, f)` turns it into a number in one step.
+/// Solve it without `match` and without `if let`.
 pub fn first_word_length(text: &str) -> usize {
     todo!()
 }

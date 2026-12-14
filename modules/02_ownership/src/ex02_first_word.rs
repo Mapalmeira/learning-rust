@@ -1,7 +1,6 @@
 /// Exercise 2. Returns the part of `text` before the first space, or all of `text` when it has no space.
 ///
-/// The result is a slice of `text`, not a new `String`: no memory is copied.
-/// The compiler infers that the returned reference lives as long as `text` (module 7 explains how).
+/// The result must be a slice of `text`, not a new `String`.
 pub fn first_word(text: &str) -> &str {
     todo!()
 }

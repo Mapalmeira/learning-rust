@@ -3,7 +3,6 @@ use std::collections::HashMap;
 /// Exercise 1. Counts how often each word occurs in `text`, ignoring case.
 ///
 /// Words are separated by whitespace. `"The the THE"` gives `{"the": 3}`.
-/// The `entry` method of `HashMap` inserts a missing key and returns a handle to the value.
 pub fn word_count(text: &str) -> HashMap<String, usize> {
     todo!()
 }

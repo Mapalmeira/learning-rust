@@ -1,6 +1,4 @@
 /// Exercise 2. Returns the first longest line of `text`, or `""` when `text` is empty.
-///
-/// There is one input reference, so the compiler needs no annotation: the result borrows from `text`.
 pub fn longest_line(text: &str) -> &str {
     todo!()
 }

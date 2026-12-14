@@ -8,7 +8,7 @@ pub enum Temperature {
 impl Temperature {
     /// Exercise 13a. Returns the temperature in degrees Celsius.
     ///
-    /// Review of module 1, exercise 1, backwards: `c = (f - 32) * 5 / 9`.
+    /// A Fahrenheit temperature converts with `c = (f - 32) * 5 / 9`.
     pub fn to_celsius(&self) -> f64 {
         todo!()
     }

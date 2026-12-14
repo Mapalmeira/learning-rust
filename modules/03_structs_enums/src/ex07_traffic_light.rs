@@ -8,8 +8,6 @@ pub enum TrafficLight {
 
 impl TrafficLight {
     /// Exercise 7a. Returns the light that follows this one: red, then green, then yellow, then red again.
-    ///
-    /// `self` is taken by value: `TrafficLight` derives `Copy`, so the caller keeps its own value.
     pub fn next(self) -> TrafficLight {
         todo!()
     }
@@ -21,9 +19,6 @@ impl TrafficLight {
 }
 
 /// Exercise 7c. Returns how many seconds a full cycle takes, starting from any light.
-///
-/// Walk through the cycle with `next` until you are back at `start`, adding up the durations.
-/// Review of module 1: a `loop` that ends with `break`.
 pub fn cycle_secs(start: TrafficLight) -> u32 {
     todo!()
 }

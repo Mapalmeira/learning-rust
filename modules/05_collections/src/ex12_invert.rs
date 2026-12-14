@@ -3,7 +3,6 @@ use std::collections::HashMap;
 /// Exercise 12. Swaps the keys and the values of `map`.
 ///
 /// `{"one": 1, "two": 2}` gives `{1: "one", 2: "two"}`. The values of `map` are distinct.
-/// Iterating over `&HashMap` yields `(&K, &V)` pairs; `clone` the strings, because `map` is only borrowed.
 pub fn invert(map: &HashMap<String, u32>) -> HashMap<u32, String> {
     todo!()
 }

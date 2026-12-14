@@ -8,8 +8,6 @@ struct Node {
 /// A binary search tree of distinct integers.
 ///
 /// Smaller values go to the left of a node and larger values to the right.
-/// A node cannot contain itself directly, because its size would be infinite.
-/// `Box` stores the child on the heap and gives the node a fixed size.
 #[derive(Debug, Default)]
 pub struct Bst {
     root: Option<Box<Node>>,
@@ -23,9 +21,6 @@ impl Bst {
 
     /// Exercise 1a. Adds `value` to the tree and returns `true`.
     /// Returns `false` and leaves the tree unchanged when `value` is already present.
-    ///
-    /// Hint: write a recursive helper that takes `&mut Option<Box<Node>>`,
-    /// the slot where a node lives or where a new node can be placed.
     pub fn insert(&mut self, value: i32) -> bool {
         todo!()
     }
@@ -36,8 +31,6 @@ impl Bst {
     }
 
     /// Exercise 1c. Returns all values in ascending order.
-    ///
-    /// Visit the left subtree, then the node, then the right subtree.
     pub fn in_order(&self) -> Vec<i32> {
         todo!()
     }

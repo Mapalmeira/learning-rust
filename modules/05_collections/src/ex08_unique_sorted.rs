@@ -1,9 +1,6 @@
 use std::collections::BTreeSet;
 
 /// Exercise 8. Returns the distinct numbers of `numbers` in ascending order.
-///
-/// A `BTreeSet` stores each value once and iterates in order: `collect` into it, then into a `Vec`.
-/// Afterwards, try the alternative without a set: `to_vec`, `sort` and `dedup`.
 pub fn unique_sorted(numbers: &[i32]) -> Vec<i32> {
     todo!()
 }

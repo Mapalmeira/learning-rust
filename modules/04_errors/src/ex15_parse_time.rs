@@ -11,7 +11,7 @@ pub enum TimeError {
     OutOfRange,
 }
 
-/// Exercise 15a. Wraps a `ParseIntError` so that `?` converts it.
+/// Exercise 15a. Wraps a `ParseIntError` in `TimeError::Number`.
 impl From<ParseIntError> for TimeError {
     fn from(error: ParseIntError) -> Self {
         todo!()
@@ -20,8 +20,7 @@ impl From<ParseIntError> for TimeError {
 
 /// Exercise 15b. Parses a 24-hour time such as `"14:05"` into `(hours, minutes)`.
 ///
-/// Review of exercise 5, with one more error case: check the ranges after parsing.
-/// Parse each part as a `u8`; a negative number is then already a `Number` error.
+/// The hour is at most 23 and the minute at most 59. A negative number is a `Number` error, not an `OutOfRange` one.
 pub fn parse_time(text: &str) -> Result<(u8, u8), TimeError> {
     todo!()
 }

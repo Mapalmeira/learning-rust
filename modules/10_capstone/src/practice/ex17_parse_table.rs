@@ -27,7 +27,6 @@ impl fmt::Display for TableError {
 /// Exercise 17b. Parses a table with one `name, age, city` row per line, fields separated by commas and trimmed.
 ///
 /// Blank lines are skipped but still counted for the line numbers. The first error stops the parse.
-/// Review of modules 4 and 5: `lines().enumerate()` gives the line numbers (from 0), and `?` returns errors early.
 pub fn parse_table(text: &str) -> Result<Vec<Person>, TableError> {
     todo!()
 }

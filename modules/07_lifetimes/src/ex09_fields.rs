@@ -1,7 +1,4 @@
 /// An iterator over the comma-separated fields of one line, such as `"a,b,,c"`.
-///
-/// Like `Parser` in exercise 3, it stores a slice of the line, but this time it implements `Iterator`
-/// (review of module 6), so it can be used in a `for` loop and with `collect`.
 pub struct Fields<'a> {
     rest: Option<&'a str>,
 }
@@ -15,8 +12,7 @@ impl<'a> Fields<'a> {
 
 /// Exercise 9. Yields each field in order, trimmed, with `'a` as its lifetime. Empty fields are yielded too.
 ///
-/// `rest` is `None` once the last field has been returned. `Option::take` moves the value out
-/// and leaves `None` behind.
+/// `rest` is `None` once the last field has been returned.
 impl<'a> Iterator for Fields<'a> {
     type Item = &'a str;
 

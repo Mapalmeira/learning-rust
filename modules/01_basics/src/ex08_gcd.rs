@@ -1,7 +1,5 @@
 /// Exercise 8. Returns the greatest common divisor of `a` and `b`.
 ///
-/// Use Euclid's algorithm: while `b` is not zero, replace `(a, b)` by `(b, a % b)`; the answer is `a`.
-/// A tuple assignment `(a, b) = (b, a % b);` swaps both at once. The parameters must be `mut` for that.
 /// By convention `gcd(0, 0)` is `0` and `gcd(n, 0)` is `n`.
 pub fn gcd(a: u64, b: u64) -> u64 {
     todo!()

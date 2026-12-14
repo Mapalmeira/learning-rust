@@ -14,8 +14,7 @@ pub enum AgeError {
 
 /// Exercise 1. Parses `text` as an age between 0 and `MAX_AGE`, ignoring surrounding spaces.
 ///
-/// Parse into an `i64` first, so that `"-3"` and `"200"` are reported as the right error
-/// instead of `NotANumber`. `text.trim().parse::<i64>()` returns a `Result`; use `match` on it.
+/// A number outside the range of `u8` is still reported as `Negative` or `TooOld`, not as `NotANumber`.
 pub fn parse_age(text: &str) -> Result<u8, AgeError> {
     todo!()
 }

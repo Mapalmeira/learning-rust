@@ -17,9 +17,6 @@ impl Point {
     }
 
     /// Exercise 6c. Returns the Manhattan distance to `other`: `|x1 - x2| + |y1 - y2|`.
-    ///
-    /// Review of module 1: `i32::abs` gives the absolute value, and the distance is never negative,
-    /// so return it as a `u32` (`i32::unsigned_abs` avoids a cast).
     pub fn manhattan_distance(&self, other: &Point) -> u32 {
         todo!()
     }

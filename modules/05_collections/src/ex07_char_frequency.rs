@@ -2,8 +2,7 @@ use std::collections::BTreeMap;
 
 /// Exercise 7. Counts the letters of `text`, in lower case, ignoring every other character.
 ///
-/// `"Hello!"` gives `{'e': 1, 'h': 1, 'l': 2, 'o': 1}`. A `BTreeMap` keeps the letters in order.
-/// Review of exercise 1: the `entry` API, now with `char` keys. `char::is_alphabetic` filters the letters.
+/// `"Hello!"` gives `{'e': 1, 'h': 1, 'l': 2, 'o': 1}`.
 pub fn char_frequency(text: &str) -> BTreeMap<char, usize> {
     todo!()
 }

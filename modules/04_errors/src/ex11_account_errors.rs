@@ -24,9 +24,6 @@ pub struct Account {
 
 impl Account {
     /// Exercise 11b. Adds `amount` to the balance. A zero amount is refused.
-    ///
-    /// Review of module 3: a method that takes `&mut self`, now returning a `Result` instead of an `Option`
-    /// so that the caller learns why the operation failed.
     pub fn deposit(&mut self, amount: u64) -> Result<(), BankError> {
         todo!()
     }

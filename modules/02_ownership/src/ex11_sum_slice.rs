@@ -1,7 +1,4 @@
 /// Exercise 11. Adds up the numbers in `numbers`. An empty slice sums to 0.
-///
-/// Review of exercise 5: `&[i32]` is a read-only slice and accepts arrays, vectors and parts of them.
-/// Write a `for` loop over the slice; iterating a `&[i32]` yields `&i32`, which you dereference with `*`.
 pub fn sum_slice(numbers: &[i32]) -> i32 {
     todo!()
 }

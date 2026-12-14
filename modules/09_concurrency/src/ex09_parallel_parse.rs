@@ -3,10 +3,6 @@ use std::thread;
 
 /// Exercise 9. Parses every input as an `i32` in its own thread and returns the numbers in order,
 /// or the error of the first input (in input order) that is not a number.
-///
-/// Review of module 4: each thread returns a `Result`, and `join` wraps it in another `Result`
-/// that is `Err` only when the thread panicked. Collecting the inner results into
-/// `Result<Vec<_>, _>` (module 5) stops at the first error.
 pub fn parallel_parse(inputs: Vec<String>) -> Result<Vec<i32>, ParseIntError> {
     todo!()
 }

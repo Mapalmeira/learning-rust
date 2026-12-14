@@ -7,10 +7,7 @@ pub struct Celsius(pub f64);
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Fahrenheit(pub f64);
 
-/// Exercise 13a. Converts Celsius to Fahrenheit: `f = c * 9 / 5 + 32` (module 1, exercise 1).
-///
-/// Review of module 4: `From` is the trait behind `?`'s error conversion. Implementing `From`
-/// also gives `Into` in the other direction, so `let f: Fahrenheit = c.into();` works.
+/// Exercise 13a. Converts Celsius to Fahrenheit: `f = c * 9 / 5 + 32`.
 impl From<Celsius> for Fahrenheit {
     fn from(c: Celsius) -> Self {
         todo!()
@@ -25,9 +22,6 @@ impl From<Fahrenheit> for Celsius {
 }
 
 /// Exercise 13c. Returns the warmest temperature, in Celsius, of a list given in Fahrenheit, or `None` when it is empty.
-///
-/// Review of module 5: `map` with `Celsius::from`, then compare the inner `f64` values.
-/// `f64` is only `PartialOrd` (because of NaN), so `max` does not work; `max_by` with `f64::total_cmp` does.
 pub fn warmest(readings: &[Fahrenheit]) -> Option<Celsius> {
     todo!()
 }

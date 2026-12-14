@@ -13,7 +13,6 @@ pub enum Command {
 ///
 /// The bottom of the stack is the first element of the returned vector.
 /// Returns `None` as soon as a command needs more numbers than the stack holds.
-/// The `?` operator on an `Option` returns `None` from the function early.
 pub fn run(commands: &[Command]) -> Option<Vec<i32>> {
     todo!()
 }

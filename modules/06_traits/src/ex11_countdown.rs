@@ -10,10 +10,7 @@ impl Countdown {
     }
 }
 
-/// Exercise 11. Makes `Countdown` an iterator.
-///
-/// Review of module 5: implementing the single required method `next` gives every iterator method
-/// for free (`map`, `filter`, `sum`, `collect`...). Return `None` once the count reaches 0.
+/// Exercise 11. Makes `Countdown` an iterator that yields `from`, `from - 1`, ..., `1` and then ends.
 impl Iterator for Countdown {
     type Item = u32;
 

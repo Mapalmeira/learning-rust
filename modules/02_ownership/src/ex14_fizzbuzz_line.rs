@@ -1,8 +1,6 @@
 /// Exercise 14. Returns the FizzBuzz words for 1 to `n`, separated by single spaces.
 ///
 /// For example `fizzbuzz_line(5)` is `"1 2 Fizz 4 Buzz"`, and `fizzbuzz_line(0)` is `""`.
-/// Review of module 1: the FizzBuzz rules, plus building an owned `String` piece by piece.
-/// `push_str` appends a `&str`; pass `&word` to it when `word` is a `String`.
 pub fn fizzbuzz_line(n: u32) -> String {
     todo!()
 }

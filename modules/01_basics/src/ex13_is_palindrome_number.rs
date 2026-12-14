@@ -1,7 +1,6 @@
 /// Exercise 13. Returns `true` when the decimal digits of `n` read the same in both directions, like `12321`.
 ///
-/// Review of exercise 6: take the digits off with `%` and `/`, and build the reversed number as you go.
-/// Do not convert the number to text. The reversed number may not fit in a `u64`, so build it in a `u128`.
+/// Do not convert the number to text. The result must be correct for every `u64`.
 pub fn is_palindrome_number(n: u64) -> bool {
     todo!()
 }

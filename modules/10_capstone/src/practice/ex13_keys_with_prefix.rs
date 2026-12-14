@@ -2,9 +2,7 @@ use std::collections::BTreeMap;
 
 /// Exercise 13. Returns the keys of `map` that start with `prefix`, in order, borrowed from the map.
 ///
-/// Review of module 7: the result borrows from `map` (lifetime `'a`) but not from `prefix`.
-/// Review of module 5: a `BTreeMap` iterates in key order. For a challenge, use `map.range(prefix.to_string()..)`
-/// and stop at the first key without the prefix, instead of scanning every key.
+/// The keys must stay valid after `prefix` is gone. As a challenge, avoid scanning every key of the map.
 pub fn keys_with_prefix<'a>(map: &'a BTreeMap<String, String>, prefix: &str) -> Vec<&'a str> {
     todo!()
 }

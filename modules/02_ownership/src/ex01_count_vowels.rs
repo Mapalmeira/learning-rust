@@ -1,7 +1,4 @@
 /// Exercise 1. Counts the vowels `a e i o u` in `text`, in either case.
-///
-/// The function only reads `text`, so it borrows it with `&str`.
-/// `text.chars()` yields the characters one by one.
 pub fn count_vowels(text: &str) -> usize {
     todo!()
 }

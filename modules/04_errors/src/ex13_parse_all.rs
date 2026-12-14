@@ -3,7 +3,6 @@ use std::num::ParseIntError;
 /// Exercise 13. Parses every text of `inputs` as an `i32` and returns them in order,
 /// or the first error when one of them is not a number.
 ///
-/// Review of module 3: build the `Vec` with `push` inside a `for` loop, and use `?` to stop at the first error.
 /// Spaces around each number are ignored.
 pub fn parse_all(inputs: &[&str]) -> Result<Vec<i32>, ParseIntError> {
     todo!()

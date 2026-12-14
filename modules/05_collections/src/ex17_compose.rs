@@ -1,7 +1,4 @@
 /// Exercise 17. Returns a closure that applies `f`, then `g` to the result: `compose(f, g)(x)` is `g(f(x))`.
-///
-/// Review of exercise 6: closures taken as parameters and a closure returned. The returned closure
-/// must own `f` and `g`, so write it with `move`.
 pub fn compose(f: impl Fn(i32) -> i32, g: impl Fn(i32) -> i32) -> impl Fn(i32) -> i32 {
     move |x| {
         todo!()

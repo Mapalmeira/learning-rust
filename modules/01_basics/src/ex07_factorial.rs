@@ -1,6 +1,4 @@
 /// Exercise 7. Returns `n!`, the product `1 * 2 * ... * n`. By definition `0!` is `1`.
-///
-/// Practice: a `for` loop over a range and a mutable accumulator, as in exercise 3.
 /// `20!` is the largest factorial that fits in a `u64`.
 ///
 /// # Panics

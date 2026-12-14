@@ -3,9 +3,6 @@ use std::thread;
 
 /// Exercise 8. Starts `producers` threads that share one channel. Producer `p` sends the numbers
 /// `p * 1000 + 1` to `p * 1000 + per_producer`. Returns everything received, sorted.
-///
-/// Each producer needs its own `Sender`: clone it before spawning. The loop that receives stops only
-/// when every sender is dropped, including the original one held by the main thread.
 pub fn multi_producer(producers: u32, per_producer: u32) -> Vec<u32> {
     todo!()
 }

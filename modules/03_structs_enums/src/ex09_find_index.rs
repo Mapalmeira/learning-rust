@@ -1,8 +1,5 @@
 /// Exercise 9. Returns the position of the first element of `numbers` equal to `target`,
 /// or `None` when no element is.
-///
-/// Review of exercise 4: loop over the slice and return early with `Some`. `enumerate()` pairs
-/// each element with its index, and the index type is `usize`.
 pub fn find_index(numbers: &[i32], target: i32) -> Option<usize> {
     todo!()
 }

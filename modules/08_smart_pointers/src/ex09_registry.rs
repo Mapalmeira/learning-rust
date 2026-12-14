@@ -40,11 +40,10 @@ impl Handle {
 
 /// Exercise 9c. Removes this handle's name from the shared list when the handle is dropped.
 ///
-/// Review of exercises 2 and 3: `Rc<RefCell<...>>` shared between owners, and `Drop` run automatically.
-/// Remove only one occurrence: the same name may be open twice. `Vec::iter().position` finds it.
+/// Only one occurrence is removed: the same name may be open twice.
 impl Drop for Handle {
     fn drop(&mut self) {
-        // Remove the name here. A `todo!()` would panic inside `drop`, so this body stays empty.
+        // A `todo!()` here would panic inside `drop`, so this body starts empty.
     }
 }
 

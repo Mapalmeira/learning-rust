@@ -1,6 +1,4 @@
 /// Splits a text into whitespace-separated tokens, one at a time, without copying.
-///
-/// The parser stores a slice of the text, so the struct needs a lifetime parameter `'a`.
 pub struct Parser<'a> {
     remaining: &'a str,
 }
@@ -13,9 +11,7 @@ impl<'a> Parser<'a> {
 
     /// Returns the next token and moves past it, or `None` when only whitespace is left.
     ///
-    /// The token is a slice of the original text, not of the parser.
-    /// That is why the return type is `Option<&'a str>` and not `Option<&str>`:
-    /// the token stays valid after the parser is gone.
+    /// A token must stay valid after the parser is gone.
     pub fn next_token(&mut self) -> Option<&'a str> {
         todo!()
     }

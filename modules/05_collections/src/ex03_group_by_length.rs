@@ -2,8 +2,7 @@ use std::collections::BTreeMap;
 
 /// Exercise 3. Groups `words` by their number of characters.
 ///
-/// Words of one group keep their original order. A `BTreeMap` keeps its keys sorted,
-/// which makes the output deterministic.
+/// Words of one group keep their original order.
 pub fn group_by_length(words: &[&str]) -> BTreeMap<usize, Vec<String>> {
     todo!()
 }

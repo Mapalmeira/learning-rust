@@ -1,10 +1,9 @@
 /// Exercise 15. Splits `numbers` into consecutive groups of `size` and returns the sum of each group.
 ///
 /// The last group may be shorter. `chunk_sums(&[1, 2, 3, 4, 5], 2)` is `[3, 7, 5]`.
-/// `slice.chunks(size)` yields the groups as slices; it panics when `size` is 0.
 ///
 /// # Panics
-/// Panics when `size` is 0, with a message that contains `size` (the panic of `chunks` already does).
+/// Panics when `size` is 0, with a message that contains `size`.
 pub fn chunk_sums(numbers: &[i32], size: usize) -> Vec<i32> {
     todo!()
 }

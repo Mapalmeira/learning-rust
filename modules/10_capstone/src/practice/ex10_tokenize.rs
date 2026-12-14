@@ -14,8 +14,7 @@ pub enum Token {
 ///
 /// Spaces separate nothing by themselves and are skipped. Consecutive digits form one number.
 /// Any other character gives `Err("unexpected character '<c>' at <i>")`, where `<i>` is its position
-/// counted in characters from 0. Review of modules 3 and 4: an enum per token kind and a `Result`.
-/// `chars().peekable()` lets you look at the next character without consuming it.
+/// counted in characters from 0.
 pub fn tokenize(text: &str) -> Result<Vec<Token>, String> {
     todo!()
 }

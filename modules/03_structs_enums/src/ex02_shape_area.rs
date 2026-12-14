@@ -8,7 +8,7 @@ pub enum Shape {
     Triangle { base: f64, height: f64 },
 }
 
-/// Exercise 2. Returns the area of `shape`. Use `match`; the compiler checks that every variant is handled.
+/// Exercise 2. Returns the area of `shape`.
 ///
 /// A circle has area `PI * radius * radius` and a triangle has area `base * height / 2`.
 pub fn area(shape: &Shape) -> f64 {

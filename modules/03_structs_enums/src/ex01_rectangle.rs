@@ -6,12 +6,12 @@ pub struct Rectangle {
 }
 
 impl Rectangle {
-    /// Exercise 1a. Creates a rectangle. This is an associated function: it has no `self`.
+    /// Exercise 1a. Creates a rectangle with the given sides.
     pub fn new(width: f64, height: f64) -> Self {
         todo!()
     }
 
-    /// Exercise 1b. Returns the area. `&self` borrows the rectangle read-only.
+    /// Exercise 1b. Returns the area.
     pub fn area(&self) -> f64 {
         todo!()
     }
@@ -21,7 +21,7 @@ impl Rectangle {
         todo!()
     }
 
-    /// Exercise 1d. Multiplies width and height by `factor`. `&mut self` borrows the rectangle for writing.
+    /// Exercise 1d. Multiplies width and height by `factor`.
     pub fn scale(&mut self, factor: f64) {
         todo!()
     }

@@ -1,8 +1,7 @@
 /// Exercise 10. Takes ownership of `text` and returns it with its first character in upper case.
 ///
-/// Review of exercise 4. The rest of the text stays as it is, and an empty text stays empty.
-/// `text.chars()` gives an iterator; its `next()` method returns the first character, if any.
-/// `char::to_uppercase` may yield more than one character (`'ß'` becomes `"SS"`), so collect it with `to_string()`.
+/// The rest of the text stays as it is, and an empty text stays empty.
+/// A character whose upper case has several characters is replaced by all of them (`'ß'` becomes `"SS"`).
 pub fn capitalize(text: String) -> String {
     todo!()
 }

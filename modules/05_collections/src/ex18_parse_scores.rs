@@ -2,9 +2,7 @@ use std::num::ParseIntError;
 
 /// Exercise 18. Parses the comma-separated scores in `text`, such as `"10, 20,30"`.
 ///
-/// Review of module 4: the first invalid score is returned as the error.
-/// `collect` can build a `Result<Vec<_>, _>` from an iterator of `Result`s: it stops at the first `Err`.
-/// An empty or blank text gives an empty list.
+/// The first invalid score is returned as the error. An empty or blank text gives an empty list.
 pub fn parse_scores(text: &str) -> Result<Vec<u32>, ParseIntError> {
     todo!()
 }

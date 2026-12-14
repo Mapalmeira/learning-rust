@@ -1,7 +1,4 @@
 /// Exercise 6. Counts how many elements of `items` are equal to `target`.
-///
-/// Review of exercise 1: a generic function. The only thing it needs from `T` is `==`,
-/// so the bound is `PartialEq`, and no `Copy` is needed because it compares through references.
 pub fn count_matching<T: PartialEq>(items: &[T], target: &T) -> usize {
     todo!()
 }

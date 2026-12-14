@@ -43,8 +43,6 @@ impl fmt::Display for ParseError {
 /// Command names are case-insensitive. Words are separated by single spaces.
 /// `SET` takes a key and a value, and the value is everything after the key, spaces included.
 /// `GET` and `DEL` take exactly one argument. `COUNT` takes none.
-///
-/// Hint: `line.trim().splitn(3, ' ')` yields the command name, the first argument and the rest.
 impl FromStr for Command {
     type Err = ParseError;
 

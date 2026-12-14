@@ -1,7 +1,4 @@
 /// Exercise 12. Returns the smallest and the largest of three numbers, as a tuple `(min, max)`.
-///
-/// Practice: returning several values at once with a tuple, like Python and Go do.
-/// Solve it with `if` expressions first; then look at the methods `i32::min` and `i32::max`.
 pub fn min_max(a: i32, b: i32, c: i32) -> (i32, i32) {
     todo!()
 }

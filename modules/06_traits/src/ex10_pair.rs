@@ -14,9 +14,6 @@ impl<T> Pair<T> {
 
 impl<T: PartialOrd> Pair<T> {
     /// Exercise 10b. Returns a reference to the larger value, or to `first` when they are equal.
-    ///
-    /// This `impl` block exists only for types that can be compared: `Pair<T>` has `largest`
-    /// only when `T: PartialOrd`. Review of module 2: the result borrows from `self`.
     pub fn largest(&self) -> &T {
         todo!()
     }
