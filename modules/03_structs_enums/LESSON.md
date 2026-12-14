@@ -171,31 +171,6 @@ fn main() {
 `Option` has many helpers. `map` transforms the inside, `unwrap_or` supplies a default, and `is_some` and `is_none` test it.
 The `?` operator, used on an `Option` inside a function that returns `Option`, returns `None` early. Module 4 uses it a lot for `Result`.
 
-## Exercises
-
-Each exercise has its own file in [`src/`](src/), named `exNN_<name>.rs`, with its tests at the bottom. Run them all with `cargo test -p structs_enums`, or one exercise with a filter such as `cargo test -p structs_enums ex02`.
-
-1. `Rectangle` is a struct with an associated function and three methods that read or write its fields.
-2. `area` takes a `Shape` enum with three variants and needs a `match`.
-3. `safe_divide` returns an `Option` instead of crashing on division by zero.
-4. `first_even` searches a slice and returns an `Option`.
-5. `run` interprets a small stack machine. It combines an enum, `match`, a `Vec` and `?` on `Option`.
-
-### Review exercises
-
-Exercises 6 to 15 practise this lesson again together with ideas from the earlier modules, so that they stay fresh. Each doc comment says which earlier exercise or module it reviews.
-
-- [`ex06_point.rs`](src/ex06_point.rs): A `Copy` struct with an associated function and methods.
-- [`ex07_traffic_light.rs`](src/ex07_traffic_light.rs): An enum with methods and a `loop` around its states.
-- [`ex08_coins.rs`](src/ex08_coins.rs): An enum used as a value, summed over a slice.
-- [`ex09_find_index.rs`](src/ex09_find_index.rs): A search that returns `Option<usize>`.
-- [`ex10_max_of.rs`](src/ex10_max_of.rs): Builds an `Option` while looping.
-- [`ex11_walk.rs`](src/ex11_walk.rs): Parses characters into an enum and uses `?` on `Option`.
-- [`ex12_counter.rs`](src/ex12_counter.rs): A struct with private fields and `&mut self` methods.
-- [`ex13_temperature.rs`](src/ex13_temperature.rs): An enum whose variants hold data, plus module 1's conversion.
-- [`ex14_option_combinators.rs`](src/ex14_option_combinators.rs): `Option::map` and `map_or` in place of `match`.
-- [`ex15_bank_account.rs`](src/ex15_bank_account.rs): A struct that owns a `String`, with `checked_sub` returning an `Option`.
-
 ## Further reading
 
 The Rust Book, chapters 5 and 6.

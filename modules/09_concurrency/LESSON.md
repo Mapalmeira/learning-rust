@@ -135,30 +135,6 @@ fn main() {
 `RwLock` allows many readers or one writer. Atomic types such as `AtomicUsize` update a single number without a lock.
 Rust's `async`/`await` is a separate model for many tasks on few threads, similar to Python's asyncio. It needs a runtime library such as `tokio`, and this course does not cover it. The ownership ideas you learn here carry over.
 
-## Exercises
-
-Each exercise has its own file in [`src/`](src/), named `exNN_<name>.rs`, with its tests at the bottom. Run them all with `cargo test -p concurrency`, or one exercise with a filter such as `cargo test -p concurrency ex02`.
-
-1. `parallel_sum` splits a vector into chunks and sums them in threads.
-2. `count_with_mutex` has many threads increment one counter through `Arc<Mutex<_>>`.
-3. `square_pipeline` connects the main thread and a worker with two channels.
-4. `parallel_word_count` counts words in several texts in parallel and merges the results received through a channel.
-
-### Review exercises
-
-Exercises 5 to 12 practise this lesson again together with ideas from the earlier modules, so that they stay fresh. Each doc comment says which earlier exercise or module it reviews.
-
-- [`ex05_squares_in_threads.rs`](src/ex05_squares_in_threads.rs): Spawn every thread first, then join them in order.
-- [`ex06_scoped_max.rs`](src/ex06_scoped_max.rs): Scoped threads that borrow chunks of a slice.
-- [`ex07_collect_messages.rs`](src/ex07_collect_messages.rs): `Arc<Mutex<Vec<_>>>`, unwrapped after the threads finish.
-- [`ex08_multi_producer.rs`](src/ex08_multi_producer.rs): Several cloned `Sender`s feeding one channel.
-- [`ex09_parallel_parse.rs`](src/ex09_parallel_parse.rs): Threads that return `Result`s, collected in order.
-- [`ex10_shared_frequency.rs`](src/ex10_shared_frequency.rs): A shared `BTreeMap`, locked once per thread.
-- [`ex11_run_jobs.rs`](src/ex11_run_jobs.rs): `Box<dyn FnOnce() + Send>` jobs run in threads.
-- [`ex12_count_primes.rs`](src/ex12_count_primes.rs): Interleaved work split across scoped threads, plus module 1's prime test.
-
-Run the tests a few times. A concurrency bug can pass once and fail later, and these tests are designed to be deterministic when your code is correct.
-
 ## Further reading
 
 The Rust Book, chapter 16.

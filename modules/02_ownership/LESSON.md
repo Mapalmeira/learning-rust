@@ -146,36 +146,6 @@ A useful habit follows: functions that only read should accept `&str` instead of
 After a while, ownership becomes a design tool. A function signature tells you what it does with its arguments: `String` means it keeps or consumes them, `&T` means it only looks, and `&mut T` means it changes them.
 Python and Java signatures say nothing about this.
 
-## Exercises
-
-Each exercise has its own file in [`src/`](src/), named `exNN_<name>.rs`, with its tests at the bottom. Run them all with `cargo test -p ownership`, or one exercise with a filter such as `cargo test -p ownership ex02`.
-
-1. `count_vowels` reads a `&str` and walks over its characters.
-2. `first_word` returns a slice of its input, so nothing is copied.
-3. `append_exclamation` changes the caller's `String` through `&mut`.
-4. `shout` takes ownership of a `String` and returns a new one.
-5. `double_in_place` changes every element of a mutable slice.
-6. `swap_ends` mutates a slice and must handle slices that are too short.
-
-### Review exercises
-
-Exercises 7 to 18 practise this lesson again together with ideas from the earlier modules, so that they stay fresh. Each doc comment says which earlier exercise or module it reviews.
-
-- [`ex07_count_char.rs`](src/ex07_count_char.rs): Borrows a `&str` and compares characters.
-- [`ex08_last_word.rs`](src/ex08_last_word.rs): Returns a slice after the last space.
-- [`ex09_remove_spaces.rs`](src/ex09_remove_spaces.rs): Changes the caller's `String` through `&mut`.
-- [`ex10_capitalize.rs`](src/ex10_capitalize.rs): Takes ownership of a `String` and returns a new one.
-- [`ex11_sum_slice.rs`](src/ex11_sum_slice.rs): Reads a `&[i32]`, which accepts arrays and vectors alike.
-- [`ex12_reverse_in_place.rs`](src/ex12_reverse_in_place.rs): Swaps elements of a mutable slice in a loop.
-- [`ex13_longest_word.rs`](src/ex13_longest_word.rs): Returns the longest word as a slice of its input.
-- [`ex14_fizzbuzz_line.rs`](src/ex14_fizzbuzz_line.rs): Module 1's FizzBuzz, building an owned `String` piece by piece.
-- [`ex15_clamp_all.rs`](src/ex15_clamp_all.rs): Changes every element through `iter_mut`.
-- [`ex16_join_words.rs`](src/ex16_join_words.rs): Borrowed words in, a new owned `String` out.
-- [`ex17_zero_non_primes.rs`](src/ex17_zero_non_primes.rs): Module 1's prime test as a private helper, applied to a mutable slice.
-- [`ex18_inner.rs`](src/ex18_inner.rs): Returns a sub-slice of the caller's data.
-
-If the compiler rejects your code with "cannot borrow ... as mutable" or "use of moved value", reread the rules above before you try random fixes.
-
 ## Further reading
 
 The Rust Book, chapter 4.

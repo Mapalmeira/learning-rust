@@ -119,25 +119,6 @@ The output is `end of main`, `drop b`, `drop a`. You cannot call `drop` as a met
 | Change data behind a shared reference | `RefCell<T>`, usually inside an `Rc` |
 | Several owners, several threads | `Arc<T>` (module 9) |
 
-## Exercises
-
-Each exercise has its own file in [`src/`](src/), named `exNN_<name>.rs`, with its tests at the bottom. Run them all with `cargo test -p smart_pointers`, or one exercise with a filter such as `cargo test -p smart_pointers ex02`.
-
-1. `Bst` is a binary search tree built from `Option<Box<Node>>`. Implement `insert`, `contains` and `in_order`. Recursive helper functions defined inside the method are a good fit for `insert` and `in_order`.
-2. `SharedLog` is a log that several handles share through `Rc<RefCell<Vec<String>>>`.
-3. `Guard` implements `Drop` and records its own destruction. The tests check the reverse drop order.
-
-### Review exercises
-
-Exercises 4 to 9 practise this lesson again together with ideas from the earlier modules, so that they stay fresh. Each doc comment says which earlier exercise or module it reviews.
-
-- [`ex04_cons_list.rs`](src/ex04_cons_list.rs): A recursive enum with `Box`, walked both recursively and with a loop.
-- [`ex05_expression.rs`](src/ex05_expression.rs): An expression tree with `Box` children, evaluated with `?` on `Option`.
-- [`ex06_shared_counter.rs`](src/ex06_shared_counter.rs): Two closures that share state through `Rc<RefCell<_>>`.
-- [`ex07_pipeline.rs`](src/ex07_pipeline.rs): A `Vec` of `Box<dyn Fn>` built from names.
-- [`ex08_family_tree.rs`](src/ex08_family_tree.rs): `Weak` parent links that do not create a cycle.
-- [`ex09_registry.rs`](src/ex09_registry.rs): `Rc<RefCell<_>>` combined with `Drop`.
-
 ## Further reading
 
 The Rust Book, chapter 15.

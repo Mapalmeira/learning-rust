@@ -136,31 +136,6 @@ fn main() -> Result<(), Box<dyn Error>> {
 If `main` returns `Err`, the program prints the error and exits with a failure code.
 Use enums for libraries, where callers want to match on the cause, and `Box<dyn Error>` for applications.
 
-## Exercises
-
-Each exercise has its own file in [`src/`](src/), named `exNN_<name>.rs`, with its tests at the bottom. Run them all with `cargo test -p errors`, or one exercise with a filter such as `cargo test -p errors ex02`.
-
-1. `parse_age` converts text to a number and reports three different failures. Use `match` on the parse result.
-2. `Display` for `AgeError` writes a message for each variant.
-3. `sum_numbers` adds numbers and propagates the first parse failure with `?`.
-4. `From<ParseIntError>` for `PointError` is the glue that makes `?` convert errors.
-5. `parse_point` combines `split_once`, `ok_or` and `?`, using the `From` impl from the previous exercise.
-
-### Review exercises
-
-Exercises 6 to 15 practise this lesson again together with ideas from the earlier modules, so that they stay fresh. Each doc comment says which earlier exercise or module it reviews.
-
-- [`ex06_parse_bool.rs`](src/ex06_parse_bool.rs): `Result<bool, String>` and a `match` with several patterns per arm.
-- [`ex07_checked_divide.rs`](src/ex07_checked_divide.rs): An error enum with two causes and its `Display`.
-- [`ex08_parse_temperature.rs`](src/ex08_parse_temperature.rs): `strip_suffix`, `map_err` and module 1's conversion.
-- [`ex09_average.rs`](src/ex09_average.rs): `From` and `?` together, plus an error for empty input.
-- [`ex10_parse_hex_color.rs`](src/ex10_parse_hex_color.rs): Slicing, `from_str_radix` and a struct built from parsed parts.
-- [`ex11_account_errors.rs`](src/ex11_account_errors.rs): Methods that return `Result`, with an error variant that holds data.
-- [`ex12_parse_key_value.rs`](src/ex12_parse_key_value.rs): Returns borrowed slices inside a `Result`.
-- [`ex13_parse_all.rs`](src/ex13_parse_all.rs): Builds a `Vec` in a loop, stopping at the first error with `?`.
-- [`ex14_get_at.rs`](src/ex14_get_at.rs): `Option` to `Result` with `ok_or_else`.
-- [`ex15_parse_time.rs`](src/ex15_parse_time.rs): `From`, `?` and a range check after parsing.
-
 ## Further reading
 
 The Rust Book, chapter 9.

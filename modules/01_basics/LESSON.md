@@ -169,33 +169,6 @@ fn main() {
 
 Loops can be labelled (`'outer: for ...`) so that `break 'outer` leaves several levels at once.
 
-## Exercises
-
-Each exercise has its own file in [`src/`](src/), named `exNN_<name>.rs`, with its tests at the bottom. Run them all with `cargo test -p basics`, or one exercise with a filter such as `cargo test -p basics ex02`. The first five exercises cover this lesson, from easy to harder:
-
-1. `celsius_to_fahrenheit` practises float arithmetic. Watch the literals: `9` and `9.0` are different types.
-2. `fizzbuzz` practises `if` as an expression and `to_string`.
-3. `fibonacci` practises `let mut`, tuples and a `for` loop over a range.
-4. `is_prime` practises `while` and explicit numeric conversion with `as`.
-5. `collatz_steps` practises shadowing, `assert!` and a loop with a changing state.
-
-### Review exercises
-
-Exercises 6 to 15 practise this lesson again together with ideas from the earlier modules, so that they stay fresh. Each doc comment says which earlier exercise or module it reviews.
-
-- [`ex06_sum_of_digits.rs`](src/ex06_sum_of_digits.rs): Adds up the digits of a number with `%` and `/`.
-- [`ex07_factorial.rs`](src/ex07_factorial.rs): A `for` loop with an accumulator and a panic for inputs that overflow.
-- [`ex08_gcd.rs`](src/ex08_gcd.rs): Euclid's algorithm with tuple assignment.
-- [`ex09_is_leap_year.rs`](src/ex09_is_leap_year.rs): One boolean expression with `&&`, `||` and `!`.
-- [`ex10_letter_grade.rs`](src/ex10_letter_grade.rs): `match` on inclusive ranges, returning a `char`.
-- [`ex11_power.rs`](src/ex11_power.rs): Repeated multiplication in a loop.
-- [`ex12_min_max.rs`](src/ex12_min_max.rs): Returns two values at once in a tuple.
-- [`ex13_is_palindrome_number.rs`](src/ex13_is_palindrome_number.rs): Reverses digits in a wider integer type.
-- [`ex14_triangle_kind.rs`](src/ex14_triangle_kind.rs): Chained `if`/`else` expressions and overflow-safe addition.
-- [`ex15_sum_of_multiples.rs`](src/ex15_sum_of_multiples.rs): The FizzBuzz tests again, inside a loop with an accumulator.
-
-Start each one by reading its tests, which state the expected behaviour as examples.
-
 ## Further reading
 
 The Rust Book, chapters 1 and 3.
