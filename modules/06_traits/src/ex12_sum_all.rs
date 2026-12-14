@@ -1,6 +1,6 @@
 use std::ops::Add;
 
-/// Exercise 12. Adds up the elements of `items` for any type that supports `+`, starting from `T::default()`.
+/// Exercise 12. Adds up the elements of `items` for any type that supports `+`, starting from `T::default()`. The sum fits in `T`.
 pub fn sum_all<T: Add<Output = T> + Copy + Default>(items: &[T]) -> T {
     todo!()
 }

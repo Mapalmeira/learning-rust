@@ -9,7 +9,7 @@ pub struct Fraction {
 }
 
 impl Fraction {
-    /// Exercise 8a. Creates the fraction `numerator / denominator`; `Fraction::new(2, -4)` is `-1/2`.
+    /// Exercise 8a. Creates the fraction `numerator / denominator`; `Fraction::new(2, -4)` is `-1/2`. Zero is stored as `0/1`.
     ///
     /// # Panics
     /// Panics when `denominator` is 0, with a message that contains `zero denominator`.
@@ -19,6 +19,8 @@ impl Fraction {
 }
 
 /// Exercise 8b. `a + b` adds two fractions. The result is in lowest terms.
+///
+/// Operands are small enough that no product used by the arithmetic overflows an `i64`.
 impl Add for Fraction {
     type Output = Fraction;
 
@@ -28,6 +30,8 @@ impl Add for Fraction {
 }
 
 /// Exercise 8c. `a * b` multiplies two fractions. The result is in lowest terms.
+///
+/// Operands are small enough that no product used by the arithmetic overflows an `i64`.
 impl Mul for Fraction {
     type Output = Fraction;
 
@@ -163,6 +167,25 @@ mod tests {
         assert_eq!(fr(1, i64::MAX).to_string(), "1/9223372036854775807");
         assert_eq!(fr(1, -i64::MAX).to_string(), "-1/9223372036854775807");
         assert_eq!(fr(6_000_000_000_000, 9_000_000_000_000).to_string(), "2/3");
+    }
+
+    #[test]
+    fn zero_is_stored_as_zero_over_one() {
+        assert_eq!(fr(0, 5), fr(0, 1));
+        assert_eq!(fr(0, -3), fr(0, 1));
+        assert_eq!(fr(0, 5).to_string(), "0");
+        assert_eq!(fr(0, -3).to_string(), "0");
+    }
+
+    #[test]
+    fn operations_that_give_zero_are_stored_as_zero_over_one() {
+        let zero = fr(0, 1);
+        assert_eq!(fr(1, 2) + fr(-1, 2), zero);
+        assert_eq!(fr(-1, 3) + fr(1, 3), zero);
+        assert_eq!(fr(0, 5) * fr(3, 7), zero);
+        assert_eq!(fr(-4, 6) * fr(0, 1), zero);
+        assert_eq!(fr(2, 5) * fr(0, -9), zero);
+        assert_eq!((fr(1, 2) + fr(-1, 2)).to_string(), "0");
     }
 
     #[test]

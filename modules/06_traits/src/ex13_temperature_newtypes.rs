@@ -39,21 +39,19 @@ mod tests {
 
     #[test]
     fn celsius_to_fahrenheit() {
-        assert_eq!(Fahrenheit::from(Celsius(100.0)), Fahrenheit(212.0));
+        assert_close(Fahrenheit::from(Celsius(100.0)).0, 212.0);
     }
 
     #[test]
     fn fahrenheit_to_celsius_with_into() {
         let c: Celsius = Fahrenheit(32.0).into();
-        assert_eq!(c, Celsius(0.0));
+        assert_close(c.0, 0.0);
     }
 
     #[test]
     fn warmest_reading() {
-        assert_eq!(
-            warmest(&[Fahrenheit(50.0), Fahrenheit(212.0), Fahrenheit(-40.0)]),
-            Some(Celsius(100.0))
-        );
+        let c = warmest(&[Fahrenheit(50.0), Fahrenheit(212.0), Fahrenheit(-40.0)]).unwrap();
+        assert_close(c.0, 100.0);
     }
 
     #[test]

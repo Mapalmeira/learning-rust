@@ -39,7 +39,7 @@ pub fn run_plugins(plugins: &[Box<dyn Plugin>], value: i64) -> i64 {
     todo!()
 }
 
-/// Exercise 14d. Returns the names of the plugins joined with `" -> "`, for example `"double -> add 3"`.
+/// Exercise 14d. Returns the names of the plugins joined with `" -> "`, for example `"double -> add 3"`. An empty list gives `""`.
 pub fn describe_plugins(plugins: &[Box<dyn Plugin>]) -> String {
     todo!()
 }
