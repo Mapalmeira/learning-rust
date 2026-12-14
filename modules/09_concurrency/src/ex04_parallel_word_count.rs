@@ -16,27 +16,11 @@ mod tests {
     use super::*;
 
     /// Runs `f` on a helper thread and fails after a few seconds instead of hanging forever.
-    fn within_timeout<T: Send + 'static>(f: impl FnOnce() -> T + Send + 'static) -> T {
-        let (tx, rx) = std::sync::mpsc::channel();
-        let handle = thread::spawn(move || {
-            let _ = tx.send(f());
-        });
-        match rx.recv_timeout(std::time::Duration::from_secs(5)) {
-            Ok(value) => value,
-            Err(std::sync::mpsc::RecvTimeoutError::Timeout) => {
-                panic!("the call did not finish within 5 seconds (is a sender never dropped?)")
-            }
-            Err(std::sync::mpsc::RecvTimeoutError::Disconnected) => match handle.join() {
-                Err(payload) => std::panic::resume_unwind(payload),
-                Ok(()) => unreachable!(),
-            },
-        }
-    }
 
     #[test_guard::test]
     fn word_count_merges_all_texts() {
         let texts = vec!["a b a".to_string(), "B c".to_string(), "a".to_string()];
-        let counts = within_timeout(move || parallel_word_count(texts));
+        let counts = parallel_word_count(texts);
         let mut entries: Vec<_> = counts.into_iter().collect();
         entries.sort();
         assert_eq!(
@@ -51,14 +35,12 @@ mod tests {
 
     #[test_guard::test]
     fn word_count_of_no_text() {
-        assert!(within_timeout(|| parallel_word_count(vec![])).is_empty());
+        assert!(parallel_word_count(vec![]).is_empty());
     }
 
     fn count(texts: &[&str]) -> Vec<(String, usize)> {
         let texts: Vec<String> = texts.iter().map(|t| t.to_string()).collect();
-        let mut entries: Vec<_> = within_timeout(move || parallel_word_count(texts))
-            .into_iter()
-            .collect();
+        let mut entries: Vec<_> = parallel_word_count(texts).into_iter().collect();
         entries.sort();
         entries
     }

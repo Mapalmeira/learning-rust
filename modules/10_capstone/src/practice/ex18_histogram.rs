@@ -34,92 +34,91 @@ mod tests {
     use super::*;
 
     fn from_words(text: &str) -> Histogram {
-        let text = text.to_owned();
-        test_guard::bounded(move || Histogram::from_words(&text))
+        Histogram::from_words(text)
     }
 
-    #[test]
+    #[test_guard::test]
     fn bars_are_aligned() {
         let histogram = from_words("bird a A");
         assert_eq!(histogram.to_string(), "a    | ##\nbird | #");
     }
 
-    #[test]
+    #[test_guard::test]
     fn padding_counts_characters() {
         let histogram = from_words("pé pé x");
         assert_eq!(histogram.to_string(), "pé | ##\nx  | #");
     }
 
-    #[test]
+    #[test_guard::test]
     fn empty_histogram_prints_nothing() {
         assert_eq!(from_words("").to_string(), "");
     }
 
-    #[test]
+    #[test_guard::test]
     fn whitespace_only_text_prints_nothing() {
         assert_eq!(from_words(" \t\n ").to_string(), "");
     }
 
-    #[test]
+    #[test_guard::test]
     fn one_word_is_one_line_without_newline() {
         assert_eq!(from_words("x").to_string(), "x | #");
     }
 
-    #[test]
+    #[test_guard::test]
     fn bars_have_one_mark_per_occurrence() {
         let text = "a ".repeat(12);
         assert_eq!(from_words(&text).to_string(), "a | ############");
     }
 
-    #[test]
+    #[test_guard::test]
     fn words_are_split_on_any_whitespace() {
         let histogram = from_words("a\tb\n a   b\r\nc");
         assert_eq!(histogram.to_string(), "a | ##\nb | ##\nc | #");
     }
 
-    #[test]
+    #[test_guard::test]
     fn words_are_lower_cased_before_counting() {
         let histogram = from_words("Rust RUST rust");
         assert_eq!(histogram.to_string(), "rust | ###");
     }
 
-    #[test]
+    #[test_guard::test]
     fn unicode_words_are_lower_cased_too() {
         let histogram = from_words("ÉCOLE école");
         assert_eq!(histogram.to_string(), "école | ##");
     }
 
-    #[test]
+    #[test_guard::test]
     fn punctuation_belongs_to_the_word() {
         let histogram = from_words("a, a");
         assert_eq!(histogram.to_string(), "a  | #\na, | #");
     }
 
-    #[test]
+    #[test_guard::test]
     fn lines_are_alphabetical_whatever_the_input_order() {
         let histogram = from_words("pear fig apple fig");
         assert_eq!(histogram.to_string(), "apple | #\nfig   | ##\npear  | #");
     }
 
-    #[test]
+    #[test_guard::test]
     fn labels_of_equal_length_get_no_padding() {
         let histogram = from_words("ab cd ab");
         assert_eq!(histogram.to_string(), "ab | ##\ncd | #");
     }
 
-    #[test]
+    #[test_guard::test]
     fn the_width_is_that_of_the_longest_label_in_characters() {
         let histogram = from_words("abc éé");
         assert_eq!(histogram.to_string(), "abc | #\néé  | #");
     }
 
-    #[test]
+    #[test_guard::test]
     fn wide_characters_count_as_one_each() {
         let histogram = from_words("日本語 a");
         assert_eq!(histogram.to_string(), "a   | #\n日本語 | #");
     }
 
-    #[test]
+    #[test_guard::test]
     fn the_longest_label_may_come_first_or_last() {
         let histogram = from_words("aaaa b");
         assert_eq!(histogram.to_string(), "aaaa | #\nb    | #");

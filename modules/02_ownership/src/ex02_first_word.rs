@@ -10,69 +10,69 @@ pub fn first_word(text: &str) -> &str {
 mod tests {
     use super::*;
 
-    #[test]
+    #[test_guard::test]
     fn first_word_stops_at_the_first_space() {
         assert_eq!(first_word("hello brave world"), "hello");
     }
 
-    #[test]
+    #[test_guard::test]
     fn first_word_of_a_single_word() {
         assert_eq!(first_word("hello"), "hello");
     }
 
-    #[test]
+    #[test_guard::test]
     fn first_word_of_empty_text() {
         assert_eq!(first_word(""), "");
     }
 
-    #[test]
+    #[test_guard::test]
     fn first_word_of_text_starting_with_a_space_is_empty() {
         assert_eq!(first_word(" hello"), "");
     }
 
-    #[test]
+    #[test_guard::test]
     fn first_word_of_a_single_space_is_empty() {
         assert_eq!(first_word(" "), "");
     }
 
-    #[test]
+    #[test_guard::test]
     fn first_word_ignores_repeated_spaces_after_it() {
         assert_eq!(first_word("a   b"), "a");
     }
 
-    #[test]
+    #[test_guard::test]
     fn first_word_of_one_character_words() {
         assert_eq!(first_word("a b"), "a");
     }
 
-    #[test]
+    #[test_guard::test]
     fn first_word_keeps_a_trailing_space_out() {
         assert_eq!(first_word("hello "), "hello");
     }
 
-    #[test]
+    #[test_guard::test]
     fn only_a_space_separates_words() {
         assert_eq!(first_word("a\tb\nc d"), "a\tb\nc");
     }
 
-    #[test]
+    #[test_guard::test]
     fn first_word_keeps_multibyte_characters_whole() {
         assert_eq!(first_word("é→😀 ß"), "é→😀");
     }
 
-    #[test]
+    #[test_guard::test]
     fn first_word_is_a_slice_of_the_input() {
         let text = String::from("one two");
         assert!(std::ptr::eq(first_word(&text), &text[..3]));
     }
 
-    #[test]
+    #[test_guard::test]
     fn first_word_without_space_is_the_whole_input() {
         let text = String::from("single");
         assert!(std::ptr::eq(first_word(&text), text.as_str()));
     }
 
-    #[test]
+    #[test_guard::test]
     fn empty_first_word_points_at_the_start_of_the_input() {
         let text = String::from(" x");
         assert!(std::ptr::eq(first_word(&text), &text[..0]));

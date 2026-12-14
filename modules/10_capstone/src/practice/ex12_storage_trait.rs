@@ -60,7 +60,7 @@ impl<S: Storage> Storage for LoggingStorage<S> {
 mod tests {
     use super::*;
 
-    #[test]
+    #[test_guard::test]
     fn memory_storage_keeps_values() {
         let mut storage = MemoryStorage::default();
         storage.set("a", "1");
@@ -71,7 +71,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn get_or_falls_back_to_the_default() {
         let mut storage = MemoryStorage::default();
         storage.set("a", "1");
@@ -81,7 +81,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn logging_storage_records_sets() {
         let mut storage = LoggingStorage::new(MemoryStorage::default());
         storage.set("a", "1");
@@ -102,30 +102,30 @@ mod tests {
         }
     }
 
-    #[test]
+    #[test_guard::test]
     fn default_get_or_works_for_any_storage() {
         assert_eq!(Fixed(Some("v")).get_or("k", "d"), "v");
         assert_eq!(Fixed(None).get_or("k", "d"), "d");
     }
 
-    #[test]
+    #[test_guard::test]
     fn get_or_returns_an_empty_stored_value_instead_of_the_default() {
         let mut storage = MemoryStorage::default();
         storage.set("a", "");
         assert_eq!(storage.get_or("a", "?"), "");
     }
 
-    #[test]
+    #[test_guard::test]
     fn get_or_may_have_an_empty_default() {
         assert_eq!(MemoryStorage::default().get_or("a", ""), "");
     }
 
-    #[test]
+    #[test_guard::test]
     fn memory_storage_starts_empty() {
         assert_eq!(MemoryStorage::default().get("a"), None);
     }
 
-    #[test]
+    #[test_guard::test]
     fn memory_storage_keys_are_independent() {
         let mut storage = MemoryStorage::default();
         storage.set("a", "1");
@@ -136,7 +136,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn memory_storage_keeps_empty_values_and_unicode() {
         let mut storage = MemoryStorage::default();
         storage.set("a", "");
@@ -147,7 +147,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn logging_storage_logs_every_set_even_for_the_same_key() {
         let mut storage = LoggingStorage::new(MemoryStorage::default());
         storage.set("a", "1");
@@ -155,21 +155,21 @@ mod tests {
         assert_eq!(storage.log, vec!["set a", "set a"]);
     }
 
-    #[test]
+    #[test_guard::test]
     fn logging_storage_logs_the_key_and_not_the_value() {
         let mut storage = LoggingStorage::new(MemoryStorage::default());
         storage.set("my key", "secret value");
         assert_eq!(storage.log, vec!["set my key"]);
     }
 
-    #[test]
+    #[test_guard::test]
     fn logging_storage_forwards_set_to_the_inner_storage() {
         let mut storage = LoggingStorage::new(MemoryStorage::default());
         storage.set("a", "1");
         assert_eq!(storage.inner.get("a"), Some("1".to_string()));
     }
 
-    #[test]
+    #[test_guard::test]
     fn logging_storage_get_reads_from_the_inner_storage_and_logs_nothing() {
         let mut inner = MemoryStorage::default();
         inner.set("a", "1");
@@ -182,7 +182,7 @@ mod tests {
         assert!(storage.log.is_empty());
     }
 
-    #[test]
+    #[test_guard::test]
     fn logging_storages_can_be_nested() {
         let mut storage = LoggingStorage::new(LoggingStorage::new(MemoryStorage::default()));
         storage.set("a", "1");

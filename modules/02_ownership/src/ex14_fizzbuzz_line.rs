@@ -9,11 +9,7 @@ pub fn fizzbuzz_line(n: u32) -> String {
 mod tests {
     use super::*;
 
-    fn fizzbuzz_line(n: u32) -> String {
-        test_guard::bounded(move || super::fizzbuzz_line(n))
-    }
-
-    #[test]
+    #[test_guard::test]
     fn fizzbuzz_line_up_to_fifteen() {
         assert_eq!(
             fizzbuzz_line(15),
@@ -21,17 +17,17 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn fizzbuzz_line_of_one() {
         assert_eq!(fizzbuzz_line(1), "1");
     }
 
-    #[test]
+    #[test_guard::test]
     fn fizzbuzz_line_of_zero_is_empty() {
         assert_eq!(fizzbuzz_line(0), "");
     }
 
-    #[test]
+    #[test_guard::test]
     fn fizzbuzz_line_of_small_values() {
         let cases = [
             (2, "1 2"),
@@ -45,7 +41,7 @@ mod tests {
         }
     }
 
-    #[test]
+    #[test_guard::test]
     fn fizzbuzz_line_ends_with_the_last_word_exactly() {
         for (n, last) in [
             (9, "Fizz"),
@@ -59,7 +55,7 @@ mod tests {
         }
     }
 
-    #[test]
+    #[test_guard::test]
     fn fizzbuzz_line_has_no_leading_or_trailing_space() {
         for n in [1, 3, 5, 15, 30] {
             let line = fizzbuzz_line(n);
@@ -67,21 +63,21 @@ mod tests {
         }
     }
 
-    #[test]
+    #[test_guard::test]
     fn fizzbuzz_line_has_exactly_one_space_between_words() {
         let line = fizzbuzz_line(30);
         assert_eq!(line.matches(' ').count(), 29);
         assert!(!line.contains("  "));
     }
 
-    #[test]
+    #[test_guard::test]
     fn fizzbuzz_line_of_thirty_has_a_second_fizzbuzz() {
         let line = fizzbuzz_line(30);
         assert!(line.ends_with("29 FizzBuzz"));
         assert_eq!(line.matches("FizzBuzz").count(), 2);
     }
 
-    #[test]
+    #[test_guard::test]
     fn fizzbuzz_line_matches_the_rules_for_every_number_up_to_one_hundred() {
         let line = fizzbuzz_line(100);
         let words: Vec<&str> = line.split(' ').collect();

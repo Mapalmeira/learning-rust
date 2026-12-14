@@ -36,12 +36,7 @@ pub fn parse_table(text: &str) -> Result<Vec<Person>, TableError> {
 mod tests {
     use super::*;
 
-    fn parse_table(text: &str) -> Result<Vec<Person>, TableError> {
-        let text = text.to_owned();
-        test_guard::bounded(move || super::parse_table(&text))
-    }
-
-    #[test]
+    #[test_guard::test]
     fn rows_are_parsed() {
         let people = parse_table("Ada, 36, London\n\nAlan,41,Wilmslow").unwrap();
         assert_eq!(
@@ -61,13 +56,13 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn wrong_field_count_reports_the_line() {
         let error = parse_table("Ada,36,London\n\nGrace,85").unwrap_err();
         assert_eq!(error.to_string(), "line 3: expected 3 fields, found 2");
     }
 
-    #[test]
+    #[test_guard::test]
     fn bad_age_reports_the_text() {
         let error = parse_table("Ada, old, London").unwrap_err();
         assert_eq!(
@@ -80,7 +75,7 @@ mod tests {
         assert_eq!(error.to_string(), "line 1: bad age 'old'");
     }
 
-    #[test]
+    #[test_guard::test]
     fn empty_table() {
         assert_eq!(parse_table(""), Ok(vec![]));
     }
@@ -93,12 +88,12 @@ mod tests {
         }
     }
 
-    #[test]
+    #[test_guard::test]
     fn a_blank_table_has_no_rows() {
         assert_eq!(parse_table("  \n\n   \n"), Ok(vec![]));
     }
 
-    #[test]
+    #[test_guard::test]
     fn fields_are_trimmed_and_inner_spaces_are_kept() {
         assert_eq!(
             parse_table("  Ada Lovelace ,  36 ,  Saint  Petersburg  "),
@@ -106,7 +101,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn rows_keep_the_order_of_the_lines() {
         assert_eq!(
             parse_table("B,2,y\nA,1,x\nC,3,z\n"),
@@ -118,7 +113,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn the_age_range_is_zero_to_255() {
         assert_eq!(
             parse_table("a,0,x\nb,255,y"),
@@ -126,7 +121,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn an_age_above_255_is_bad() {
         let error = parse_table("a,256,x").unwrap_err();
         assert_eq!(
@@ -138,7 +133,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn a_negative_or_fractional_age_is_bad() {
         assert_eq!(
             parse_table("a,-1,x"),
@@ -156,7 +151,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn an_empty_age_is_bad_and_reported_as_empty_text() {
         assert_eq!(
             parse_table("a,,x"),
@@ -171,7 +166,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn the_bad_age_text_is_trimmed() {
         assert_eq!(
             parse_table("a,  old  ,x"),
@@ -182,7 +177,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn too_few_fields() {
         assert_eq!(
             parse_table("Grace"),
@@ -194,7 +189,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn too_many_fields() {
         assert_eq!(
             parse_table("a,1,b,c"),
@@ -206,7 +201,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn the_field_count_is_checked_before_the_age() {
         assert_eq!(
             parse_table("a,old,b,c"),
@@ -218,7 +213,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn line_numbers_start_at_one_and_count_blank_lines() {
         assert_eq!(
             parse_table("\n\na,x,b"),
@@ -229,7 +224,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn whitespace_only_lines_are_skipped_but_counted() {
         assert_eq!(
             parse_table("a,1,x\n   \nb"),
@@ -237,7 +232,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn the_first_error_stops_the_parse() {
         assert_eq!(
             parse_table("a,1,x\nb,old,y\nc"),
@@ -248,12 +243,12 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn a_final_newline_adds_no_row_and_no_error() {
         assert_eq!(parse_table("a,1,x\n"), Ok(vec![person("a", 1, "x")]));
     }
 
-    #[test]
+    #[test_guard::test]
     fn unicode_fields_are_kept() {
         assert_eq!(
             parse_table("Zoë, 30, Zürich"),
@@ -261,7 +256,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn display_of_each_error() {
         assert_eq!(
             TableError::FieldCount { line: 12, found: 4 }.to_string(),

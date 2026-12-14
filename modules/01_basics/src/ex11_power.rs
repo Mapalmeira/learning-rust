@@ -9,41 +9,37 @@ pub fn power(base: i64, exp: u32) -> i64 {
 mod tests {
     use super::*;
 
-    fn power(base: i64, exp: u32) -> i64 {
-        test_guard::bounded(move || super::power(base, exp))
-    }
-
-    #[test]
+    #[test_guard::test]
     fn power_of_two() {
         assert_eq!(power(2, 10), 1024);
     }
 
-    #[test]
+    #[test_guard::test]
     fn power_zero_is_one() {
         assert_eq!((power(5, 0), power(0, 0)), (1, 1));
     }
 
-    #[test]
+    #[test_guard::test]
     fn negative_base_alternates_sign() {
         assert_eq!((power(-3, 3), power(-3, 4)), (-27, 81));
     }
 
-    #[test]
+    #[test_guard::test]
     fn power_of_one_to_any_exponent_is_one() {
         assert_eq!((power(1, 1), power(1, 1_000_000)), (1, 1));
     }
 
-    #[test]
+    #[test_guard::test]
     fn power_of_minus_one_alternates() {
         assert_eq!((power(-1, 1_000_000), power(-1, 1_000_001)), (1, -1));
     }
 
-    #[test]
+    #[test_guard::test]
     fn power_of_zero_to_a_positive_exponent_is_zero() {
         assert_eq!((power(0, 1), power(0, 5)), (0, 0));
     }
 
-    #[test]
+    #[test_guard::test]
     fn power_with_exponent_one_returns_the_base() {
         assert_eq!(
             (
@@ -56,39 +52,37 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn power_largest_results_that_fit_for_positive_bases() {
         assert_eq!(power(2, 62), 4_611_686_018_427_387_904);
         assert_eq!(power(3, 39), 4_052_555_153_018_976_267);
         assert_eq!(power(10, 18), 1_000_000_000_000_000_000);
     }
 
-    #[test]
+    #[test_guard::test]
     fn power_result_is_exactly_i64_min() {
         assert_eq!(power(-2, 63), i64::MIN);
     }
 
-    #[test]
+    #[test_guard::test]
     fn power_negative_base_with_large_results() {
         assert_eq!(power(-10, 18), 1_000_000_000_000_000_000);
         assert_eq!(power(-10, 17), -100_000_000_000_000_000);
         assert_eq!(power(-3, 39), -4_052_555_153_018_976_267);
     }
 
-    #[test]
+    #[test_guard::test]
     fn power_matches_repeated_multiplication_for_small_values() {
-        test_guard::bounded(|| {
-            for base in -6..=6i64 {
-                let mut expected = 1;
-                for exp in 0..=12u32 {
-                    assert_eq!(
-                        super::power(base, exp),
-                        expected,
-                        "base = {base}, exp = {exp}"
-                    );
-                    expected *= base;
-                }
+        for base in -6..=6i64 {
+            let mut expected = 1;
+            for exp in 0..=12u32 {
+                assert_eq!(
+                    super::power(base, exp),
+                    expected,
+                    "base = {base}, exp = {exp}"
+                );
+                expected *= base;
             }
-        });
+        }
     }
 }

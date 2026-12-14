@@ -10,77 +10,73 @@ pub fn capitalize(text: String) -> String {
 mod tests {
     use super::*;
 
-    fn capitalize(text: String) -> String {
-        test_guard::bounded(move || super::capitalize(text))
-    }
-
-    #[test]
+    #[test_guard::test]
     fn capitalize_changes_only_the_first_character() {
         assert_eq!(capitalize(String::from("hello World")), "Hello World");
     }
 
-    #[test]
+    #[test_guard::test]
     fn capitalize_handles_multibyte_characters() {
         assert_eq!(capitalize(String::from("élan")), "Élan");
     }
 
-    #[test]
+    #[test_guard::test]
     fn capitalize_of_empty_text() {
         assert_eq!(capitalize(String::new()), "");
     }
 
-    #[test]
+    #[test_guard::test]
     fn capitalize_of_a_single_letter() {
         assert_eq!(capitalize(String::from("a")), "A");
     }
 
-    #[test]
+    #[test_guard::test]
     fn capitalize_keeps_a_text_that_is_already_capitalized() {
         assert_eq!(capitalize(String::from("Hello")), "Hello");
     }
 
-    #[test]
+    #[test_guard::test]
     fn capitalize_does_not_lower_the_rest() {
         assert_eq!(capitalize(String::from("hELLO wORLD")), "HELLO wORLD");
     }
 
-    #[test]
+    #[test_guard::test]
     fn capitalize_keeps_a_text_that_starts_with_a_digit() {
         assert_eq!(capitalize(String::from("1abc")), "1abc");
     }
 
-    #[test]
+    #[test_guard::test]
     fn capitalize_does_not_skip_a_leading_space() {
         assert_eq!(capitalize(String::from(" abc")), " abc");
     }
 
-    #[test]
+    #[test_guard::test]
     fn capitalize_expands_a_first_character_with_a_longer_upper_case() {
         assert_eq!(capitalize(String::from("ßa")), "SSa");
     }
 
-    #[test]
+    #[test_guard::test]
     fn capitalize_of_a_single_sharp_s() {
         assert_eq!(capitalize(String::from("ß")), "SS");
     }
 
-    #[test]
+    #[test_guard::test]
     fn capitalize_keeps_a_sharp_s_that_is_not_first() {
         assert_eq!(capitalize(String::from("aß")), "Aß");
     }
 
-    #[test]
+    #[test_guard::test]
     fn capitalize_keeps_a_first_character_without_upper_case() {
         assert_eq!(capitalize(String::from("😀ab")), "😀ab");
         assert_eq!(capitalize(String::from("→ab")), "→ab");
     }
 
-    #[test]
+    #[test_guard::test]
     fn capitalize_keeps_multibyte_characters_after_the_first() {
         assert_eq!(capitalize(String::from("aé→😀")), "Aé→😀");
     }
 
-    #[test]
+    #[test_guard::test]
     fn capitalize_of_a_non_latin_letter() {
         assert_eq!(capitalize(String::from("привет мир")), "Привет мир");
     }

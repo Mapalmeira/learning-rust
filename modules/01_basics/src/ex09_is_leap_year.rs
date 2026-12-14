@@ -11,27 +11,27 @@ pub fn is_leap_year(year: u32) -> bool {
 mod tests {
     use super::*;
 
-    #[test]
+    #[test_guard::test]
     fn leap_year_divisible_by_four() {
         assert!(is_leap_year(2024));
     }
 
-    #[test]
+    #[test_guard::test]
     fn common_year_not_divisible_by_four() {
         assert!(!is_leap_year(2023));
     }
 
-    #[test]
+    #[test_guard::test]
     fn century_is_not_a_leap_year() {
         assert!(!is_leap_year(1900));
     }
 
-    #[test]
+    #[test_guard::test]
     fn century_divisible_by_four_hundred_is_a_leap_year() {
         assert!(is_leap_year(2000));
     }
 
-    #[test]
+    #[test_guard::test]
     fn leap_year_table() {
         let cases = [
             (1, false),
@@ -59,26 +59,26 @@ mod tests {
         }
     }
 
-    #[test]
+    #[test_guard::test]
     fn leap_year_zero_is_divisible_by_four_hundred() {
         assert!(is_leap_year(0));
     }
 
-    #[test]
+    #[test_guard::test]
     fn leap_year_every_multiple_of_four_hundred() {
         for year in (400..=4000).step_by(400) {
             assert!(is_leap_year(year), "year = {year}");
         }
     }
 
-    #[test]
+    #[test_guard::test]
     fn leap_year_every_other_century_is_common() {
         for year in (100..=4000).step_by(100).filter(|y| y % 400 != 0) {
             assert!(!is_leap_year(year), "year = {year}");
         }
     }
 
-    #[test]
+    #[test_guard::test]
     fn leap_year_odd_and_two_mod_four_years_are_common() {
         for year in 1..=400 {
             if year % 4 != 0 {
@@ -87,7 +87,7 @@ mod tests {
         }
     }
 
-    #[test]
+    #[test_guard::test]
     fn leap_year_at_the_end_of_the_u32_range() {
         assert!(!is_leap_year(u32::MAX));
         assert!(is_leap_year(4_294_967_292));

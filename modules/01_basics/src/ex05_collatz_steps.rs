@@ -14,72 +14,66 @@ pub fn collatz_steps(n: u64) -> u32 {
 mod tests {
     use super::*;
 
-    fn collatz_steps(n: u64) -> u32 {
-        test_guard::bounded(move || super::collatz_steps(n))
-    }
-
-    #[test]
+    #[test_guard::test]
     fn collatz_of_one_takes_no_steps() {
         assert_eq!(collatz_steps(1), 0);
     }
 
-    #[test]
+    #[test_guard::test]
     fn collatz_of_six() {
         assert_eq!(collatz_steps(6), 8);
     }
 
-    #[test]
+    #[test_guard::test]
     fn collatz_of_twenty_seven() {
         assert_eq!(collatz_steps(27), 111);
     }
 
-    #[test]
+    #[test_guard::test]
     #[should_panic(expected = "n >= 1")]
     fn collatz_rejects_zero() {
         collatz_steps(0);
     }
 
-    #[test]
+    #[test_guard::test]
     fn collatz_of_two_takes_one_step() {
         assert_eq!(collatz_steps(2), 1);
     }
 
-    #[test]
+    #[test_guard::test]
     fn collatz_of_three_goes_up_before_coming_down() {
         assert_eq!(collatz_steps(3), 7);
     }
 
-    #[test]
+    #[test_guard::test]
     fn collatz_of_powers_of_two_halves_each_step() {
         assert_eq!(collatz_steps(1 << 10), 10);
         assert_eq!(collatz_steps(1 << 40), 40);
         assert_eq!(collatz_steps(1 << 62), 62);
     }
 
-    #[test]
+    #[test_guard::test]
     fn collatz_known_long_sequences() {
         assert_eq!(collatz_steps(97), 118);
         assert_eq!(collatz_steps(9663), 184);
         assert_eq!(collatz_steps(837_799), 524);
     }
 
-    #[test]
+    #[test_guard::test]
     fn collatz_values_beyond_the_u32_range() {
         assert_eq!(collatz_steps((1 << 32) + 1), 252);
         assert_eq!(collatz_steps((1 << 40) + 3), 154);
         assert_eq!(collatz_steps(1 << 32), 32);
     }
 
-    #[test]
+    #[test_guard::test]
     fn collatz_steps_of_n_and_twice_n_differ_by_one() {
-        test_guard::bounded(|| {
-            for n in 1..200u64 {
-                assert_eq!(
-                    super::collatz_steps(2 * n),
-                    super::collatz_steps(n) + 1,
-                    "n = {n}"
-                );
-            }
-        });
+        for n in 1..200u64 {
+            assert_eq!(
+                super::collatz_steps(2 * n),
+                super::collatz_steps(n) + 1,
+                "n = {n}"
+            );
+        }
     }
 }

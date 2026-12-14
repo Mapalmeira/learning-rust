@@ -39,13 +39,13 @@ impl SharedLog {
 mod tests {
     use super::*;
 
-    #[test]
+    #[test_guard::test]
     fn new_log_has_one_handle_and_no_entries() {
         let log = SharedLog::new();
         assert_eq!((log.handle_count(), log.entries()), (1, vec![]));
     }
 
-    #[test]
+    #[test_guard::test]
     fn handles_share_the_same_entries() {
         let log = SharedLog::new();
         let other = log.handle();
@@ -53,14 +53,14 @@ mod tests {
         assert_eq!(log.entries(), vec!["from other"]);
     }
 
-    #[test]
+    #[test_guard::test]
     fn handle_count_grows_with_each_handle() {
         let log = SharedLog::new();
         let _other = log.handle();
         assert_eq!(log.handle_count(), 2);
     }
 
-    #[test]
+    #[test_guard::test]
     fn handle_count_shrinks_when_a_handle_is_dropped() {
         let log = SharedLog::new();
         let other = log.handle();
@@ -68,7 +68,7 @@ mod tests {
         assert_eq!(log.handle_count(), 1);
     }
 
-    #[test]
+    #[test_guard::test]
     fn entries_are_oldest_first() {
         let log = SharedLog::new();
         log.log("one");
@@ -77,7 +77,7 @@ mod tests {
         assert_eq!(log.entries(), vec!["one", "two", "three"]);
     }
 
-    #[test]
+    #[test_guard::test]
     fn messages_from_different_handles_keep_the_global_order() {
         let log = SharedLog::new();
         let other = log.handle();
@@ -88,7 +88,7 @@ mod tests {
         assert_eq!(log.entries(), vec!["a", "b", "c"]);
     }
 
-    #[test]
+    #[test_guard::test]
     fn handle_sees_messages_logged_before_it_was_created() {
         let log = SharedLog::new();
         log.log("early");
@@ -96,7 +96,7 @@ mod tests {
         assert_eq!(other.entries(), vec!["early"]);
     }
 
-    #[test]
+    #[test_guard::test]
     fn entries_returns_a_copy() {
         let log = SharedLog::new();
         log.log("kept");
@@ -106,7 +106,7 @@ mod tests {
         assert_eq!(log.entries(), vec!["kept"]);
     }
 
-    #[test]
+    #[test_guard::test]
     fn entries_taken_earlier_do_not_change_later() {
         let log = SharedLog::new();
         log.log("a");
@@ -115,7 +115,7 @@ mod tests {
         assert_eq!(before, vec!["a"]);
     }
 
-    #[test]
+    #[test_guard::test]
     fn empty_and_non_ascii_messages_are_stored_exactly() {
         let log = SharedLog::new();
         log.log("");
@@ -124,7 +124,7 @@ mod tests {
         assert_eq!(log.entries(), vec!["", "  spaced  ", "héllo wörld ✓"]);
     }
 
-    #[test]
+    #[test_guard::test]
     fn equal_messages_are_all_kept() {
         let log = SharedLog::new();
         log.log("same");
@@ -132,7 +132,7 @@ mod tests {
         assert_eq!(log.entries(), vec!["same", "same"]);
     }
 
-    #[test]
+    #[test_guard::test]
     fn handle_count_is_the_same_from_every_handle() {
         let log = SharedLog::new();
         let second = log.handle();
@@ -147,7 +147,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn handle_count_does_not_change_when_logging_or_reading() {
         let log = SharedLog::new();
         let _other = log.handle();
@@ -156,7 +156,7 @@ mod tests {
         assert_eq!(log.handle_count(), 2);
     }
 
-    #[test]
+    #[test_guard::test]
     fn separate_logs_are_independent() {
         let first = SharedLog::new();
         let second = SharedLog::new();
@@ -165,7 +165,7 @@ mod tests {
         assert_eq!((first.handle_count(), second.handle_count()), (1, 1));
     }
 
-    #[test]
+    #[test_guard::test]
     fn entries_survive_when_the_original_handle_is_dropped() {
         let log = SharedLog::new();
         let other = log.handle();
@@ -175,7 +175,7 @@ mod tests {
         assert_eq!(other.handle_count(), 1);
     }
 
-    #[test]
+    #[test_guard::test]
     fn dropping_one_of_three_handles_leaves_two() {
         let log = SharedLog::new();
         let second = log.handle();

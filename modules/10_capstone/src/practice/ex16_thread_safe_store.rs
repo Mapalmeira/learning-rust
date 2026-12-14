@@ -32,29 +32,25 @@ mod tests {
     use super::*;
     use std::thread;
 
-    #[test]
+    #[test_guard::test]
     fn set_and_get() {
-        test_guard::bounded(|| {
-            let store = ThreadSafeStore::default();
-            store.set("a", 5);
-            assert_eq!((store.get("a"), store.get("b")), (Some(5), None));
-        });
+        let store = ThreadSafeStore::default();
+        store.set("a", 5);
+        assert_eq!((store.get("a"), store.get("b")), (Some(5), None));
     }
 
-    #[test]
+    #[test_guard::test]
     fn increment_starts_from_zero() {
-        test_guard::bounded(|| {
-            let store = ThreadSafeStore::default();
-            assert_eq!(
-                (store.increment("hits", 2), store.increment("hits", 3)),
-                (2, 5)
-            );
-        });
+        let store = ThreadSafeStore::default();
+        assert_eq!(
+            (store.increment("hits", 2), store.increment("hits", 3)),
+            (2, 5)
+        );
     }
 
-    #[test]
+    #[test_guard::test]
     fn concurrent_increments_are_not_lost() {
-        let total = test_guard::bounded(|| {
+        let total = {
             let store = ThreadSafeStore::default();
             let handles: Vec<_> = (0..8)
                 .map(|_| {
@@ -70,62 +66,62 @@ mod tests {
                 handle.join().unwrap();
             }
             store.get("hits")
-        });
+        };
         assert_eq!(total, Some(8000));
     }
 
-    #[test]
+    #[test_guard::test]
     fn set_replaces_the_previous_value() {
-        let value = test_guard::bounded(|| {
+        let value = {
             let store = ThreadSafeStore::default();
             store.set("a", 5);
             store.set("a", -7);
             store.get("a")
-        });
+        };
         assert_eq!(value, Some(-7));
     }
 
-    #[test]
+    #[test_guard::test]
     fn zero_is_a_stored_value() {
-        let value = test_guard::bounded(|| {
+        let value = {
             let store = ThreadSafeStore::default();
             store.set("a", 0);
             store.get("a")
-        });
+        };
         assert_eq!(value, Some(0));
     }
 
-    #[test]
+    #[test_guard::test]
     fn increment_returns_the_new_value() {
-        let (returned, stored) = test_guard::bounded(|| {
+        let (returned, stored) = {
             let store = ThreadSafeStore::default();
             (store.increment("a", 4), store.get("a"))
-        });
+        };
         assert_eq!((returned, stored), (4, Some(4)));
     }
 
-    #[test]
+    #[test_guard::test]
     fn increment_by_zero_creates_the_key() {
-        let (returned, stored) = test_guard::bounded(|| {
+        let (returned, stored) = {
             let store = ThreadSafeStore::default();
             (store.increment("a", 0), store.get("a"))
-        });
+        };
         assert_eq!((returned, stored), (0, Some(0)));
     }
 
-    #[test]
+    #[test_guard::test]
     fn increment_adds_to_a_value_that_was_set() {
-        let value = test_guard::bounded(|| {
+        let value = {
             let store = ThreadSafeStore::default();
             store.set("a", 10);
             store.increment("a", 5)
-        });
+        };
         assert_eq!(value, 15);
     }
 
-    #[test]
+    #[test_guard::test]
     fn increment_by_a_negative_amount_subtracts() {
-        let (first, second, stored) = test_guard::bounded(|| {
+        let (first, second, stored) = {
             let store = ThreadSafeStore::default();
             store.set("a", 10);
             (
@@ -133,54 +129,54 @@ mod tests {
                 store.increment("a", -20),
                 store.get("a"),
             )
-        });
+        };
         assert_eq!((first, second, stored), (7, -13, Some(-13)));
     }
 
-    #[test]
+    #[test_guard::test]
     fn increment_of_a_missing_key_by_a_negative_amount() {
-        let value = test_guard::bounded(|| ThreadSafeStore::default().increment("a", -2));
+        let value = ThreadSafeStore::default().increment("a", -2);
         assert_eq!(value, -2);
     }
 
-    #[test]
+    #[test_guard::test]
     fn increment_reaches_the_largest_value_without_overflow() {
-        let (top, big) = test_guard::bounded(|| {
+        let (top, big) = {
             let store = ThreadSafeStore::default();
             store.set("a", i64::MAX - 1);
             store.set("b", 3_000_000_000);
             (store.increment("a", 1), store.increment("b", 3_000_000_000))
-        });
+        };
         assert_eq!((top, big), (i64::MAX, 6_000_000_000));
     }
 
-    #[test]
+    #[test_guard::test]
     fn keys_are_independent() {
-        let values = test_guard::bounded(|| {
+        let values = {
             let store = ThreadSafeStore::default();
             store.increment("a", 1);
             store.increment("b", 10);
             store.set("c", 100);
             (store.get("a"), store.get("b"), store.get("c"))
-        });
+        };
         assert_eq!(values, (Some(1), Some(10), Some(100)));
     }
 
-    #[test]
+    #[test_guard::test]
     fn handles_share_the_same_map() {
-        let value = test_guard::bounded(|| {
+        let value = {
             let store = ThreadSafeStore::default();
             let other = store.clone();
             other.set("a", 1);
             store.increment("a", 1);
             other.get("a")
-        });
+        };
         assert_eq!(value, Some(2));
     }
 
-    #[test]
+    #[test_guard::test]
     fn every_concurrent_increment_gets_its_own_new_value() {
-        let seen = test_guard::bounded(|| {
+        let seen = {
             let store = ThreadSafeStore::default();
             let handles: Vec<_> = (0..4)
                 .map(|_| {
@@ -198,13 +194,13 @@ mod tests {
                 .collect();
             seen.sort();
             seen
-        });
+        };
         assert_eq!(seen, (1..=1000).collect::<Vec<i64>>());
     }
 
-    #[test]
+    #[test_guard::test]
     fn concurrent_increments_and_decrements_cancel_out() {
-        let balance = test_guard::bounded(|| {
+        let balance = {
             let store = ThreadSafeStore::default();
             let handles: Vec<_> = [1, -1, 1, -1]
                 .into_iter()
@@ -221,13 +217,13 @@ mod tests {
                 handle.join().unwrap();
             }
             store.get("balance")
-        });
+        };
         assert_eq!(balance, Some(0));
     }
 
-    #[test]
+    #[test_guard::test]
     fn concurrent_sets_of_different_keys_are_all_kept() {
-        let values = test_guard::bounded(|| {
+        let values = {
             let store = ThreadSafeStore::default();
             let handles: Vec<_> = (0..8)
                 .map(|n| {
@@ -241,7 +237,7 @@ mod tests {
             (0..8)
                 .map(|n| store.get(&format!("key{n}")))
                 .collect::<Vec<_>>()
-        });
+        };
         assert_eq!(values, (0..8).map(Some).collect::<Vec<_>>());
     }
 }

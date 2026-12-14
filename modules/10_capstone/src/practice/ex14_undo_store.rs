@@ -32,7 +32,7 @@ impl UndoStore {
 mod tests {
     use super::*;
 
-    #[test]
+    #[test_guard::test]
     fn undo_restores_the_previous_value() {
         let mut store = UndoStore::default();
         store.set("a", "1");
@@ -41,7 +41,7 @@ mod tests {
         assert_eq!(store.get("a"), Some("1"));
     }
 
-    #[test]
+    #[test_guard::test]
     fn undo_removes_a_new_key() {
         let mut store = UndoStore::default();
         store.set("a", "1");
@@ -49,7 +49,7 @@ mod tests {
         assert_eq!(store.get("a"), None);
     }
 
-    #[test]
+    #[test_guard::test]
     fn undo_goes_back_step_by_step() {
         let mut store = UndoStore::default();
         store.set("a", "1");
@@ -60,17 +60,17 @@ mod tests {
         assert_eq!((store.get("a"), store.get("b")), (Some("1"), None));
     }
 
-    #[test]
+    #[test_guard::test]
     fn nothing_to_undo() {
         assert!(!UndoStore::default().undo());
     }
 
-    #[test]
+    #[test_guard::test]
     fn a_new_store_has_no_values() {
         assert_eq!(UndoStore::default().get("a"), None);
     }
 
-    #[test]
+    #[test_guard::test]
     fn set_replaces_the_value() {
         let mut store = UndoStore::default();
         store.set("a", "1");
@@ -78,7 +78,7 @@ mod tests {
         assert_eq!(store.get("a"), Some("2"));
     }
 
-    #[test]
+    #[test_guard::test]
     fn keys_are_independent() {
         let mut store = UndoStore::default();
         store.set("a", "1");
@@ -89,7 +89,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn undo_answers_true_once_per_set() {
         let mut store = UndoStore::default();
         store.set("a", "1");
@@ -101,7 +101,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn undoing_every_set_of_a_key_removes_it() {
         let mut store = UndoStore::default();
         store.set("a", "1");
@@ -111,7 +111,7 @@ mod tests {
         assert_eq!(store.get("a"), None);
     }
 
-    #[test]
+    #[test_guard::test]
     fn nothing_to_undo_stays_false_and_changes_nothing() {
         let mut store = UndoStore::default();
         store.set("a", "1");
@@ -120,7 +120,7 @@ mod tests {
         assert_eq!(store.get("a"), None);
     }
 
-    #[test]
+    #[test_guard::test]
     fn undo_leaves_the_other_keys_alone() {
         let mut store = UndoStore::default();
         store.set("a", "1");
@@ -129,7 +129,7 @@ mod tests {
         assert_eq!((store.get("a"), store.get("b")), (Some("1"), None));
     }
 
-    #[test]
+    #[test_guard::test]
     fn undo_restores_an_empty_previous_value() {
         let mut store = UndoStore::default();
         store.set("a", "");
@@ -138,7 +138,7 @@ mod tests {
         assert_eq!(store.get("a"), Some(""));
     }
 
-    #[test]
+    #[test_guard::test]
     fn setting_the_same_value_again_is_a_step_of_its_own() {
         let mut store = UndoStore::default();
         store.set("a", "1");
@@ -149,7 +149,7 @@ mod tests {
         assert_eq!(store.get("a"), None);
     }
 
-    #[test]
+    #[test_guard::test]
     fn a_set_after_an_undo_is_the_next_step_to_undo() {
         let mut store = UndoStore::default();
         store.set("a", "1");
@@ -162,7 +162,7 @@ mod tests {
         assert_eq!(store.get("a"), None);
     }
 
-    #[test]
+    #[test_guard::test]
     fn undo_does_not_redo_an_undone_step() {
         let mut store = UndoStore::default();
         store.set("a", "1");
@@ -173,7 +173,7 @@ mod tests {
         assert_eq!(store.get("a"), None);
     }
 
-    #[test]
+    #[test_guard::test]
     fn unicode_values_are_restored() {
         let mut store = UndoStore::default();
         store.set("clé", "日本");

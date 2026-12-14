@@ -51,7 +51,7 @@ impl Drop for Handle {
 mod tests {
     use super::*;
 
-    #[test]
+    #[test_guard::test]
     fn open_handles_are_listed() {
         let registry = Registry::new();
         let _a = registry.open("a.txt");
@@ -59,7 +59,7 @@ mod tests {
         assert_eq!(registry.open_names(), vec!["a.txt", "b.txt"]);
     }
 
-    #[test]
+    #[test_guard::test]
     fn dropping_a_handle_closes_it() {
         let registry = Registry::new();
         let a = registry.open("a.txt");
@@ -68,7 +68,7 @@ mod tests {
         assert_eq!(registry.open_names(), vec!["b.txt"]);
     }
 
-    #[test]
+    #[test_guard::test]
     fn same_name_opened_twice_closes_once() {
         let registry = Registry::new();
         let first = registry.open("log");
@@ -77,7 +77,7 @@ mod tests {
         assert_eq!(registry.open_names(), vec!["log"]);
     }
 
-    #[test]
+    #[test_guard::test]
     fn handles_going_out_of_scope_close() {
         let registry = Registry::new();
         {
@@ -87,26 +87,26 @@ mod tests {
         assert!(registry.open_names().is_empty());
     }
 
-    #[test]
+    #[test_guard::test]
     fn new_registry_has_nothing_open() {
         assert_eq!(Registry::new().open_names(), Vec::<String>::new());
     }
 
-    #[test]
+    #[test_guard::test]
     fn open_records_the_name_immediately() {
         let registry = Registry::new();
         let _handle = registry.open("a");
         assert_eq!(registry.open_names(), vec!["a"]);
     }
 
-    #[test]
+    #[test_guard::test]
     fn handle_reports_the_name_it_was_opened_with() {
         let registry = Registry::new();
         let handle = registry.open("data.csv");
         assert_eq!(handle.name(), "data.csv");
     }
 
-    #[test]
+    #[test_guard::test]
     fn names_are_listed_in_the_order_they_were_opened() {
         let registry = Registry::new();
         let _c = registry.open("c");
@@ -115,7 +115,7 @@ mod tests {
         assert_eq!(registry.open_names(), vec!["c", "a", "b"]);
     }
 
-    #[test]
+    #[test_guard::test]
     fn closing_the_first_handle_keeps_the_order_of_the_rest() {
         let registry = Registry::new();
         let a = registry.open("a");
@@ -125,7 +125,7 @@ mod tests {
         assert_eq!(registry.open_names(), vec!["b", "c"]);
     }
 
-    #[test]
+    #[test_guard::test]
     fn closing_the_middle_handle_keeps_the_order_of_the_rest() {
         let registry = Registry::new();
         let _a = registry.open("a");
@@ -135,7 +135,7 @@ mod tests {
         assert_eq!(registry.open_names(), vec!["a", "c"]);
     }
 
-    #[test]
+    #[test_guard::test]
     fn closing_the_last_handle_keeps_the_rest() {
         let registry = Registry::new();
         let _a = registry.open("a");
@@ -145,7 +145,7 @@ mod tests {
         assert_eq!(registry.open_names(), vec!["a", "b"]);
     }
 
-    #[test]
+    #[test_guard::test]
     fn closing_every_handle_empties_the_registry() {
         let registry = Registry::new();
         let a = registry.open("a");
@@ -155,7 +155,7 @@ mod tests {
         assert!(registry.open_names().is_empty());
     }
 
-    #[test]
+    #[test_guard::test]
     fn closing_one_of_two_equal_names_removes_exactly_one() {
         let registry = Registry::new();
         let _x = registry.open("x");
@@ -165,7 +165,7 @@ mod tests {
         assert_eq!(registry.open_names(), vec!["x", "log"]);
     }
 
-    #[test]
+    #[test_guard::test]
     fn closing_both_equal_names_removes_both() {
         let registry = Registry::new();
         let first = registry.open("log");
@@ -175,7 +175,7 @@ mod tests {
         assert!(registry.open_names().is_empty());
     }
 
-    #[test]
+    #[test_guard::test]
     fn a_name_can_be_opened_again_after_it_was_closed() {
         let registry = Registry::new();
         drop(registry.open("a"));
@@ -183,7 +183,7 @@ mod tests {
         assert_eq!(registry.open_names(), vec!["a"]);
     }
 
-    #[test]
+    #[test_guard::test]
     fn other_names_are_untouched_when_a_handle_closes() {
         let registry = Registry::new();
         let _a = registry.open("a");
@@ -193,7 +193,7 @@ mod tests {
         assert_eq!(registry.open_names(), vec!["a", "a"]);
     }
 
-    #[test]
+    #[test_guard::test]
     fn empty_and_non_ascii_names_are_supported() {
         let registry = Registry::new();
         let empty = registry.open("");
@@ -203,7 +203,7 @@ mod tests {
         assert_eq!(registry.open_names(), vec!["café ✓"]);
     }
 
-    #[test]
+    #[test_guard::test]
     fn a_moved_handle_closes_once_when_its_new_owner_drops_it() {
         fn consume(_handle: Handle) {}
         let registry = Registry::new();
@@ -213,7 +213,7 @@ mod tests {
         assert_eq!(registry.open_names(), vec!["other"]);
     }
 
-    #[test]
+    #[test_guard::test]
     fn handles_in_a_vec_close_when_the_vec_is_dropped() {
         let registry = Registry::new();
         let handles = vec![registry.open("a"), registry.open("b")];
@@ -222,7 +222,7 @@ mod tests {
         assert!(registry.open_names().is_empty());
     }
 
-    #[test]
+    #[test_guard::test]
     fn registries_are_independent() {
         let first = Registry::new();
         let second = Registry::new();
@@ -232,7 +232,7 @@ mod tests {
         assert_eq!(second.open_names(), vec!["b"]);
     }
 
-    #[test]
+    #[test_guard::test]
     fn open_names_returns_a_copy() {
         let registry = Registry::new();
         let _a = registry.open("a");
@@ -241,7 +241,7 @@ mod tests {
         assert_eq!(registry.open_names(), vec!["a"]);
     }
 
-    #[test]
+    #[test_guard::test]
     fn handle_can_be_dropped_after_the_registry() {
         let registry = Registry::new();
         let handle = registry.open("late");

@@ -59,8 +59,7 @@ mod tests {
     use super::*;
 
     fn parse(line: &str) -> Result<Command, ParseError> {
-        let line = line.to_owned();
-        test_guard::bounded(move || line.parse())
+        line.parse()
     }
 
     fn set(key: &str, value: &str) -> Command {
@@ -70,12 +69,12 @@ mod tests {
         }
     }
 
-    #[test]
+    #[test_guard::test]
     fn parse_set() {
         assert_eq!(parse("SET a 1"), Ok(set("a", "1")));
     }
 
-    #[test]
+    #[test_guard::test]
     fn parse_set_keeps_spaces_in_the_value() {
         assert_eq!(
             parse("SET name Ada Lovelace"),
@@ -83,7 +82,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn parse_get() {
         assert_eq!(
             parse("GET a"),
@@ -93,7 +92,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn parse_del() {
         assert_eq!(
             parse("DEL a"),
@@ -103,12 +102,12 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn parse_count() {
         assert_eq!(parse("COUNT"), Ok(Command::Count));
     }
 
-    #[test]
+    #[test_guard::test]
     fn command_names_are_case_insensitive() {
         assert_eq!(
             parse("get a"),
@@ -118,17 +117,17 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn surrounding_spaces_are_ignored() {
         assert_eq!(parse("  COUNT  "), Ok(Command::Count));
     }
 
-    #[test]
+    #[test_guard::test]
     fn blank_line_is_empty() {
         assert_eq!(parse("   "), Err(ParseError::Empty));
     }
 
-    #[test]
+    #[test_guard::test]
     fn unknown_command_keeps_the_typed_name() {
         assert_eq!(
             parse("Fly away"),
@@ -136,32 +135,32 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn set_without_value_is_rejected() {
         assert_eq!(parse("SET a"), Err(ParseError::BadArguments("SET")));
     }
 
-    #[test]
+    #[test_guard::test]
     fn get_without_key_is_rejected() {
         assert_eq!(parse("GET"), Err(ParseError::BadArguments("GET")));
     }
 
-    #[test]
+    #[test_guard::test]
     fn get_with_two_keys_is_rejected() {
         assert_eq!(parse("GET a b"), Err(ParseError::BadArguments("GET")));
     }
 
-    #[test]
+    #[test_guard::test]
     fn count_with_argument_is_rejected() {
         assert_eq!(parse("COUNT a"), Err(ParseError::BadArguments("COUNT")));
     }
 
-    #[test]
+    #[test_guard::test]
     fn display_empty() {
         assert_eq!(ParseError::Empty.to_string(), "empty command");
     }
 
-    #[test]
+    #[test_guard::test]
     fn display_unknown_command() {
         assert_eq!(
             ParseError::UnknownCommand("Fly".to_string()).to_string(),
@@ -169,7 +168,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn display_bad_arguments() {
         assert_eq!(
             ParseError::BadArguments("GET").to_string(),
@@ -189,28 +188,28 @@ mod tests {
         }
     }
 
-    #[test]
+    #[test_guard::test]
     fn set_value_keeps_repeated_spaces_inside() {
         assert_eq!(parse("SET a x  y   z"), Ok(set("a", "x  y   z")));
     }
 
-    #[test]
+    #[test_guard::test]
     fn set_value_ends_where_the_line_ends() {
         assert_eq!(parse("  SET a b c  "), Ok(set("a", "b c")));
     }
 
-    #[test]
+    #[test_guard::test]
     fn set_value_may_look_like_a_command() {
         assert_eq!(parse("SET a SET b"), Ok(set("a", "SET b")));
         assert_eq!(parse("SET a COUNT"), Ok(set("a", "COUNT")));
     }
 
-    #[test]
+    #[test_guard::test]
     fn set_value_is_not_changed_to_upper_case() {
         assert_eq!(parse("set Key Value"), Ok(set("Key", "Value")));
     }
 
-    #[test]
+    #[test_guard::test]
     fn names_are_case_insensitive_in_any_mixture() {
         assert_eq!(parse("sEt a 1"), Ok(set("a", "1")));
         assert_eq!(parse("gEt a"), Ok(get("a")));
@@ -219,13 +218,13 @@ mod tests {
         assert_eq!(parse("CoUnT"), Ok(Command::Count));
     }
 
-    #[test]
+    #[test_guard::test]
     fn keys_keep_their_case() {
         assert_eq!(parse("GET Key"), Ok(get("Key")));
         assert_eq!(parse("del KEY"), Ok(del("KEY")));
     }
 
-    #[test]
+    #[test_guard::test]
     fn keys_and_values_may_be_unicode() {
         assert_eq!(
             parse("SET clé valeur é ü 日本"),
@@ -235,17 +234,17 @@ mod tests {
         assert_eq!(parse("DEL ñandú"), Ok(del("ñandú")));
     }
 
-    #[test]
+    #[test_guard::test]
     fn keys_may_contain_punctuation() {
         assert_eq!(parse("SET a:b=c d=e"), Ok(set("a:b=c", "d=e")));
     }
 
-    #[test]
+    #[test_guard::test]
     fn empty_line_is_empty() {
         assert_eq!(parse(""), Err(ParseError::Empty));
     }
 
-    #[test]
+    #[test_guard::test]
     fn unknown_command_keeps_its_case() {
         assert_eq!(
             parse("fly"),
@@ -253,7 +252,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn unknown_command_name_ignores_surrounding_spaces_and_arguments() {
         assert_eq!(
             parse("  Fly  away now "),
@@ -261,7 +260,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn unknown_command_may_be_unicode() {
         assert_eq!(
             parse("Ünïcode x"),
@@ -269,7 +268,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn names_must_match_completely() {
         for line in ["GETS a", "SETA b c", "COUNTS", "G a", "DELETE a", "COUN"] {
             assert!(
@@ -279,7 +278,7 @@ mod tests {
         }
     }
 
-    #[test]
+    #[test_guard::test]
     fn bad_arguments_name_the_command_in_upper_case() {
         assert_eq!(parse("get"), Err(ParseError::BadArguments("GET")));
         assert_eq!(parse("set"), Err(ParseError::BadArguments("SET")));
@@ -287,34 +286,34 @@ mod tests {
         assert_eq!(parse("count x"), Err(ParseError::BadArguments("COUNT")));
     }
 
-    #[test]
+    #[test_guard::test]
     fn set_without_arguments_is_rejected() {
         assert_eq!(parse("SET"), Err(ParseError::BadArguments("SET")));
         assert_eq!(parse("  SET   "), Err(ParseError::BadArguments("SET")));
     }
 
-    #[test]
+    #[test_guard::test]
     fn set_with_only_a_key_and_spaces_is_rejected() {
         assert_eq!(parse("SET a   "), Err(ParseError::BadArguments("SET")));
     }
 
-    #[test]
+    #[test_guard::test]
     fn del_with_wrong_number_of_arguments_is_rejected() {
         assert_eq!(parse("DEL"), Err(ParseError::BadArguments("DEL")));
         assert_eq!(parse("DEL a b"), Err(ParseError::BadArguments("DEL")));
     }
 
-    #[test]
+    #[test_guard::test]
     fn get_with_three_arguments_is_rejected() {
         assert_eq!(parse("GET a b c"), Err(ParseError::BadArguments("GET")));
     }
 
-    #[test]
+    #[test_guard::test]
     fn get_ignores_trailing_spaces() {
         assert_eq!(parse("GET a  "), Ok(get("a")));
     }
 
-    #[test]
+    #[test_guard::test]
     fn display_bad_arguments_for_each_command() {
         for name in ["SET", "GET", "DEL", "COUNT"] {
             assert_eq!(
@@ -325,7 +324,7 @@ mod tests {
         }
     }
 
-    #[test]
+    #[test_guard::test]
     fn display_unknown_command_with_unicode() {
         assert_eq!(
             ParseError::UnknownCommand("é".to_string()).to_string(),
@@ -333,37 +332,37 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn set_value_starts_after_the_single_space_that_follows_the_key() {
         assert_eq!(parse("SET a   b"), Ok(set("a", "  b")));
         assert_eq!(parse("SET a  b c"), Ok(set("a", " b c")));
     }
 
-    #[test]
+    #[test_guard::test]
     fn leading_and_trailing_spaces_of_the_whole_line_are_ignored() {
         assert_eq!(parse("   SET a b"), Ok(set("a", "b")));
         assert_eq!(parse("SET a b   "), Ok(set("a", "b")));
         assert_eq!(parse("  SET a  b  "), Ok(set("a", " b")));
     }
 
-    #[test]
+    #[test_guard::test]
     fn trailing_spaces_after_the_key_do_not_make_a_value() {
         assert_eq!(parse("SET a  "), Err(ParseError::BadArguments("SET")));
     }
 
-    #[test]
+    #[test_guard::test]
     fn set_with_two_spaces_before_the_key_is_rejected() {
         assert_eq!(parse("SET  a b"), Err(ParseError::BadArguments("SET")));
         assert_eq!(parse("set   a b c"), Err(ParseError::BadArguments("SET")));
     }
 
-    #[test]
+    #[test_guard::test]
     fn get_with_two_spaces_before_the_key_is_rejected() {
         assert_eq!(parse("GET  a"), Err(ParseError::BadArguments("GET")));
         assert_eq!(parse("get   a"), Err(ParseError::BadArguments("GET")));
     }
 
-    #[test]
+    #[test_guard::test]
     fn del_with_two_spaces_before_the_key_is_rejected() {
         assert_eq!(parse("DEL  a"), Err(ParseError::BadArguments("DEL")));
         assert_eq!(parse("del   a"), Err(ParseError::BadArguments("DEL")));

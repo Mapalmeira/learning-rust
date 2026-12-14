@@ -23,12 +23,7 @@ pub fn tokenize(text: &str) -> Result<Vec<Token>, String> {
 mod tests {
     use super::*;
 
-    fn tokenize(text: &str) -> Result<Vec<Token>, String> {
-        let text = text.to_owned();
-        test_guard::bounded(move || super::tokenize(&text))
-    }
-
-    #[test]
+    #[test_guard::test]
     fn expression_is_tokenized() {
         use Token::*;
         assert_eq!(
@@ -47,7 +42,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn division_and_no_spaces() {
         assert_eq!(
             tokenize("8/2"),
@@ -55,12 +50,12 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn blank_text_has_no_tokens() {
         assert_eq!(tokenize("   "), Ok(vec![]));
     }
 
-    #[test]
+    #[test_guard::test]
     fn unexpected_character_reports_its_position() {
         assert_eq!(
             tokenize("1 + é"),
@@ -70,32 +65,32 @@ mod tests {
 
     use Token::*;
 
-    #[test]
+    #[test_guard::test]
     fn empty_text_has_no_tokens() {
         assert_eq!(tokenize(""), Ok(vec![]));
     }
 
-    #[test]
+    #[test_guard::test]
     fn a_single_number() {
         assert_eq!(tokenize("7"), Ok(vec![Number(7)]));
     }
 
-    #[test]
+    #[test_guard::test]
     fn digits_form_one_number() {
         assert_eq!(tokenize("12345"), Ok(vec![Number(12345)]));
     }
 
-    #[test]
+    #[test_guard::test]
     fn leading_zeros_are_part_of_the_number() {
         assert_eq!(tokenize("007"), Ok(vec![Number(7)]));
     }
 
-    #[test]
+    #[test_guard::test]
     fn numbers_may_use_the_whole_i64_range_of_positive_values() {
         assert_eq!(tokenize("9223372036854775807"), Ok(vec![Number(i64::MAX)]));
     }
 
-    #[test]
+    #[test_guard::test]
     fn spaces_separate_numbers() {
         assert_eq!(
             tokenize("1 2  3"),
@@ -103,12 +98,12 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn numbers_and_operators_need_no_spaces() {
         assert_eq!(tokenize("12+34"), Ok(vec![Number(12), Plus, Number(34)]));
     }
 
-    #[test]
+    #[test_guard::test]
     fn every_operator_and_parenthesis_has_its_token() {
         assert_eq!(
             tokenize("+-*/()"),
@@ -116,7 +111,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn a_minus_sign_is_a_separate_token() {
         assert_eq!(tokenize("-3"), Ok(vec![Minus, Number(3)]));
         assert_eq!(
@@ -125,13 +120,13 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn adjacent_operators_stay_separate() {
         assert_eq!(tokenize("1++2"), Ok(vec![Number(1), Plus, Plus, Number(2)]));
         assert_eq!(tokenize("*/"), Ok(vec![Star, Slash]));
     }
 
-    #[test]
+    #[test_guard::test]
     fn nested_parentheses() {
         assert_eq!(
             tokenize("((1))"),
@@ -145,12 +140,12 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn unbalanced_parentheses_are_still_tokens() {
         assert_eq!(tokenize(")("), Ok(vec![RightParen, LeftParen]));
     }
 
-    #[test]
+    #[test_guard::test]
     fn an_unexpected_character_at_the_start() {
         assert_eq!(
             tokenize("x + 1"),
@@ -158,7 +153,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn trailing_garbage_is_reported_after_the_valid_part() {
         assert_eq!(
             tokenize("1 + 2 x"),
@@ -166,7 +161,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn the_position_counts_characters_after_long_numbers() {
         assert_eq!(
             tokenize("12 + 345 $"),
@@ -174,7 +169,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn the_first_bad_character_is_the_one_reported() {
         assert_eq!(
             tokenize("1 a b"),
@@ -182,7 +177,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn multibyte_characters_are_reported_whole() {
         assert_eq!(
             tokenize("1+€"),
@@ -194,7 +189,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn a_decimal_point_is_unexpected() {
         assert_eq!(
             tokenize("1.5"),
@@ -202,7 +197,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn a_letter_right_after_a_number_is_unexpected() {
         assert_eq!(
             tokenize("12a"),
