@@ -33,4 +33,42 @@ mod tests {
     fn collatz_rejects_zero() {
         collatz_steps(0);
     }
+
+    #[test]
+    fn collatz_of_two_takes_one_step() {
+        assert_eq!(collatz_steps(2), 1);
+    }
+
+    #[test]
+    fn collatz_of_three_goes_up_before_coming_down() {
+        assert_eq!(collatz_steps(3), 7);
+    }
+
+    #[test]
+    fn collatz_of_powers_of_two_halves_each_step() {
+        assert_eq!(collatz_steps(1 << 10), 10);
+        assert_eq!(collatz_steps(1 << 40), 40);
+        assert_eq!(collatz_steps(1 << 62), 62);
+    }
+
+    #[test]
+    fn collatz_known_long_sequences() {
+        assert_eq!(collatz_steps(97), 118);
+        assert_eq!(collatz_steps(9663), 184);
+        assert_eq!(collatz_steps(837_799), 524);
+    }
+
+    #[test]
+    fn collatz_values_beyond_the_u32_range() {
+        assert_eq!(collatz_steps((1 << 32) + 1), 252);
+        assert_eq!(collatz_steps((1 << 40) + 3), 154);
+        assert_eq!(collatz_steps(1 << 32), 32);
+    }
+
+    #[test]
+    fn collatz_steps_of_n_and_twice_n_differ_by_one() {
+        for n in 1..200u64 {
+            assert_eq!(collatz_steps(2 * n), collatz_steps(n) + 1, "n = {n}");
+        }
+    }
 }

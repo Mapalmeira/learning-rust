@@ -26,4 +26,35 @@ mod tests {
     fn digits_of_the_largest_u64() {
         assert_eq!(sum_of_digits(u64::MAX), 87);
     }
+
+    #[test]
+    fn digits_of_powers_of_ten_is_one() {
+        assert_eq!(sum_of_digits(10), 1);
+        assert_eq!(sum_of_digits(1_000_000), 1);
+        assert_eq!(sum_of_digits(10_000_000_000_000_000_000), 1);
+    }
+
+    #[test]
+    fn digits_of_repeated_nines() {
+        assert_eq!(sum_of_digits(99), 18);
+        assert_eq!(sum_of_digits(9_999_999_999_999_999_999), 171);
+    }
+
+    #[test]
+    fn digits_with_inner_zeros() {
+        assert_eq!(sum_of_digits(1_000_000_007), 8);
+        assert_eq!(sum_of_digits(90_509), 23);
+    }
+
+    #[test]
+    fn digits_beyond_the_u32_range() {
+        assert_eq!(sum_of_digits(4_294_967_296), 4 + 2 + 9 + 4 + 9 + 6 + 7 + 2 + 9 + 6);
+    }
+
+    #[test]
+    fn digits_of_every_single_digit_number() {
+        for d in 0..10u64 {
+            assert_eq!(sum_of_digits(d), d as u32, "d = {d}");
+        }
+    }
 }
