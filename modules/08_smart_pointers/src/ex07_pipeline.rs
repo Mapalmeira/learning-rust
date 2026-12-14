@@ -10,6 +10,7 @@ pub fn build_pipeline(names: &[&str]) -> Result<Vec<Step>, String> {
 }
 
 /// Exercise 7b. Passes `value` through every step in order.
+/// No step overflows an `i64`.
 pub fn run_pipeline(steps: &[Step], value: i64) -> i64 {
     todo!()
 }

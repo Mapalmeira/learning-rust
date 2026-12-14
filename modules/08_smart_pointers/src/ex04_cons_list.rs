@@ -17,6 +17,7 @@ impl List {
     }
 
     /// Exercise 4c. Returns the sum of the values, with a loop this time instead of recursion.
+    /// The sum fits in an `i32`.
     pub fn sum(&self) -> i32 {
         todo!()
     }

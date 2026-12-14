@@ -11,6 +11,7 @@ pub enum Expr {
 /// Exercise 5a. Evaluates `expr`, or returns `None` when it divides by zero anywhere.
 ///
 /// Division truncates towards zero, like `/` on integers.
+/// No operation overflows an `i64`.
 pub fn eval(expr: &Expr) -> Option<i64> {
     todo!()
 }

@@ -22,6 +22,7 @@ impl TreeNode {
     }
 
     /// Exercise 8a. Makes `child` a child of `parent`: it is added to the parent's children and its parent link is set.
+    /// `child` has no parent yet.
     pub fn add_child(parent: &Rc<TreeNode>, child: Rc<TreeNode>) {
         todo!()
     }
@@ -32,6 +33,7 @@ impl TreeNode {
     }
 
     /// Exercise 8c. Returns the sum of this node's value and the values of all its descendants.
+    /// The sum fits in an `i32`.
     pub fn subtree_sum(&self) -> i32 {
         todo!()
     }
