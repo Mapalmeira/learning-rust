@@ -1,6 +1,6 @@
 # Learning Rust
 
-A hands-on course in Rust for programmers who already know Python, Java and Go.
+A hands-on course in Rust for programmers who are familiar with programming in languages such as Python, Java or Go.
 It has ten modules. Each one opens with a lesson that explains the ideas and continues with exercises that are solved by making tests pass.
 
 Rust requires more reasoning before a program runs than those three languages, because the compiler checks memory use and thread safety at compile time.
@@ -12,7 +12,7 @@ The course follows this cost curve: each module introduces one major idea, and t
 | # | Module | Big idea | Compared with Python, Java and Go |
 |---|--------|----------|-----------------------------------|
 | 1 | [Basics](modules/01_basics/LESSON.md) | Immutable variables, strong types, expressions | Go's static types, Python's expressiveness |
-| 2 | [Ownership](modules/02_ownership/LESSON.md) | One owner per value, borrowing, slices | Replaces the garbage collector of all three |
+| 2 | [Ownership](modules/02_ownership/LESSON.md) | One owner per value, borrowing, slices | Replaces the garbage collector of Python, Java and Go |
 | 3 | [Structs and enums](modules/03_structs_enums/LESSON.md) | Data modelling with enums, `match`, `Option` | Java records and sealed types, no `null` |
 | 4 | [Error handling](modules/04_errors/LESSON.md) | `Result` and `?` | Go's `(value, error)`, checked by the compiler |
 | 5 | [Collections and iterators](modules/05_collections/LESSON.md) | Lazy iterator chains, closures | Python comprehensions, Java streams |

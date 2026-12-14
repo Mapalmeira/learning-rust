@@ -2,7 +2,7 @@
 
 Rust is compiled to native code like Go and statically typed like Java and Go, but it has neither a garbage collector nor a runtime.
 This module covers the everyday syntax: variables, types, functions and control flow.
-Most of it is familiar to programmers of those languages, and the few differences, although small, set the tone for the rest of the course.
+Much of it resembles other statically typed languages, and the few differences, although small, set the tone for the rest of the course.
 
 ## The tools
 

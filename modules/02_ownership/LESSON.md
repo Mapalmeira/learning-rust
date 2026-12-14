@@ -6,7 +6,7 @@ Ownership is the most important idea of the course, because nearly everything un
 
 A program needs memory for its data, and that memory must be released exactly once, after the last use: releasing too early leaves a dangling reference, and releasing twice or never corrupts memory or leaks it.
 
-Python, Java and Go solve this with a garbage collector, which tracks references at run time and frees memory automatically, at the cost of a runtime, extra memory and pauses.
+Languages such as Python, Java and Go solve this with a garbage collector, which tracks references at run time and frees memory automatically, at the cost of a runtime, extra memory and pauses.
 C and C++ leave the work to the programmer, which produces some of the most serious bugs in software.
 Rust takes a third path: the compiler decides at compile time where each value is released, by applying three rules. The run-time cost is zero, but the programmer must learn to design code around these rules.
 

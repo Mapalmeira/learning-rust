@@ -2,7 +2,7 @@
 
 Concurrent programs fail in ways that are hard to reproduce: when two threads change the same data at once, the result depends on timing, a defect known as a data race.
 
-Each of the languages already known handles this differently. Python threads avoid the worst of it through the global interpreter lock, which also prevents real parallelism.
+Languages such as Python, Java and Go handle this differently. Python threads avoid the worst of it through the global interpreter lock, which also prevents real parallelism.
 Java protects shared data with `synchronized` and `volatile`, but nothing checks that every access is covered, and Go encourages channels ("share memory by communicating") while the compiler still lets two goroutines write the same variable.
 Rust instead prevents data races at compile time, using the ownership and borrowing rules of the earlier modules, so a program that compiles has none. Logic errors such as deadlocks remain possible.
 

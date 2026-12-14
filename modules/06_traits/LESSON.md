@@ -40,7 +40,7 @@ fn main() {
 ## Traits
 
 A trait is a set of methods that a type can implement, and it plays the role of a Java interface or a Go interface.
-Two differences from those languages matter. First, a type implements a trait explicitly with `impl Trait for Type`, whereas Go checks the implementation implicitly, by method names.
+Two differences from Java and Go matter. First, a type implements a trait explicitly with `impl Trait for Type`, whereas Go checks the implementation implicitly, by method names.
 Second, a trait can be implemented for a type that the implementing crate did not define, such as `i32` or `Vec<T>`. The orphan rule limits this freedom: either the trait or the type must belong to the current crate, which prevents two libraries from providing conflicting implementations.
 
 A trait can also provide default method bodies, which implementors may override:
