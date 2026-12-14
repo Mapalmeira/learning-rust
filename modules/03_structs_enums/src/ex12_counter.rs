@@ -52,4 +52,79 @@ mod tests {
         counter.reset();
         assert_eq!(counter.get(), 0);
     }
+
+    #[test]
+    fn increment_adds_one_each_time() {
+        let mut counter = Counter::new(10);
+        counter.increment();
+        assert_eq!(counter.get(), 1);
+        counter.increment();
+        counter.increment();
+        assert_eq!(counter.get(), 3);
+    }
+
+    #[test]
+    fn counter_with_maximum_zero_cannot_increment() {
+        let mut counter = Counter::new(0);
+        assert_eq!((counter.increment(), counter.get()), (false, 0));
+    }
+
+    #[test]
+    fn counter_with_maximum_one_accepts_a_single_increment() {
+        let mut counter = Counter::new(1);
+        assert_eq!((counter.increment(), counter.get()), (true, 1));
+        assert_eq!((counter.increment(), counter.get()), (false, 1));
+    }
+
+    #[test]
+    fn refused_increments_leave_the_counter_at_its_maximum() {
+        let mut counter = Counter::new(2);
+        counter.increment();
+        counter.increment();
+        for _ in 0..5 {
+            assert!(!counter.increment());
+        }
+        assert_eq!(counter.get(), 2);
+    }
+
+    #[test]
+    fn counter_reaches_a_maximum_of_u32_max() {
+        let mut counter = Counter::new(u32::MAX);
+        assert_eq!((counter.increment(), counter.get()), (true, 1));
+    }
+
+    #[test]
+    fn reset_at_the_maximum_allows_counting_again() {
+        let mut counter = Counter::new(2);
+        counter.increment();
+        counter.increment();
+        counter.reset();
+        assert_eq!(counter.get(), 0);
+        assert_eq!((counter.increment(), counter.get()), (true, 1));
+        assert_eq!((counter.increment(), counter.get()), (true, 2));
+        assert_eq!((counter.increment(), counter.get()), (false, 2));
+    }
+
+    #[test]
+    fn reset_keeps_the_maximum() {
+        let mut counter = Counter::new(3);
+        counter.reset();
+        let results = [counter.increment(), counter.increment(), counter.increment(), counter.increment()];
+        assert_eq!(results, [true, true, true, false]);
+    }
+
+    #[test]
+    fn reset_of_a_new_counter_changes_nothing() {
+        let mut counter = Counter::new(4);
+        counter.reset();
+        assert_eq!(counter.get(), 0);
+    }
+
+    #[test]
+    fn counters_do_not_share_state() {
+        let mut first = Counter::new(5);
+        let second = Counter::new(5);
+        first.increment();
+        assert_eq!((first.get(), second.get()), (1, 0));
+    }
 }

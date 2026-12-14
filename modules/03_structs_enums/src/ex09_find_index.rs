@@ -22,4 +22,42 @@ mod tests {
     fn find_index_of_a_missing_value() {
         assert_eq!(find_index(&[1, 2, 3], 4), None);
     }
+
+    #[test]
+    fn find_index_in_an_empty_slice() {
+        assert_eq!(find_index(&[], 0), None);
+    }
+
+    #[test]
+    fn find_index_of_the_only_element() {
+        assert_eq!(find_index(&[4], 4), Some(0));
+        assert_eq!(find_index(&[4], 5), None);
+    }
+
+    #[test]
+    fn find_index_at_the_last_position() {
+        assert_eq!(find_index(&[1, 2, 3, 4], 4), Some(3));
+    }
+
+    #[test]
+    fn find_index_with_repeated_values_at_the_end() {
+        assert_eq!(find_index(&[0, 7, 7, 7], 7), Some(1));
+    }
+
+    #[test]
+    fn find_index_of_zero_and_negative_targets() {
+        assert_eq!(find_index(&[3, 0, -2], 0), Some(1));
+        assert_eq!(find_index(&[3, 0, -2], -2), Some(2));
+    }
+
+    #[test]
+    fn find_index_does_not_match_the_absolute_value() {
+        assert_eq!(find_index(&[-5, 5], 5), Some(1));
+    }
+
+    #[test]
+    fn find_index_at_the_extremes_of_i32() {
+        assert_eq!(find_index(&[i32::MAX, i32::MIN], i32::MIN), Some(1));
+        assert_eq!(find_index(&[i32::MAX, i32::MIN], i32::MAX), Some(0));
+    }
 }

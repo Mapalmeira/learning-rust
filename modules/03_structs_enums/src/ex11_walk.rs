@@ -46,4 +46,68 @@ mod tests {
     fn walk_with_an_unknown_step_fails() {
         assert_eq!(walk("NX"), None);
     }
+
+    #[test]
+    fn every_direction_letter_is_parsed() {
+        let parsed = ['N', 'S', 'E', 'W'].map(parse_direction);
+        assert!(matches!(
+            parsed,
+            [
+                Some(Direction::North),
+                Some(Direction::South),
+                Some(Direction::East),
+                Some(Direction::West)
+            ]
+        ));
+    }
+
+    #[test]
+    fn lowercase_letters_are_not_directions() {
+        for c in ['n', 's', 'e', 'w'] {
+            assert_eq!(parse_direction(c), None, "parse_direction({c:?})");
+        }
+    }
+
+    #[test]
+    fn other_characters_are_not_directions() {
+        for c in [' ', '0', '\n', 'X', 'é', '北'] {
+            assert_eq!(parse_direction(c), None, "parse_direction({c:?})");
+        }
+    }
+
+    #[test]
+    fn walk_one_step_in_each_direction() {
+        let cases = [("N", (0, 1)), ("S", (0, -1)), ("E", (1, 0)), ("W", (-1, 0))];
+        for (path, expected) in cases {
+            assert_eq!(walk(path), Some(expected), "walk({path:?})");
+        }
+    }
+
+    #[test]
+    fn walk_opposite_steps_cancel_out() {
+        assert_eq!(walk("NSEW"), Some((0, 0)));
+        assert_eq!(walk("WWEE"), Some((0, 0)));
+    }
+
+    #[test]
+    fn walk_reaches_negative_coordinates() {
+        assert_eq!(walk("SSWWW"), Some((-3, -2)));
+    }
+
+    #[test]
+    fn walk_repeats_one_direction() {
+        assert_eq!(walk("EEEEE"), Some((5, 0)));
+    }
+
+    #[test]
+    fn walk_fails_on_an_unknown_step_anywhere() {
+        for path in ["XN", "NXE", "NNX", "N E", "n", "NÉ", "N北"] {
+            assert_eq!(walk(path), None, "walk({path:?})");
+        }
+    }
+
+    #[test]
+    fn walk_of_only_unknown_characters_fails() {
+        assert_eq!(walk(" "), None);
+    }
 }

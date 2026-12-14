@@ -52,4 +52,41 @@ mod tests {
             6.0,
         );
     }
+
+    #[test]
+    fn circle_area_is_proportional_to_the_square_of_the_radius() {
+        assert_close(area(&Shape::Circle { radius: 3.0 }), 9.0 * PI);
+        assert_close(area(&Shape::Circle { radius: 0.5 }), 0.25 * PI);
+    }
+
+    #[test]
+    fn circle_of_radius_zero_has_no_area() {
+        assert_close(area(&Shape::Circle { radius: 0.0 }), 0.0);
+    }
+
+    #[test]
+    fn rectangle_shape_area_does_not_depend_on_the_side_order() {
+        let wide = area(&Shape::Rectangle { width: 7.0, height: 2.0 });
+        let tall = area(&Shape::Rectangle { width: 2.0, height: 7.0 });
+        assert_close(wide, 14.0);
+        assert_close(tall, 14.0);
+    }
+
+    #[test]
+    fn triangle_area_is_half_of_base_times_height() {
+        assert_close(area(&Shape::Triangle { base: 5.0, height: 5.0 }), 12.5);
+    }
+
+    #[test]
+    fn shapes_with_a_zero_side_have_no_area() {
+        assert_close(area(&Shape::Rectangle { width: 0.0, height: 4.0 }), 0.0);
+        assert_close(area(&Shape::Triangle { base: 4.0, height: 0.0 }), 0.0);
+    }
+
+    #[test]
+    fn shape_area_does_not_consume_the_shape() {
+        let shape = Shape::Circle { radius: 1.0 };
+        area(&shape);
+        assert_eq!(shape, Shape::Circle { radius: 1.0 });
+    }
 }

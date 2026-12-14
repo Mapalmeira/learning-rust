@@ -51,4 +51,62 @@ mod tests {
             (60, 60)
         );
     }
+
+    #[test]
+    fn yellow_is_followed_by_red() {
+        assert!(matches!(TrafficLight::Yellow.next(), TrafficLight::Red));
+    }
+
+    #[test]
+    fn green_is_followed_by_yellow() {
+        assert!(matches!(TrafficLight::Green.next(), TrafficLight::Yellow));
+    }
+
+    #[test]
+    fn red_is_followed_by_green() {
+        assert!(matches!(TrafficLight::Red.next(), TrafficLight::Green));
+    }
+
+    #[test]
+    fn three_steps_return_to_the_starting_light() {
+        for start in [TrafficLight::Red, TrafficLight::Yellow, TrafficLight::Green] {
+            let after = start.next().next().next();
+            assert_eq!(after, start, "three steps from {start:?}");
+        }
+    }
+
+    #[test]
+    fn each_step_changes_the_light() {
+        for start in [TrafficLight::Red, TrafficLight::Yellow, TrafficLight::Green] {
+            assert_ne!(start.next(), start, "one step from {start:?}");
+            assert_ne!(start.next().next(), start, "two steps from {start:?}");
+        }
+    }
+
+    #[test]
+    fn red_lasts_thirty_seconds() {
+        assert_eq!(TrafficLight::Red.duration_secs(), 30);
+    }
+
+    #[test]
+    fn yellow_lasts_five_seconds() {
+        assert_eq!(TrafficLight::Yellow.duration_secs(), 5);
+    }
+
+    #[test]
+    fn green_lasts_twenty_five_seconds() {
+        assert_eq!(TrafficLight::Green.duration_secs(), 25);
+    }
+
+    #[test]
+    fn cycle_from_green_takes_a_full_cycle() {
+        assert_eq!(cycle_secs(TrafficLight::Green), 60);
+    }
+
+    #[test]
+    fn cycle_does_not_consume_or_change_the_start_light() {
+        let start = TrafficLight::Yellow;
+        cycle_secs(start);
+        assert_eq!(start, TrafficLight::Yellow);
+    }
 }

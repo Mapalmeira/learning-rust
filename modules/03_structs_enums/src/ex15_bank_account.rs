@@ -56,4 +56,115 @@ mod tests {
         account.deposit(100);
         assert_eq!((account.withdraw(101), account.balance()), (None, 100));
     }
+
+    #[test]
+    fn owner_is_kept_exactly_as_given() {
+        assert_eq!(BankAccount::open("Ana María").owner(), "Ana María");
+        assert_eq!(BankAccount::open("").owner(), "");
+    }
+
+    #[test]
+    fn accounts_are_independent() {
+        let mut first = BankAccount::open("Ada");
+        let second = BankAccount::open("Grace");
+        first.deposit(10);
+        assert_eq!((first.balance(), second.balance(), second.owner()), (10, 0, "Grace"));
+    }
+
+    #[test]
+    fn deposits_accumulate() {
+        let mut account = BankAccount::open("Ada");
+        account.deposit(100);
+        account.deposit(250);
+        account.deposit(0);
+        assert_eq!(account.balance(), 350);
+    }
+
+    #[test]
+    fn deposit_does_not_change_the_owner() {
+        let mut account = BankAccount::open("Ada");
+        account.deposit(1);
+        assert_eq!(account.owner(), "Ada");
+    }
+
+    #[test]
+    fn withdraw_the_whole_balance_leaves_zero() {
+        let mut account = BankAccount::open("Ada");
+        account.deposit(100);
+        assert_eq!((account.withdraw(100), account.balance()), (Some(0), 0));
+    }
+
+    #[test]
+    fn withdraw_one_cent_less_than_the_balance() {
+        let mut account = BankAccount::open("Ada");
+        account.deposit(100);
+        assert_eq!((account.withdraw(99), account.balance()), (Some(1), 1));
+    }
+
+    #[test]
+    fn withdraw_zero_returns_the_balance_unchanged() {
+        let mut account = BankAccount::open("Ada");
+        account.deposit(40);
+        assert_eq!((account.withdraw(0), account.balance()), (Some(40), 40));
+    }
+
+    #[test]
+    fn withdraw_from_an_empty_account_fails() {
+        let mut account = BankAccount::open("Ada");
+        assert_eq!((account.withdraw(1), account.balance()), (None, 0));
+    }
+
+    #[test]
+    fn withdraw_zero_from_an_empty_account_succeeds() {
+        let mut account = BankAccount::open("Ada");
+        assert_eq!(account.withdraw(0), Some(0));
+    }
+
+    #[test]
+    fn refused_withdrawal_leaves_the_account_unchanged() {
+        let mut account = BankAccount::open("Ada");
+        account.deposit(100);
+        let mut untouched = BankAccount::open("Ada");
+        untouched.deposit(100);
+        assert_eq!(account.withdraw(101), None);
+        assert_eq!(account, untouched);
+    }
+
+    #[test]
+    fn account_still_works_after_a_refused_withdrawal() {
+        let mut account = BankAccount::open("Ada");
+        account.deposit(100);
+        account.withdraw(500);
+        assert_eq!(account.withdraw(100), Some(0));
+    }
+
+    #[test]
+    fn withdrawals_return_the_remaining_balance_each_time() {
+        let mut account = BankAccount::open("Ada");
+        account.deposit(100);
+        assert_eq!((account.withdraw(30), account.withdraw(30)), (Some(70), Some(40)));
+    }
+
+    #[test]
+    fn balance_holds_the_largest_u64() {
+        let mut account = BankAccount::open("Ada");
+        account.deposit(u64::MAX);
+        assert_eq!(account.balance(), u64::MAX);
+        assert_eq!((account.withdraw(1), account.balance()), (Some(u64::MAX - 1), u64::MAX - 1));
+    }
+
+    #[test]
+    fn withdraw_the_largest_u64_amount() {
+        let mut account = BankAccount::open("Ada");
+        account.deposit(u64::MAX);
+        assert_eq!(account.withdraw(u64::MAX), Some(0));
+        assert_eq!(account.withdraw(u64::MAX), None);
+    }
+
+    #[test]
+    fn withdraw_far_above_a_balance_fails() {
+        let mut account = BankAccount::open("Ada");
+        account.deposit(u64::MAX - 1);
+        assert_eq!((account.withdraw(u64::MAX), account.balance()), (None, u64::MAX - 1));
+    }
 }
