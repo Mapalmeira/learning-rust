@@ -47,6 +47,10 @@ impl fmt::Display for Fraction {
 mod tests {
     use super::*;
 
+    fn fr(n: i64, d: i64) -> Fraction {
+        Fraction::new(n, d)
+    }
+
     #[test]
     fn fraction_is_reduced() {
         assert_eq!(Fraction::new(6, 8), Fraction::new(3, 4));
@@ -79,5 +83,238 @@ mod tests {
     #[should_panic(expected = "zero denominator")]
     fn zero_denominator_panics() {
         Fraction::new(1, 0);
+    }
+
+    #[test]
+    #[should_panic(expected = "zero denominator")]
+    fn zero_over_zero_panics() {
+        Fraction::new(0, 0);
+    }
+
+    #[test]
+    #[should_panic(expected = "zero denominator")]
+    fn negative_numerator_over_zero_panics() {
+        Fraction::new(-3, 0);
+    }
+
+    #[test]
+    fn new_reduces_to_lowest_terms() {
+        let cases = [
+            ((6, 8), "3/4"),
+            ((10, 5), "2"),
+            ((7, 7), "1"),
+            ((12, 18), "2/3"),
+            ((5, 1), "5"),
+            ((1, 3), "1/3"),
+            ((7, 13), "7/13"),
+            ((100, 75), "4/3"),
+            ((9, 12), "3/4"),
+        ];
+        for ((n, d), expected) in cases {
+            assert_eq!(fr(n, d).to_string(), expected, "new({n}, {d})");
+        }
+    }
+
+    #[test]
+    fn new_keeps_the_sign_on_the_numerator_for_all_sign_combinations() {
+        let cases = [
+            ((3, 4), "3/4"),
+            ((-3, 4), "-3/4"),
+            ((3, -4), "-3/4"),
+            ((-3, -4), "3/4"),
+            ((-6, 3), "-2"),
+            ((6, -3), "-2"),
+            ((-6, -3), "2"),
+        ];
+        for ((n, d), expected) in cases {
+            assert_eq!(fr(n, d).to_string(), expected, "new({n}, {d})");
+        }
+    }
+
+    #[test]
+    fn equivalent_fractions_are_equal() {
+        assert_eq!(fr(1, 2), fr(2, 4));
+        assert_eq!(fr(1, 2), fr(-3, -6));
+        assert_eq!(fr(-1, 2), fr(1, -2));
+        assert_eq!(fr(-1, 2), fr(3, -6));
+        assert_ne!(fr(1, 2), fr(-1, 2));
+        assert_ne!(fr(1, 2), fr(1, 3));
+    }
+
+    #[test]
+    fn every_form_of_zero_is_the_same_fraction() {
+        assert_eq!(fr(0, 5), fr(0, 1));
+        assert_eq!(fr(0, 5), fr(0, -7));
+        assert_eq!(fr(0, -3).to_string(), "0");
+    }
+
+    #[test]
+    fn new_handles_large_values() {
+        assert_eq!(fr(i64::MAX, i64::MAX), fr(1, 1));
+        assert_eq!(fr(i64::MAX, -i64::MAX).to_string(), "-1");
+        assert_eq!(fr(-i64::MAX, i64::MAX).to_string(), "-1");
+        assert_eq!(fr(i64::MAX, 1).to_string(), "9223372036854775807");
+        assert_eq!(fr(-i64::MAX, 1).to_string(), "-9223372036854775807");
+        assert_eq!(fr(i64::MAX - 1, 2).to_string(), "4611686018427387903");
+        assert_eq!(
+            fr(i64::MAX, i64::MAX - 1).to_string(),
+            "9223372036854775807/9223372036854775806"
+        );
+        assert_eq!(fr(1, i64::MAX).to_string(), "1/9223372036854775807");
+        assert_eq!(fr(1, -i64::MAX).to_string(), "-1/9223372036854775807");
+        assert_eq!(fr(6_000_000_000_000, 9_000_000_000_000).to_string(), "2/3");
+    }
+
+    #[test]
+    fn display_of_whole_numbers_omits_the_denominator() {
+        assert_eq!(fr(4, 2).to_string(), "2");
+        assert_eq!(fr(-4, 2).to_string(), "-2");
+        assert_eq!(fr(0, 1).to_string(), "0");
+        assert_eq!(fr(1, 1).to_string(), "1");
+    }
+
+    #[test]
+    fn display_keeps_the_denominator_of_proper_fractions() {
+        assert_eq!(fr(1, 2).to_string(), "1/2");
+        assert_eq!(fr(-7, 3).to_string(), "-7/3");
+        assert_eq!(fr(22, 7).to_string(), "22/7");
+        assert_eq!(fr(-1, 10).to_string(), "-1/10");
+    }
+
+    #[test]
+    fn display_works_inside_format_strings() {
+        assert_eq!(format!("x = {}", fr(3, 6)), "x = 1/2");
+    }
+
+    #[test]
+    fn sum_is_reduced_to_lowest_terms() {
+        assert_eq!(fr(1, 6) + fr(1, 3), fr(1, 2));
+        assert_eq!((fr(1, 6) + fr(1, 3)).to_string(), "1/2");
+        assert_eq!((fr(1, 4) + fr(1, 4)).to_string(), "1/2");
+        assert_eq!((fr(3, 4) + fr(1, 4)).to_string(), "1");
+        assert_eq!((fr(2, 3) + fr(2, 3)).to_string(), "4/3");
+    }
+
+    #[test]
+    fn sum_with_negative_fractions() {
+        assert_eq!((fr(-1, 2) + fr(-1, 3)).to_string(), "-5/6");
+        assert_eq!((fr(3, 4) + fr(-1, 4)).to_string(), "1/2");
+        assert_eq!((fr(1, 3) + fr(-1, 2)).to_string(), "-1/6");
+        assert_eq!((fr(1, -2) + fr(1, 3)).to_string(), "-1/6");
+    }
+
+    #[test]
+    fn opposite_fractions_add_up_to_zero() {
+        let sum = fr(2, 5) + fr(-2, 5);
+        assert_eq!(sum, fr(0, 1));
+        assert_eq!(sum.to_string(), "0");
+    }
+
+    #[test]
+    fn adding_zero_changes_nothing() {
+        assert_eq!(fr(3, 7) + fr(0, 1), fr(3, 7));
+        assert_eq!(fr(0, 1) + fr(-3, 7), fr(-3, 7));
+    }
+
+    #[test]
+    fn addition_is_commutative_and_associative() {
+        let (a, b, c) = (fr(1, 2), fr(-2, 3), fr(5, 7));
+        assert_eq!(a + b, b + a);
+        assert_eq!((a + b) + c, a + (b + c));
+    }
+
+    #[test]
+    fn sum_with_large_denominators() {
+        let sum = fr(1, 1_000_000_007) + fr(1, 1_000_000_009);
+        assert_eq!(sum.to_string(), "2000000016/1000000016000000063");
+    }
+
+    #[test]
+    fn sum_of_large_whole_numbers() {
+        let sum = fr(4_000_000_000_000_000_000, 1) + fr(4_000_000_000_000_000_000, 1);
+        assert_eq!(sum.to_string(), "8000000000000000000");
+    }
+
+    #[test]
+    fn product_is_reduced_to_lowest_terms() {
+        assert_eq!((fr(4, 9) * fr(3, 2)).to_string(), "2/3");
+        assert_eq!((fr(2, 3) * fr(3, 2)).to_string(), "1");
+        assert_eq!((fr(5, 6) * fr(6, 5)).to_string(), "1");
+        assert_eq!((fr(1, 2) * fr(1, 2)).to_string(), "1/4");
+    }
+
+    #[test]
+    fn product_follows_the_rule_of_signs() {
+        assert_eq!((fr(-2, 3) * fr(3, 4)).to_string(), "-1/2");
+        assert_eq!((fr(2, 3) * fr(-3, 4)).to_string(), "-1/2");
+        assert_eq!((fr(-1, 2) * fr(-1, 2)).to_string(), "1/4");
+    }
+
+    #[test]
+    fn multiplying_by_zero_gives_zero() {
+        assert_eq!(fr(3, 7) * fr(0, 1), fr(0, 1));
+        assert_eq!((fr(0, 1) * fr(-3, 7)).to_string(), "0");
+    }
+
+    #[test]
+    fn multiplying_by_one_changes_nothing() {
+        assert_eq!(fr(-3, 7) * fr(1, 1), fr(-3, 7));
+        assert_eq!(fr(1, 1) * fr(-3, 7), fr(-3, 7));
+    }
+
+    #[test]
+    fn multiplication_is_commutative_and_associative() {
+        let (a, b, c) = (fr(1, 2), fr(-2, 3), fr(5, 7));
+        assert_eq!(a * b, b * a);
+        assert_eq!((a * b) * c, a * (b * c));
+    }
+
+    #[test]
+    fn multiplication_distributes_over_addition() {
+        let (a, b, c) = (fr(2, 3), fr(-1, 4), fr(5, 6));
+        assert_eq!(a * (b + c), a * b + a * c);
+    }
+
+    #[test]
+    fn product_with_large_values() {
+        let p = fr(1_000_000_007, 1_000_000_009) * fr(1_000_000_009, 1_000_000_007);
+        assert_eq!(p.to_string(), "1");
+        let q = fr(3_000_000_000, 1) * fr(3_000_000_000, 1);
+        assert_eq!(q.to_string(), "9000000000000000000");
+    }
+
+    #[test]
+    fn operations_agree_with_the_definition_on_small_values() {
+        let values: Vec<i64> = (-6..=6).collect();
+        for &a in &values {
+            for &b in values.iter().filter(|&&b| b != 0) {
+                for &c in &values {
+                    for &d in values.iter().filter(|&&d| d != 0) {
+                        assert_eq!(fr(a, b) + fr(c, d), fr(a * d + c * b, b * d), "{a}/{b} + {c}/{d}");
+                        assert_eq!(fr(a, b) * fr(c, d), fr(a * c, b * d), "{a}/{b} * {c}/{d}");
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn new_is_reduced_for_all_small_values() {
+        for n in -20i64..=20 {
+            for d in (-20i64..=20).filter(|&d| d != 0) {
+                let text = fr(n, d).to_string();
+                let (num, den) = match text.split_once('/') {
+                    Some((a, b)) => (a.parse::<i64>().unwrap(), b.parse::<i64>().unwrap()),
+                    None => (text.parse::<i64>().unwrap(), 1),
+                };
+                assert!(den >= 1, "new({n}, {d}) printed {text}");
+                assert_eq!(num * d, n * den, "new({n}, {d}) printed {text}");
+                let (mut a, mut b) = (num.abs(), den);
+                while b != 0 {
+                    (a, b) = (b, a % b);
+                }
+                assert_eq!(a, 1, "new({n}, {d}) printed {text} not in lowest terms");
+            }
+        }
     }
 }
