@@ -1,4 +1,5 @@
 /// Exercise 11. Adds up the numbers in `numbers`. An empty slice sums to 0.
+/// The sum fits in an `i32`.
 pub fn sum_slice(numbers: &[i32]) -> i32 {
     todo!()
 }

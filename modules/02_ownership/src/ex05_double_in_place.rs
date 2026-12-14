@@ -1,4 +1,6 @@
 /// Exercise 5. Doubles every number in `numbers`, in place.
+///
+/// Every doubled number fits in an `i32`.
 pub fn double_in_place(numbers: &mut [i32]) {
     todo!()
 }

@@ -1,6 +1,7 @@
 /// Exercise 2. Returns the part of `text` before the first space, or all of `text` when it has no space.
 ///
 /// The result must be a slice of `text`, not a new `String`.
+/// Only the space character `' '` separates words; tabs and newlines are ordinary characters.
 pub fn first_word(text: &str) -> &str {
     todo!()
 }

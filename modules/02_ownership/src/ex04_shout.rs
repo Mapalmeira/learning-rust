@@ -1,4 +1,6 @@
 /// Exercise 4. Takes ownership of `text` and returns it in upper case.
+///
+/// A character whose upper case has several characters is replaced by all of them (`'ß'` becomes `"SS"`).
 pub fn shout(text: String) -> String {
     todo!()
 }
@@ -45,5 +47,20 @@ mod tests {
     #[test]
     fn shout_converts_non_latin_alphabets() {
         assert_eq!(shout(String::from("привет")), "ПРИВЕТ");
+    }
+
+    #[test]
+    fn shout_expands_a_character_with_a_longer_upper_case() {
+        assert_eq!(shout(String::from("ß")), "SS");
+    }
+
+    #[test]
+    fn shout_expands_the_sharp_s_inside_a_word() {
+        assert_eq!(shout(String::from("straße")), "STRASSE");
+    }
+
+    #[test]
+    fn shout_expands_every_sharp_s() {
+        assert_eq!(shout(String::from("ßaß")), "SSASS");
     }
 }

@@ -1,6 +1,10 @@
 /// Exercise 15. Limits every number of `numbers` to the range `low..=high`, in place.
 ///
 /// Numbers below `low` become `low`, numbers above `high` become `high`, and the others stay.
+///
+/// # Panics
+///
+/// Panics when `low` is greater than `high`, with a message that contains `low <= high`.
 pub fn clamp_all(numbers: &mut [i32], low: i32, high: i32) {
     todo!()
 }
@@ -84,5 +88,33 @@ mod tests {
         let mut numbers = vec![50, 50, 50];
         clamp_all(&mut numbers[..2], 0, 9);
         assert_eq!(numbers, vec![9, 9, 50]);
+    }
+
+    #[test]
+    #[should_panic(expected = "low <= high")]
+    fn clamp_panics_when_low_is_greater_than_high() {
+        let mut numbers = [1, 2, 3];
+        clamp_all(&mut numbers, 10, 0);
+    }
+
+    #[test]
+    #[should_panic(expected = "low <= high")]
+    fn clamp_panics_when_low_is_just_above_high() {
+        let mut numbers = [5];
+        clamp_all(&mut numbers, 1, 0);
+    }
+
+    #[test]
+    #[should_panic(expected = "low <= high")]
+    fn clamp_panics_on_a_reversed_range_even_for_an_empty_slice() {
+        let mut numbers: [i32; 0] = [];
+        clamp_all(&mut numbers, 5, -5);
+    }
+
+    #[test]
+    fn clamp_accepts_equal_bounds_and_gives_that_value_everywhere() {
+        let mut numbers = [i32::MIN, -1, 0, 7, 8, i32::MAX];
+        clamp_all(&mut numbers, 7, 7);
+        assert_eq!(numbers, [7; 6]);
     }
 }

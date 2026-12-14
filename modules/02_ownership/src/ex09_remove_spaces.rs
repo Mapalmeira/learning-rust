@@ -1,4 +1,6 @@
 /// Exercise 9. Removes every space from `text`, changing the caller's string.
+///
+/// Only the space character `' '` is removed; tabs and newlines stay.
 pub fn remove_spaces(text: &mut String) {
     todo!()
 }

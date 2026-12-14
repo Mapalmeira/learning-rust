@@ -2,6 +2,7 @@
 ///
 /// The result must be a slice of `text`. An empty text gives `""`.
 /// Words are measured in characters, not in bytes.
+/// Only the space character `' '` separates words; tabs and newlines are ordinary characters.
 pub fn longest_word(text: &str) -> &str {
     todo!()
 }
