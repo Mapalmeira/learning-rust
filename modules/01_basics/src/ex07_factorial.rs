@@ -11,6 +11,10 @@ pub fn factorial(n: u32) -> u64 {
 mod tests {
     use super::*;
 
+    fn factorial(n: u32) -> u64 {
+        test_guard::bounded(move || super::factorial(n))
+    }
+
     #[test]
     fn factorial_of_zero_is_one() {
         assert_eq!(factorial(0), 1);
@@ -56,9 +60,11 @@ mod tests {
 
     #[test]
     fn factorial_each_value_is_n_times_the_previous() {
-        for n in 1..=20 {
-            assert_eq!(factorial(n), n as u64 * factorial(n - 1), "n = {n}");
-        }
+        test_guard::bounded(|| {
+            for n in 1..=20 {
+                assert_eq!(super::factorial(n), n as u64 * super::factorial(n - 1), "n = {n}");
+            }
+        });
     }
 
     #[test]

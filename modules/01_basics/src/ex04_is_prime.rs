@@ -9,6 +9,10 @@ pub fn is_prime(n: u32) -> bool {
 mod tests {
     use super::*;
 
+    fn is_prime(n: u32) -> bool {
+        test_guard::bounded(move || super::is_prime(n))
+    }
+
     #[test]
     fn prime_rejects_zero_and_one() {
         assert!(!is_prime(0) && !is_prime(1));
@@ -36,10 +40,12 @@ mod tests {
 
     #[test]
     fn prime_matches_a_naive_oracle_below_ten_thousand() {
-        for n in 0..10_000u32 {
-            let expected = n >= 2 && (2..n).all(|d| n % d != 0);
-            assert_eq!(is_prime(n), expected, "n = {n}");
-        }
+        test_guard::bounded(|| {
+            for n in 0..10_000u32 {
+                let expected = n >= 2 && (2..n).all(|d| n % d != 0);
+                assert_eq!(super::is_prime(n), expected, "n = {n}");
+            }
+        });
     }
 
     #[test]

@@ -7,6 +7,10 @@ pub fn sum_of_digits(n: u64) -> u32 {
 mod tests {
     use super::*;
 
+    fn sum_of_digits(n: u64) -> u32 {
+        test_guard::bounded(move || super::sum_of_digits(n))
+    }
+
     #[test]
     fn digits_of_zero() {
         assert_eq!(sum_of_digits(0), 0);
@@ -53,8 +57,10 @@ mod tests {
 
     #[test]
     fn digits_of_every_single_digit_number() {
-        for d in 0..10u64 {
-            assert_eq!(sum_of_digits(d), d as u32, "d = {d}");
-        }
+        test_guard::bounded(|| {
+            for d in 0..10u64 {
+                assert_eq!(super::sum_of_digits(d), d as u32, "d = {d}");
+            }
+        });
     }
 }

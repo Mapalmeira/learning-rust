@@ -9,6 +9,9 @@
 // Delete the next line once the exercises are solved, so the compiler can report unused code again.
 #![allow(unused_variables, unused_imports, dead_code)]
 
+#[cfg(test)]
+test_guard::cap_memory!();
+
 mod ex01_celsius_to_fahrenheit;
 mod ex02_fizzbuzz;
 mod ex03_fibonacci;

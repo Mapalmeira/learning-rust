@@ -9,6 +9,10 @@ pub fn power(base: i64, exp: u32) -> i64 {
 mod tests {
     use super::*;
 
+    fn power(base: i64, exp: u32) -> i64 {
+        test_guard::bounded(move || super::power(base, exp))
+    }
+
     #[test]
     fn power_of_two() {
         assert_eq!(power(2, 10), 1024);
@@ -65,12 +69,14 @@ mod tests {
 
     #[test]
     fn power_matches_repeated_multiplication_for_small_values() {
-        for base in -6..=6i64 {
-            let mut expected = 1;
-            for exp in 0..=12u32 {
-                assert_eq!(power(base, exp), expected, "base = {base}, exp = {exp}");
-                expected *= base;
+        test_guard::bounded(|| {
+            for base in -6..=6i64 {
+                let mut expected = 1;
+                for exp in 0..=12u32 {
+                    assert_eq!(super::power(base, exp), expected, "base = {base}, exp = {exp}");
+                    expected *= base;
+                }
             }
-        }
+        });
     }
 }

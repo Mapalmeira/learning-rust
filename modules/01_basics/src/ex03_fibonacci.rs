@@ -9,6 +9,10 @@ pub fn fibonacci(n: u32) -> u64 {
 mod tests {
     use super::*;
 
+    fn fibonacci(n: u32) -> u64 {
+        test_guard::bounded(move || super::fibonacci(n))
+    }
+
     #[test]
     fn fibonacci_base_cases() {
         assert_eq!((fibonacci(0), fibonacci(1)), (0, 1));
@@ -26,17 +30,21 @@ mod tests {
 
     #[test]
     fn fibonacci_first_terms() {
-        let expected = [0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610];
-        for (n, want) in expected.iter().enumerate() {
-            assert_eq!(fibonacci(n as u32), *want, "n = {n}");
-        }
+        test_guard::bounded(|| {
+            let expected = [0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610];
+            for (n, want) in expected.iter().enumerate() {
+                assert_eq!(super::fibonacci(n as u32), *want, "n = {n}");
+            }
+        });
     }
 
     #[test]
     fn fibonacci_each_term_is_the_sum_of_the_two_before() {
-        for n in 2..=92 {
-            assert_eq!(fibonacci(n), fibonacci(n - 1) + fibonacci(n - 2), "n = {n}");
-        }
+        test_guard::bounded(|| {
+            for n in 2..=92 {
+                assert_eq!(super::fibonacci(n), super::fibonacci(n - 1) + super::fibonacci(n - 2), "n = {n}");
+            }
+        });
     }
 
     #[test]

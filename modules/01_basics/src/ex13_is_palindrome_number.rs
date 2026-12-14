@@ -9,6 +9,10 @@ pub fn is_palindrome_number(n: u64) -> bool {
 mod tests {
     use super::*;
 
+    fn is_palindrome_number(n: u64) -> bool {
+        test_guard::bounded(move || super::is_palindrome_number(n))
+    }
+
     #[test]
     fn single_digits_are_palindromes() {
         assert!(is_palindrome_number(0) && is_palindrome_number(7));
@@ -31,18 +35,22 @@ mod tests {
 
     #[test]
     fn palindrome_matches_a_text_based_oracle_below_twenty_thousand() {
-        for n in 0..20_000u64 {
-            let s = n.to_string();
-            let expected = s.chars().eq(s.chars().rev());
-            assert_eq!(is_palindrome_number(n), expected, "n = {n}");
-        }
+        test_guard::bounded(|| {
+            for n in 0..20_000u64 {
+                let s = n.to_string();
+                let expected = s.chars().eq(s.chars().rev());
+                assert_eq!(super::is_palindrome_number(n), expected, "n = {n}");
+            }
+        });
     }
 
     #[test]
     fn palindrome_every_single_digit() {
-        for n in 0..10 {
-            assert!(is_palindrome_number(n), "n = {n}");
-        }
+        test_guard::bounded(|| {
+            for n in 0..10 {
+                assert!(super::is_palindrome_number(n), "n = {n}");
+            }
+        });
     }
 
     #[test]

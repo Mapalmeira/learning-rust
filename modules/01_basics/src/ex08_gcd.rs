@@ -9,6 +9,10 @@ pub fn gcd(a: u64, b: u64) -> u64 {
 mod tests {
     use super::*;
 
+    fn gcd(a: u64, b: u64) -> u64 {
+        test_guard::bounded(move || super::gcd(a, b))
+    }
+
     #[test]
     fn gcd_of_twelve_and_eighteen() {
         assert_eq!(gcd(12, 18), 6);
@@ -31,12 +35,14 @@ mod tests {
 
     #[test]
     fn gcd_matches_a_naive_oracle_for_small_numbers() {
-        for a in 0..=40u64 {
-            for b in 0..=40u64 {
-                let expected = (1..=a.max(b)).filter(|d| a % d == 0 && b % d == 0).max().unwrap_or(0);
-                assert_eq!(gcd(a, b), expected, "a = {a}, b = {b}");
+        test_guard::bounded(|| {
+            for a in 0..=40u64 {
+                for b in 0..=40u64 {
+                    let expected = (1..=a.max(b)).filter(|d| a % d == 0 && b % d == 0).max().unwrap_or(0);
+                    assert_eq!(super::gcd(a, b), expected, "a = {a}, b = {b}");
+                }
             }
-        }
+        });
     }
 
     #[test]

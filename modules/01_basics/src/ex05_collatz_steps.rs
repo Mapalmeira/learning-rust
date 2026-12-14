@@ -14,6 +14,10 @@ pub fn collatz_steps(n: u64) -> u32 {
 mod tests {
     use super::*;
 
+    fn collatz_steps(n: u64) -> u32 {
+        test_guard::bounded(move || super::collatz_steps(n))
+    }
+
     #[test]
     fn collatz_of_one_takes_no_steps() {
         assert_eq!(collatz_steps(1), 0);
@@ -68,8 +72,10 @@ mod tests {
 
     #[test]
     fn collatz_steps_of_n_and_twice_n_differ_by_one() {
-        for n in 1..200u64 {
-            assert_eq!(collatz_steps(2 * n), collatz_steps(n) + 1, "n = {n}");
-        }
+        test_guard::bounded(|| {
+            for n in 1..200u64 {
+                assert_eq!(super::collatz_steps(2 * n), super::collatz_steps(n) + 1, "n = {n}");
+            }
+        });
     }
 }
