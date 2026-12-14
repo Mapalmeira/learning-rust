@@ -5,6 +5,9 @@
 //! The `practice` module holds review exercises for the whole course, one per file in `src/practice/`.
 //! Run the tests with `cargo test -p capstone`, then try the shell with `cargo run -p capstone`.
 
+#[cfg(test)]
+test_guard::cap_memory!();
+
 mod command;
 pub mod practice;
 mod store;

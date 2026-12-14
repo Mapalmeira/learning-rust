@@ -72,6 +72,12 @@ impl Store {
 mod tests {
     use super::*;
 
+
+    fn run_script(script: &str) -> Vec<String> {
+        let script = script.to_owned();
+        test_guard::bounded(move || Store::new().run_script(&script))
+    }
+
     fn set(key: &str, value: &str) -> Command {
         Command::Set {
             key: key.to_string(),
@@ -181,7 +187,7 @@ mod tests {
     fn run_script_returns_one_output_per_command() {
         let script = "SET a 1\nGET a\nCOUNT\nDEL a\nGET a";
         assert_eq!(
-            Store::new().run_script(script),
+            run_script(script),
             vec!["OK", "1", "1", "OK", "(nil)"]
         );
     }
@@ -189,7 +195,7 @@ mod tests {
     #[test]
     fn run_script_skips_blank_lines() {
         assert_eq!(
-            Store::new().run_script("\nCOUNT\n  \nCOUNT\n"),
+            run_script("\nCOUNT\n  \nCOUNT\n"),
             vec!["0", "0"]
         );
     }
@@ -197,7 +203,7 @@ mod tests {
     #[test]
     fn run_script_continues_after_an_error() {
         assert_eq!(
-            Store::new().run_script("oops\nCOUNT"),
+            run_script("oops\nCOUNT"),
             vec!["ERR unknown command 'oops'", "0"]
         );
     }
@@ -386,14 +392,14 @@ mod tests {
 
     #[test]
     fn run_script_of_nothing_is_empty() {
-        assert_eq!(Store::new().run_script(""), Vec::<String>::new());
-        assert_eq!(Store::new().run_script(" \n\n  \n"), Vec::<String>::new());
+        assert_eq!(run_script(""), Vec::<String>::new());
+        assert_eq!(run_script(" \n\n  \n"), Vec::<String>::new());
     }
 
     #[test]
     fn run_script_runs_lines_in_order() {
         assert_eq!(
-            Store::new().run_script("SET a 1\nSET a 2\nGET a"),
+            run_script("SET a 1\nSET a 2\nGET a"),
             vec!["OK", "OK", "2"]
         );
     }
@@ -401,7 +407,7 @@ mod tests {
     #[test]
     fn run_script_reports_each_error_at_its_place() {
         assert_eq!(
-            Store::new().run_script("GET\nSET a 1\nbad line\nGET a"),
+            run_script("GET\nSET a 1\nbad line\nGET a"),
             vec![
                 "ERR wrong arguments for GET",
                 "OK",
@@ -414,16 +420,19 @@ mod tests {
     #[test]
     fn run_script_accepts_indented_lines_and_a_final_newline() {
         assert_eq!(
-            Store::new().run_script("  SET a 1  \n  GET a\n"),
+            run_script("  SET a 1  \n  GET a\n"),
             vec!["OK", "1"]
         );
     }
 
     #[test]
     fn run_script_keeps_the_state_between_calls() {
-        let mut store = Store::new();
-        store.run_script("SET a 1");
-        assert_eq!(store.run_script("GET a\nCOUNT"), vec!["1", "1"]);
-        assert_eq!(store.run_line("GET a"), "1");
+        let (second, line) = test_guard::bounded(|| {
+            let mut store = Store::new();
+            store.run_script("SET a 1");
+            (store.run_script("GET a\nCOUNT"), store.run_line("GET a"))
+        });
+        assert_eq!(second, vec!["1", "1"]);
+        assert_eq!(line, "1");
     }
 }

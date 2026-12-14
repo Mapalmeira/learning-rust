@@ -30,6 +30,12 @@ pub fn parse_duration(text: &str) -> Result<u64, DurationError> {
 mod tests {
     use super::*;
 
+
+    fn parse_duration(text: &str) -> Result<u64, DurationError> {
+        let text = text.to_owned();
+        test_guard::bounded(move || super::parse_duration(&text))
+    }
+
     #[test]
     fn hours_and_minutes() {
         assert_eq!(parse_duration("1h30m"), Ok(5400));

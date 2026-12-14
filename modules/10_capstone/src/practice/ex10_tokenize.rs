@@ -23,6 +23,12 @@ pub fn tokenize(text: &str) -> Result<Vec<Token>, String> {
 mod tests {
     use super::*;
 
+
+    fn tokenize(text: &str) -> Result<Vec<Token>, String> {
+        let text = text.to_owned();
+        test_guard::bounded(move || super::tokenize(&text))
+    }
+
     #[test]
     fn expression_is_tokenized() {
         use Token::*;

@@ -36,6 +36,12 @@ pub fn parse_table(text: &str) -> Result<Vec<Person>, TableError> {
 mod tests {
     use super::*;
 
+
+    fn parse_table(text: &str) -> Result<Vec<Person>, TableError> {
+        let text = text.to_owned();
+        test_guard::bounded(move || super::parse_table(&text))
+    }
+
     #[test]
     fn rows_are_parsed() {
         let people = parse_table("Ada, 36, London\n\nAlan,41,Wilmslow").unwrap();

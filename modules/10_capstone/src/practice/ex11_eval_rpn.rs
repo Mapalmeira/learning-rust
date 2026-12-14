@@ -34,6 +34,12 @@ pub fn eval_rpn(text: &str) -> Result<i64, RpnError> {
 mod tests {
     use super::*;
 
+
+    fn eval_rpn(text: &str) -> Result<i64, RpnError> {
+        let text = text.to_owned();
+        test_guard::bounded(move || super::eval_rpn(&text))
+    }
+
     #[test]
     fn simple_expressions() {
         assert_eq!((eval_rpn("3 4 + 2 *"), eval_rpn("10 2 8 * + 3 -")), (Ok(14), Ok(23)));
