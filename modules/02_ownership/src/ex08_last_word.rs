@@ -30,4 +30,56 @@ mod tests {
         let word = last_word(&text);
         assert!(std::ptr::eq(word, &text[4..]));
     }
+
+    #[test]
+    fn last_word_of_empty_text() {
+        assert_eq!(last_word(""), "");
+    }
+
+    #[test]
+    fn last_word_of_a_single_space_is_empty() {
+        assert_eq!(last_word(" "), "");
+    }
+
+    #[test]
+    fn last_word_of_text_starting_with_a_space() {
+        assert_eq!(last_word(" hello"), "hello");
+    }
+
+    #[test]
+    fn last_word_ignores_repeated_spaces_before_it() {
+        assert_eq!(last_word("a   b"), "b");
+    }
+
+    #[test]
+    fn last_word_of_one_character_words() {
+        assert_eq!(last_word("a b"), "b");
+    }
+
+    #[test]
+    fn only_a_space_separates_words() {
+        assert_eq!(last_word("a b\tc\nd"), "b\tc\nd");
+    }
+
+    #[test]
+    fn last_word_keeps_multibyte_characters_whole() {
+        assert_eq!(last_word("a é→ ß😀"), "ß😀");
+    }
+
+    #[test]
+    fn last_word_after_a_multibyte_word() {
+        assert_eq!(last_word("😀 é"), "é");
+    }
+
+    #[test]
+    fn last_word_without_space_is_the_whole_input() {
+        let text = String::from("single");
+        assert!(std::ptr::eq(last_word(&text), text.as_str()));
+    }
+
+    #[test]
+    fn empty_last_word_points_at_the_end_of_the_input() {
+        let text = String::from("x ");
+        assert!(std::ptr::eq(last_word(&text), &text[2..]));
+    }
 }

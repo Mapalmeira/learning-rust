@@ -11,4 +11,39 @@ mod tests {
     fn shout_returns_upper_case() {
         assert_eq!(shout(String::from("hi there")), "HI THERE");
     }
+
+    #[test]
+    fn shout_of_empty_text() {
+        assert_eq!(shout(String::new()), "");
+    }
+
+    #[test]
+    fn shout_keeps_text_that_is_already_upper_case() {
+        assert_eq!(shout(String::from("HELLO")), "HELLO");
+    }
+
+    #[test]
+    fn shout_converts_mixed_case() {
+        assert_eq!(shout(String::from("hElLo")), "HELLO");
+    }
+
+    #[test]
+    fn shout_keeps_digits_punctuation_and_whitespace() {
+        assert_eq!(shout(String::from(" a1-b\t\n.c ")), " A1-B\t\n.C ");
+    }
+
+    #[test]
+    fn shout_converts_accented_letters() {
+        assert_eq!(shout(String::from("élan ñandú")), "ÉLAN ÑANDÚ");
+    }
+
+    #[test]
+    fn shout_keeps_symbols_and_emoji() {
+        assert_eq!(shout(String::from("a→😀b")), "A→😀B");
+    }
+
+    #[test]
+    fn shout_converts_non_latin_alphabets() {
+        assert_eq!(shout(String::from("привет")), "ПРИВЕТ");
+    }
 }

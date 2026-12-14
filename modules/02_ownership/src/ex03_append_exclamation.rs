@@ -13,4 +13,40 @@ mod tests {
         append_exclamation(&mut text);
         assert_eq!(text, "hi!");
     }
+
+    #[test]
+    fn exclamation_on_empty_text() {
+        let mut text = String::new();
+        append_exclamation(&mut text);
+        assert_eq!(text, "!");
+    }
+
+    #[test]
+    fn exclamation_is_added_even_after_another_one() {
+        let mut text = String::from("hi!");
+        append_exclamation(&mut text);
+        assert_eq!(text, "hi!!");
+    }
+
+    #[test]
+    fn exclamation_keeps_surrounding_whitespace() {
+        let mut text = String::from(" hi \n");
+        append_exclamation(&mut text);
+        assert_eq!(text, " hi \n!");
+    }
+
+    #[test]
+    fn exclamation_after_multibyte_text() {
+        let mut text = String::from("é→😀ß");
+        append_exclamation(&mut text);
+        assert_eq!(text, "é→😀ß!");
+    }
+
+    #[test]
+    fn two_calls_add_two_exclamations() {
+        let mut text = String::from("a");
+        append_exclamation(&mut text);
+        append_exclamation(&mut text);
+        assert_eq!(text, "a!!");
+    }
 }
