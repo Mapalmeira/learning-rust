@@ -3,6 +3,8 @@ use crate::PointError;
 /// Exercise 5. Parses a point written as `"x,y"`, for example `"3,4"` or `" -1 , 5 "`.
 ///
 /// Returns `PointError::Format` when there is no comma.
+/// Only the first comma separates the coordinates, so `"3,4,5"` is a `Number` error.
+/// The x coordinate is checked before the y coordinate: when both are invalid, the error is the one of x.
 pub fn parse_point(text: &str) -> Result<(i32, i32), PointError> {
     todo!()
 }
@@ -83,6 +85,24 @@ mod tests {
         assert_eq!(parse_point(",4"), Err(number_error("")));
         assert_eq!(parse_point("3,"), Err(number_error("")));
         assert_eq!(parse_point(" , "), Err(number_error("")));
+    }
+
+    #[test]
+    fn only_the_first_comma_separates_the_coordinates() {
+        assert_eq!(parse_point("3,4,5"), Err(number_error("4,5")));
+        assert_eq!(parse_point("1,2,"), Err(number_error("2,")));
+        assert_eq!(parse_point("1,,2"), Err(number_error(",2")));
+        assert_eq!(parse_point(",,"), Err(number_error("")));
+    }
+
+    #[test]
+    fn x_is_checked_before_y_when_both_are_invalid() {
+        // x has an invalid digit, y overflows: the error is the one of x.
+        assert_eq!(parse_point("x,99999999999"), Err(number_error("x")));
+        // x overflows, y has an invalid digit: the error is the one of x.
+        assert_eq!(parse_point("99999999999,y"), Err(number_error("99999999999")));
+        // x is empty, y has an invalid digit.
+        assert_eq!(parse_point(",y"), Err(number_error("")));
     }
 
     #[test]

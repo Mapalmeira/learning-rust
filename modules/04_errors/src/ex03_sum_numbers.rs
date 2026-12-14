@@ -3,6 +3,7 @@ use std::num::ParseIntError;
 /// Exercise 3. Adds the whitespace-separated integers in `input`.
 ///
 /// An empty input sums to 0. Stop at the first token that is not an integer and return its error.
+/// The sum fits in an `i64`.
 pub fn sum_numbers(input: &str) -> Result<i64, ParseIntError> {
     todo!()
 }

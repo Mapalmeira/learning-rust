@@ -14,7 +14,8 @@ pub enum AgeError {
 
 /// Exercise 1. Parses `text` as an age between 0 and `MAX_AGE`, ignoring surrounding spaces.
 ///
-/// A number outside the range of `u8` is still reported as `Negative` or `TooOld`, not as `NotANumber`.
+/// A number outside the range of `u8` is still reported as `Negative` or `TooOld`.
+/// A leading `+` sign is accepted. A text whose number does not fit in an `i64` is `NotANumber`.
 pub fn parse_age(text: &str) -> Result<u8, AgeError> {
     todo!()
 }
@@ -86,6 +87,28 @@ mod tests {
     fn age_below_i8_is_negative_not_not_a_number() {
         for text in ["-128", "-129", "-256", "-4294967296", "-9223372036854775808"] {
             assert_eq!(parse_age(text), Err(AgeError::Negative), "input {text:?}");
+        }
+    }
+
+    #[test]
+    fn age_accepts_a_leading_plus_sign() {
+        assert_eq!(parse_age("+5"), Ok(5));
+        assert_eq!(parse_age("+0"), Ok(0));
+        assert_eq!(parse_age(" +150 "), Ok(150));
+        assert_eq!(parse_age("+151"), Err(AgeError::TooOld(151)));
+    }
+
+    #[test]
+    fn age_rejects_a_sign_without_digits_or_two_signs() {
+        for text in ["+", "-", "+-5", "-+5", "++5", "--5", "+ 5"] {
+            assert_eq!(parse_age(text), Err(AgeError::NotANumber), "input {text:?}");
+        }
+    }
+
+    #[test]
+    fn age_beyond_i64_is_not_a_number() {
+        for text in ["9223372036854775808", "-9223372036854775809", "99999999999999999999", "+9223372036854775808"] {
+            assert_eq!(parse_age(text), Err(AgeError::NotANumber), "input {text:?}");
         }
     }
 

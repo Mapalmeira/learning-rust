@@ -22,6 +22,7 @@ impl From<ParseIntError> for TimeError {
 ///
 /// The hour is at most 23 and the minute at most 59. A negative number is a `Number` error, not an `OutOfRange` one.
 /// A text with no colon or with more than one is a `Format` error, and an empty hour or minute is a `Number` error.
+/// Both parts are parsed before their ranges are checked: a part that is not a number is a `Number` error even when the other part is out of range.
 pub fn parse_time(text: &str) -> Result<(u8, u8), TimeError> {
     todo!()
 }
@@ -100,6 +101,22 @@ mod tests {
         for text in ["255:00", "256:00", "1000:00", "12:255", "12:256", "12:1000"] {
             assert_eq!(parse_time(text), Err(TimeError::OutOfRange), "input {text:?}");
         }
+    }
+
+    #[test]
+    fn a_part_that_is_not_a_number_wins_over_the_other_part_out_of_range() {
+        assert_eq!(parse_time("24:xx"), Err(number_error("xx")));
+        assert_eq!(parse_time("xx:60"), Err(number_error("xx")));
+        assert_eq!(parse_time("99:xx"), Err(number_error("xx")));
+        assert_eq!(parse_time("xx:99"), Err(number_error("xx")));
+        assert_eq!(parse_time("300:"), Err(number_error("")));
+        assert_eq!(parse_time(":300"), Err(number_error("")));
+    }
+
+    #[test]
+    fn a_negative_part_wins_over_the_other_part_out_of_range() {
+        assert!(matches!(parse_time("24:-1"), Err(TimeError::Number(_))));
+        assert!(matches!(parse_time("-1:60"), Err(TimeError::Number(_))));
     }
 
     #[test]

@@ -19,6 +19,7 @@ impl From<ParseIntError> for AverageError {
 /// Exercise 9b. Returns the average of the whitespace-separated integers in `input`.
 ///
 /// Returns `Empty` when there is no number at all.
+/// Each number and the sum fit in an `i64`.
 pub fn average(input: &str) -> Result<f64, AverageError> {
     todo!()
 }
@@ -27,14 +28,21 @@ pub fn average(input: &str) -> Result<f64, AverageError> {
 mod tests {
     use super::*;
 
+    fn assert_average(input: &str, expected: f64) {
+        match average(input) {
+            Ok(got) => assert!((got - expected).abs() < 1e-6, "input {input:?}: got {got}, expected {expected}"),
+            Err(error) => panic!("input {input:?}: unexpected error {error:?}"),
+        }
+    }
+
     #[test]
     fn average_of_several_numbers() {
-        assert_eq!(average("1 2 3 4"), Ok(2.5));
+        assert_average("1 2 3 4", 2.5);
     }
 
     #[test]
     fn average_of_negative_numbers() {
-        assert_eq!(average("-2 -4"), Ok(-3.0));
+        assert_average("-2 -4", -3.0);
     }
 
     #[test]
@@ -49,37 +57,36 @@ mod tests {
 
     #[test]
     fn average_of_a_single_number() {
-        assert_eq!(average("7"), Ok(7.0));
-        assert_eq!(average("-7"), Ok(-7.0));
-        assert_eq!(average("0"), Ok(0.0));
+        assert_average("7", 7.0);
+        assert_average("-7", -7.0);
+        assert_average("0", 0.0);
     }
 
     #[test]
     fn average_of_zeros_is_zero() {
-        assert_eq!(average("0 0 0"), Ok(0.0));
+        assert_average("0 0 0", 0.0);
     }
 
     #[test]
     fn average_that_cancels_out_is_zero() {
-        assert_eq!(average("-1 1"), Ok(0.0));
+        assert_average("-1 1", 0.0);
     }
 
     #[test]
     fn average_divides_by_the_count_of_numbers() {
-        assert_eq!(average("10 20 30"), Ok(20.0));
-        assert_eq!(average("1 2"), Ok(1.5));
-        assert_eq!(average("0 0 0 0 8"), Ok(1.6));
+        assert_average("10 20 30", 20.0);
+        assert_average("1 2", 1.5);
+        assert_average("0 0 0 0 8", 1.6);
     }
 
     #[test]
     fn average_is_not_rounded_to_an_integer() {
-        let got = average("0 0 1").unwrap();
-        assert!((got - 1.0 / 3.0).abs() < 1e-12, "got {got}");
+        assert_average("0 0 1", 1.0 / 3.0);
     }
 
     #[test]
     fn average_accepts_any_whitespace() {
-        assert_eq!(average("  1\t2\n3  4 "), Ok(2.5));
+        assert_average("  1\t2\n3  4 ", 2.5);
     }
 
     #[test]
@@ -90,8 +97,8 @@ mod tests {
 
     #[test]
     fn average_does_not_overflow_when_the_sum_is_large() {
-        assert_eq!(average("2147483647 2147483647 2147483647"), Ok(2147483647.0));
-        assert_eq!(average("-2147483648 -2147483648"), Ok(-2147483648.0));
+        assert_average("2147483647 2147483647 2147483647", 2147483647.0);
+        assert_average("-2147483648 -2147483648", -2147483648.0);
     }
 
     #[test]
