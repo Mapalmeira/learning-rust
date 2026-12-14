@@ -72,7 +72,6 @@ impl Store {
 mod tests {
     use super::*;
 
-
     fn run_script(script: &str) -> Vec<String> {
         let script = script.to_owned();
         test_guard::bounded(move || Store::new().run_script(&script))
@@ -186,18 +185,12 @@ mod tests {
     #[test]
     fn run_script_returns_one_output_per_command() {
         let script = "SET a 1\nGET a\nCOUNT\nDEL a\nGET a";
-        assert_eq!(
-            run_script(script),
-            vec!["OK", "1", "1", "OK", "(nil)"]
-        );
+        assert_eq!(run_script(script), vec!["OK", "1", "1", "OK", "(nil)"]);
     }
 
     #[test]
     fn run_script_skips_blank_lines() {
-        assert_eq!(
-            run_script("\nCOUNT\n  \nCOUNT\n"),
-            vec!["0", "0"]
-        );
+        assert_eq!(run_script("\nCOUNT\n  \nCOUNT\n"), vec!["0", "0"]);
     }
 
     #[test]
@@ -398,10 +391,7 @@ mod tests {
 
     #[test]
     fn run_script_runs_lines_in_order() {
-        assert_eq!(
-            run_script("SET a 1\nSET a 2\nGET a"),
-            vec!["OK", "OK", "2"]
-        );
+        assert_eq!(run_script("SET a 1\nSET a 2\nGET a"), vec!["OK", "OK", "2"]);
     }
 
     #[test]
@@ -419,10 +409,7 @@ mod tests {
 
     #[test]
     fn run_script_accepts_indented_lines_and_a_final_newline() {
-        assert_eq!(
-            run_script("  SET a 1  \n  GET a\n"),
-            vec!["OK", "1"]
-        );
+        assert_eq!(run_script("  SET a 1  \n  GET a\n"), vec!["OK", "1"]);
     }
 
     #[test]

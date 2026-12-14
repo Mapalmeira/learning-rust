@@ -1,8 +1,6 @@
 /// Exercise 17. Returns a closure that applies `f`, then `g` to the result: `compose(f, g)(x)` is `g(f(x))`.
 pub fn compose(f: impl Fn(i32) -> i32, g: impl Fn(i32) -> i32) -> impl Fn(i32) -> i32 {
-    move |x| {
-        todo!()
-    }
+    move |x| todo!()
 }
 
 #[cfg(test)]

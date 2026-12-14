@@ -70,7 +70,10 @@ mod tests {
         let mut first = BankAccount::open("Ada");
         let second = BankAccount::open("Grace");
         first.deposit(10);
-        assert_eq!((first.balance(), second.balance(), second.owner()), (10, 0, "Grace"));
+        assert_eq!(
+            (first.balance(), second.balance(), second.owner()),
+            (10, 0, "Grace")
+        );
     }
 
     #[test]
@@ -144,7 +147,10 @@ mod tests {
     fn withdrawals_return_the_remaining_balance_each_time() {
         let mut account = BankAccount::open("Ada");
         account.deposit(100);
-        assert_eq!((account.withdraw(30), account.withdraw(30)), (Some(70), Some(40)));
+        assert_eq!(
+            (account.withdraw(30), account.withdraw(30)),
+            (Some(70), Some(40))
+        );
     }
 
     #[test]
@@ -152,7 +158,10 @@ mod tests {
         let mut account = BankAccount::open("Ada");
         account.deposit(u64::MAX);
         assert_eq!(account.balance(), u64::MAX);
-        assert_eq!((account.withdraw(1), account.balance()), (Some(u64::MAX - 1), u64::MAX - 1));
+        assert_eq!(
+            (account.withdraw(1), account.balance()),
+            (Some(u64::MAX - 1), u64::MAX - 1)
+        );
     }
 
     #[test]
@@ -167,6 +176,9 @@ mod tests {
     fn withdraw_far_above_a_balance_fails() {
         let mut account = BankAccount::open("Ada");
         account.deposit(u64::MAX - 1);
-        assert_eq!((account.withdraw(u64::MAX), account.balance()), (None, u64::MAX - 1));
+        assert_eq!(
+            (account.withdraw(u64::MAX), account.balance()),
+            (None, u64::MAX - 1)
+        );
     }
 }

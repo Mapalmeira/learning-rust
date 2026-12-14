@@ -34,10 +34,25 @@ mod tests {
     #[test]
     fn leap_year_table() {
         let cases = [
-            (1, false), (4, true), (96, true), (100, false), (400, true),
-            (1600, true), (1700, false), (1800, false), (2000, true), (2100, false),
-            (2200, false), (2400, true), (2023, false), (2024, true), (2025, false),
-            (1996, true), (2004, true), (2001, false), (1999, false),
+            (1, false),
+            (4, true),
+            (96, true),
+            (100, false),
+            (400, true),
+            (1600, true),
+            (1700, false),
+            (1800, false),
+            (2000, true),
+            (2100, false),
+            (2200, false),
+            (2400, true),
+            (2023, false),
+            (2024, true),
+            (2025, false),
+            (1996, true),
+            (2004, true),
+            (2001, false),
+            (1999, false),
         ];
         for (year, expected) in cases {
             assert_eq!(is_leap_year(year), expected, "year = {year}");

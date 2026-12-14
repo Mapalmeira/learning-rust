@@ -165,7 +165,10 @@ mod tests {
         let mut stack = Stack::new();
         stack.push(7);
         stack.push(7);
-        assert_eq!((stack.len(), stack.pop(), stack.pop(), stack.pop()), (2, Some(7), Some(7), None));
+        assert_eq!(
+            (stack.len(), stack.pop(), stack.pop(), stack.pop()),
+            (2, Some(7), Some(7), None)
+        );
     }
 
     #[test]

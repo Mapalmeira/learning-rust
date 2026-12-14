@@ -55,7 +55,11 @@ mod tests {
     fn inner_of_every_length_up_to_eight() {
         for len in 0..=8i32 {
             let numbers: Vec<i32> = (0..len).collect();
-            let expected: Vec<i32> = if len < 3 { vec![] } else { (1..len - 1).collect() };
+            let expected: Vec<i32> = if len < 3 {
+                vec![]
+            } else {
+                (1..len - 1).collect()
+            };
             assert_eq!(inner(&numbers), expected.as_slice(), "length {len}");
         }
     }

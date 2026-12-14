@@ -30,7 +30,10 @@ mod tests {
 
     fn assert_average(input: &str, expected: f64) {
         match average(input) {
-            Ok(got) => assert!((got - expected).abs() < 1e-6, "input {input:?}: got {got}, expected {expected}"),
+            Ok(got) => assert!(
+                (got - expected).abs() < 1e-6,
+                "input {input:?}: got {got}, expected {expected}"
+            ),
             Err(error) => panic!("input {input:?}: unexpected error {error:?}"),
         }
     }
@@ -115,7 +118,10 @@ mod tests {
     #[test]
     fn average_reports_the_first_bad_token() {
         let expected = "x".parse::<i64>().unwrap_err();
-        assert_eq!(average("1 x 99999999999999999999"), Err(AverageError::Parse(expected)));
+        assert_eq!(
+            average("1 x 99999999999999999999"),
+            Err(AverageError::Parse(expected))
+        );
     }
 
     #[test]
@@ -126,7 +132,10 @@ mod tests {
             "99999999999".parse::<i32>().unwrap_err(),
         ];
         for error in errors {
-            assert_eq!(AverageError::from(error.clone()), AverageError::Parse(error));
+            assert_eq!(
+                AverageError::from(error.clone()),
+                AverageError::Parse(error)
+            );
         }
     }
 }

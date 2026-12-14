@@ -50,7 +50,14 @@ mod tests {
 
     #[test]
     fn triangle_scalene_in_every_order() {
-        for (a, b, c) in [(3, 4, 5), (3, 5, 4), (4, 3, 5), (4, 5, 3), (5, 3, 4), (5, 4, 3)] {
+        for (a, b, c) in [
+            (3, 4, 5),
+            (3, 5, 4),
+            (4, 3, 5),
+            (4, 5, 3),
+            (5, 3, 4),
+            (5, 4, 3),
+        ] {
             assert_eq!(triangle_kind(a, b, c), "scalene", "sides = ({a}, {b}, {c})");
         }
     }
@@ -96,14 +103,23 @@ mod tests {
 
     #[test]
     fn triangle_with_huge_scalene_sides() {
-        assert_eq!(triangle_kind(u32::MAX, u32::MAX - 1, u32::MAX - 2), "scalene");
+        assert_eq!(
+            triangle_kind(u32::MAX, u32::MAX - 1, u32::MAX - 2),
+            "scalene"
+        );
     }
 
     #[test]
     fn triangle_with_huge_sides_on_the_flat_boundary() {
         // 2_147_483_647 + 2_147_483_648 == u32::MAX.
-        assert_eq!(triangle_kind(2_147_483_647, 2_147_483_648, u32::MAX), "invalid");
-        assert_eq!(triangle_kind(2_147_483_648, u32::MAX, 2_147_483_647), "invalid");
+        assert_eq!(
+            triangle_kind(2_147_483_647, 2_147_483_648, u32::MAX),
+            "invalid"
+        );
+        assert_eq!(
+            triangle_kind(2_147_483_648, u32::MAX, 2_147_483_647),
+            "invalid"
+        );
         assert_eq!(triangle_kind(2_147_483_648, 2_147_483_648, 1), "isosceles");
     }
 

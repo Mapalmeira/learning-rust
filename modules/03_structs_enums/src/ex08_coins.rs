@@ -40,7 +40,10 @@ mod tests {
 
     #[test]
     fn total_adds_all_coins() {
-        assert_eq!(total_cents(&[Coin::Quarter, Coin::Dime, Coin::Penny, Coin::Penny]), 37);
+        assert_eq!(
+            total_cents(&[Coin::Quarter, Coin::Dime, Coin::Penny, Coin::Penny]),
+            37
+        );
     }
 
     #[test]
@@ -50,7 +53,10 @@ mod tests {
 
     #[test]
     fn quarters_are_counted() {
-        assert_eq!(count_quarters(&[Coin::Quarter, Coin::Dime, Coin::Quarter]), 2);
+        assert_eq!(
+            count_quarters(&[Coin::Quarter, Coin::Dime, Coin::Quarter]),
+            2
+        );
     }
 
     #[test]

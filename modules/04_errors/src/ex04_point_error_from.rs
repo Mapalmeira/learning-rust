@@ -51,6 +51,9 @@ mod tests {
             Ok(text.parse::<i32>()?)
         }
         let expected = "q".parse::<i32>().unwrap_err();
-        assert_eq!((parse("7"), parse("q")), (Ok(7), Err(PointError::Number(expected))));
+        assert_eq!(
+            (parse("7"), parse("q")),
+            (Ok(7), Err(PointError::Number(expected)))
+        );
     }
 }

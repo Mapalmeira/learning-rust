@@ -38,7 +38,10 @@ mod tests {
         test_guard::bounded(|| {
             for a in 0..=40u64 {
                 for b in 0..=40u64 {
-                    let expected = (1..=a.max(b)).filter(|d| a % d == 0 && b % d == 0).max().unwrap_or(0);
+                    let expected = (1..=a.max(b))
+                        .filter(|d| a % d == 0 && b % d == 0)
+                        .max()
+                        .unwrap_or(0);
                     assert_eq!(super::gcd(a, b), expected, "a = {a}, b = {b}");
                 }
             }
@@ -71,7 +74,10 @@ mod tests {
 
     #[test]
     fn gcd_of_large_consecutive_fibonacci_numbers_is_one() {
-        assert_eq!(gcd(12_200_160_415_121_876_738, 7_540_113_804_746_346_429), 1);
+        assert_eq!(
+            gcd(12_200_160_415_121_876_738, 7_540_113_804_746_346_429),
+            1
+        );
     }
 
     #[test]

@@ -133,7 +133,8 @@ mod tests {
 
     #[test]
     fn the_same_plugin_can_appear_several_times() {
-        let plugins: Vec<Box<dyn Plugin>> = vec![Box::new(Double), Box::new(Double), Box::new(Double)];
+        let plugins: Vec<Box<dyn Plugin>> =
+            vec![Box::new(Double), Box::new(Double), Box::new(Double)];
         assert_eq!(run_plugins(&plugins, 1), 8);
     }
 
@@ -145,7 +146,8 @@ mod tests {
 
     #[test]
     fn plugins_defined_by_the_caller_take_part_in_the_pipeline() {
-        let plugins: Vec<Box<dyn Plugin>> = vec![Box::new(AddN(1)), Box::new(Negate), Box::new(Double)];
+        let plugins: Vec<Box<dyn Plugin>> =
+            vec![Box::new(AddN(1)), Box::new(Negate), Box::new(Double)];
         assert_eq!(run_plugins(&plugins, 4), -10);
         assert_eq!(describe_plugins(&plugins), "add 1 -> negate -> double");
     }

@@ -14,7 +14,10 @@ mod tests {
     #[test]
     fn words_are_counted() {
         let counts = count_words("to be or not to be");
-        assert_eq!((counts["to"], counts["be"], counts["or"], counts.len()), (2, 2, 1, 4));
+        assert_eq!(
+            (counts["to"], counts["be"], counts["or"], counts.len()),
+            (2, 2, 1, 4)
+        );
     }
 
     #[test]
@@ -62,7 +65,10 @@ mod tests {
     #[test]
     fn punctuation_is_part_of_the_word() {
         let counts = count_words("be be, be.");
-        assert_eq!((counts["be"], counts["be,"], counts["be."], counts.len()), (1, 1, 1, 3));
+        assert_eq!(
+            (counts["be"], counts["be,"], counts["be."], counts.len()),
+            (1, 1, 1, 3)
+        );
     }
 
     #[test]
@@ -74,7 +80,10 @@ mod tests {
     #[test]
     fn multibyte_words_are_counted() {
         let counts = count_words("é → é 🦀 → é");
-        assert_eq!((counts["é"], counts["→"], counts["🦀"], counts.len()), (3, 2, 1, 3));
+        assert_eq!(
+            (counts["é"], counts["→"], counts["🦀"], counts.len()),
+            (3, 2, 1, 3)
+        );
     }
 
     #[test]
@@ -91,7 +100,10 @@ mod tests {
         let end = start + text.len();
         for key in counts.keys() {
             let p = key.as_ptr() as usize;
-            assert!(start <= p && p + key.len() <= end, "key {key:?} is not inside the text");
+            assert!(
+                start <= p && p + key.len() <= end,
+                "key {key:?} is not inside the text"
+            );
         }
     }
 }

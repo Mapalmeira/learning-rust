@@ -23,7 +23,6 @@ pub fn tokenize(text: &str) -> Result<Vec<Token>, String> {
 mod tests {
     use super::*;
 
-
     fn tokenize(text: &str) -> Result<Vec<Token>, String> {
         let text = text.to_owned();
         test_guard::bounded(move || super::tokenize(&text))
@@ -63,7 +62,10 @@ mod tests {
 
     #[test]
     fn unexpected_character_reports_its_position() {
-        assert_eq!(tokenize("1 + é"), Err("unexpected character 'é' at 4".to_string()));
+        assert_eq!(
+            tokenize("1 + é"),
+            Err("unexpected character 'é' at 4".to_string())
+        );
     }
 
     use Token::*;
@@ -90,23 +92,20 @@ mod tests {
 
     #[test]
     fn numbers_may_use_the_whole_i64_range_of_positive_values() {
-        assert_eq!(
-            tokenize("9223372036854775807"),
-            Ok(vec![Number(i64::MAX)])
-        );
+        assert_eq!(tokenize("9223372036854775807"), Ok(vec![Number(i64::MAX)]));
     }
 
     #[test]
     fn spaces_separate_numbers() {
-        assert_eq!(tokenize("1 2  3"), Ok(vec![Number(1), Number(2), Number(3)]));
+        assert_eq!(
+            tokenize("1 2  3"),
+            Ok(vec![Number(1), Number(2), Number(3)])
+        );
     }
 
     #[test]
     fn numbers_and_operators_need_no_spaces() {
-        assert_eq!(
-            tokenize("12+34"),
-            Ok(vec![Number(12), Plus, Number(34)])
-        );
+        assert_eq!(tokenize("12+34"), Ok(vec![Number(12), Plus, Number(34)]));
     }
 
     #[test]
@@ -120,15 +119,15 @@ mod tests {
     #[test]
     fn a_minus_sign_is_a_separate_token() {
         assert_eq!(tokenize("-3"), Ok(vec![Minus, Number(3)]));
-        assert_eq!(tokenize("1 - -2"), Ok(vec![Number(1), Minus, Minus, Number(2)]));
+        assert_eq!(
+            tokenize("1 - -2"),
+            Ok(vec![Number(1), Minus, Minus, Number(2)])
+        );
     }
 
     #[test]
     fn adjacent_operators_stay_separate() {
-        assert_eq!(
-            tokenize("1++2"),
-            Ok(vec![Number(1), Plus, Plus, Number(2)])
-        );
+        assert_eq!(tokenize("1++2"), Ok(vec![Number(1), Plus, Plus, Number(2)]));
         assert_eq!(tokenize("*/"), Ok(vec![Star, Slash]));
     }
 
@@ -136,7 +135,13 @@ mod tests {
     fn nested_parentheses() {
         assert_eq!(
             tokenize("((1))"),
-            Ok(vec![LeftParen, LeftParen, Number(1), RightParen, RightParen])
+            Ok(vec![
+                LeftParen,
+                LeftParen,
+                Number(1),
+                RightParen,
+                RightParen
+            ])
         );
     }
 

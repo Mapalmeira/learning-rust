@@ -79,13 +79,23 @@ mod tests {
             ("9223372036854775807", i64::MAX),
         ];
         for (text, number) in cases {
-            assert_eq!(parse_age(text), Err(AgeError::TooOld(number)), "input {text:?}");
+            assert_eq!(
+                parse_age(text),
+                Err(AgeError::TooOld(number)),
+                "input {text:?}"
+            );
         }
     }
 
     #[test]
     fn age_below_i8_is_negative_not_not_a_number() {
-        for text in ["-128", "-129", "-256", "-4294967296", "-9223372036854775808"] {
+        for text in [
+            "-128",
+            "-129",
+            "-256",
+            "-4294967296",
+            "-9223372036854775808",
+        ] {
             assert_eq!(parse_age(text), Err(AgeError::Negative), "input {text:?}");
         }
     }
@@ -107,7 +117,12 @@ mod tests {
 
     #[test]
     fn age_beyond_i64_is_not_a_number() {
-        for text in ["9223372036854775808", "-9223372036854775809", "99999999999999999999", "+9223372036854775808"] {
+        for text in [
+            "9223372036854775808",
+            "-9223372036854775809",
+            "99999999999999999999",
+            "+9223372036854775808",
+        ] {
             assert_eq!(parse_age(text), Err(AgeError::NotANumber), "input {text:?}");
         }
     }

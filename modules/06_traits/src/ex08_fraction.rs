@@ -74,13 +74,19 @@ mod tests {
 
     #[test]
     fn fractions_add() {
-        assert_eq!((Fraction::new(1, 2) + Fraction::new(1, 3)).to_string(), "5/6");
+        assert_eq!(
+            (Fraction::new(1, 2) + Fraction::new(1, 3)).to_string(),
+            "5/6"
+        );
         assert_eq!((Fraction::new(1, 2) + Fraction::new(1, 2)).to_string(), "1");
     }
 
     #[test]
     fn fractions_multiply() {
-        assert_eq!((Fraction::new(2, 3) * Fraction::new(3, 4)).to_string(), "1/2");
+        assert_eq!(
+            (Fraction::new(2, 3) * Fraction::new(3, 4)).to_string(),
+            "1/2"
+        );
     }
 
     #[test]
@@ -313,7 +319,11 @@ mod tests {
             for &b in values.iter().filter(|&&b| b != 0) {
                 for &c in &values {
                     for &d in values.iter().filter(|&&d| d != 0) {
-                        assert_eq!(fr(a, b) + fr(c, d), fr(a * d + c * b, b * d), "{a}/{b} + {c}/{d}");
+                        assert_eq!(
+                            fr(a, b) + fr(c, d),
+                            fr(a * d + c * b, b * d),
+                            "{a}/{b} + {c}/{d}"
+                        );
                         assert_eq!(fr(a, b) * fr(c, d), fr(a * c, b * d), "{a}/{b} * {c}/{d}");
                     }
                 }

@@ -18,7 +18,10 @@ mod tests {
 
     #[test]
     fn all_numbers_parse() {
-        assert_eq!(parallel_parse(strings(&["1", " 22 ", "-3"])), Ok(vec![1, 22, -3]));
+        assert_eq!(
+            parallel_parse(strings(&["1", " 22 ", "-3"])),
+            Ok(vec![1, 22, -3])
+        );
     }
 
     #[test]
@@ -34,7 +37,10 @@ mod tests {
 
     #[test]
     fn whitespace_around_a_number_is_ignored() {
-        assert_eq!(parallel_parse(strings(&["\t7\n", " 8", "9 "])), Ok(vec![7, 8, 9]));
+        assert_eq!(
+            parallel_parse(strings(&["\t7\n", " 8", "9 "])),
+            Ok(vec![7, 8, 9])
+        );
     }
 
     #[test]
@@ -62,7 +68,10 @@ mod tests {
     #[test]
     fn the_first_error_wins_even_when_it_is_of_another_kind() {
         let first = "9999999999".parse::<i32>().unwrap_err();
-        assert_eq!(parallel_parse(strings(&["1", "9999999999", "x", ""])), Err(first));
+        assert_eq!(
+            parallel_parse(strings(&["1", "9999999999", "x", ""])),
+            Err(first)
+        );
         let first = "x".parse::<i32>().unwrap_err();
         assert_eq!(parallel_parse(strings(&["x", "9999999999"])), Err(first));
     }

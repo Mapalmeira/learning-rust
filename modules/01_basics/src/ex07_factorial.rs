@@ -62,7 +62,11 @@ mod tests {
     fn factorial_each_value_is_n_times_the_previous() {
         test_guard::bounded(|| {
             for n in 1..=20 {
-                assert_eq!(super::factorial(n), n as u64 * super::factorial(n - 1), "n = {n}");
+                assert_eq!(
+                    super::factorial(n),
+                    n as u64 * super::factorial(n - 1),
+                    "n = {n}"
+                );
             }
         });
     }

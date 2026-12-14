@@ -145,7 +145,10 @@ mod tests {
         let store = SharedStore::default();
         store.set("a", "1");
         assert!(!store.update("b", |_| panic!("f must not be called for a missing key")));
-        assert_eq!((store.get("a"), store.get("b")), (Some("1".to_string()), None));
+        assert_eq!(
+            (store.get("a"), store.get("b")),
+            (Some("1".to_string()), None)
+        );
     }
 
     #[test]

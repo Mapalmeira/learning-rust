@@ -45,7 +45,15 @@ mod tests {
 
     #[test]
     fn power_with_exponent_one_returns_the_base() {
-        assert_eq!((power(7, 1), power(-7, 1), power(i64::MAX, 1), power(i64::MIN, 1)), (7, -7, i64::MAX, i64::MIN));
+        assert_eq!(
+            (
+                power(7, 1),
+                power(-7, 1),
+                power(i64::MAX, 1),
+                power(i64::MIN, 1)
+            ),
+            (7, -7, i64::MAX, i64::MIN)
+        );
     }
 
     #[test]
@@ -73,7 +81,11 @@ mod tests {
             for base in -6..=6i64 {
                 let mut expected = 1;
                 for exp in 0..=12u32 {
-                    assert_eq!(super::power(base, exp), expected, "base = {base}, exp = {exp}");
+                    assert_eq!(
+                        super::power(base, exp),
+                        expected,
+                        "base = {base}, exp = {exp}"
+                    );
                     expected *= base;
                 }
             }

@@ -47,7 +47,13 @@ mod tests {
 
     #[test]
     fn fizzbuzz_line_ends_with_the_last_word_exactly() {
-        for (n, last) in [(9, "Fizz"), (10, "Buzz"), (14, "14"), (15, "FizzBuzz"), (16, "16")] {
+        for (n, last) in [
+            (9, "Fizz"),
+            (10, "Buzz"),
+            (14, "14"),
+            (15, "FizzBuzz"),
+            (16, "16"),
+        ] {
             let line = fizzbuzz_line(n);
             assert_eq!(line.rsplit(' ').next(), Some(last), "n = {n}");
         }

@@ -137,7 +137,14 @@ mod tests {
         let log = SharedLog::new();
         let second = log.handle();
         let third = second.handle();
-        assert_eq!((log.handle_count(), second.handle_count(), third.handle_count()), (3, 3, 3));
+        assert_eq!(
+            (
+                log.handle_count(),
+                second.handle_count(),
+                third.handle_count()
+            ),
+            (3, 3, 3)
+        );
     }
 
     #[test]

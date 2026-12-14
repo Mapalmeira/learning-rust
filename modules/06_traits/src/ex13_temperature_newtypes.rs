@@ -84,7 +84,14 @@ mod tests {
 
     #[test]
     fn fahrenheit_to_celsius_for_known_values() {
-        let cases = [(212.0, 100.0), (32.0, 0.0), (50.0, 10.0), (14.0, -10.0), (98.6, 37.0), (0.0, -160.0 / 9.0)];
+        let cases = [
+            (212.0, 100.0),
+            (32.0, 0.0),
+            (50.0, 10.0),
+            (14.0, -10.0),
+            (98.6, 37.0),
+            (0.0, -160.0 / 9.0),
+        ];
         for (f, expected) in cases {
             assert_close(Celsius::from(Fahrenheit(f)).0, expected);
         }

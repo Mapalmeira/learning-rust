@@ -34,7 +34,10 @@ pub struct CappedAlloc {
 impl CappedAlloc {
     /// Creates an allocator that allows at most `cap` bytes to be live at once.
     pub const fn new(cap: usize) -> Self {
-        CappedAlloc { live: AtomicUsize::new(0), cap }
+        CappedAlloc {
+            live: AtomicUsize::new(0),
+            cap,
+        }
     }
 }
 
@@ -83,7 +86,8 @@ unsafe impl GlobalAlloc for CappedAlloc {
 macro_rules! cap_memory {
     () => {
         #[global_allocator]
-        static TEST_GUARD_ALLOCATOR: $crate::CappedAlloc = $crate::CappedAlloc::new($crate::MEMORY_CAP);
+        static TEST_GUARD_ALLOCATOR: $crate::CappedAlloc =
+            $crate::CappedAlloc::new($crate::MEMORY_CAP);
     };
 }
 
@@ -131,8 +135,10 @@ mod tests {
     #[test]
     #[should_panic(expected = "did not finish")]
     fn bounded_fails_on_an_endless_loop() {
-        bounded(|| loop {
-            std::hint::spin_loop();
+        bounded(|| {
+            loop {
+                std::hint::spin_loop();
+            }
         });
     }
 

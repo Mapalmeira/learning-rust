@@ -72,13 +72,22 @@ mod tests {
 
     #[test]
     fn insufficient_funds_message_uses_both_numbers() {
-        let error = BankError::InsufficientFunds { balance: 3, requested: 1000 };
-        assert_eq!(error.to_string(), "cannot withdraw 1000 from a balance of 3");
+        let error = BankError::InsufficientFunds {
+            balance: 3,
+            requested: 1000,
+        };
+        assert_eq!(
+            error.to_string(),
+            "cannot withdraw 1000 from a balance of 3"
+        );
     }
 
     #[test]
     fn insufficient_funds_message_shows_large_numbers_in_full() {
-        let error = BankError::InsufficientFunds { balance: 0, requested: u64::MAX };
+        let error = BankError::InsufficientFunds {
+            balance: 0,
+            requested: u64::MAX,
+        };
         assert_eq!(
             error.to_string(),
             "cannot withdraw 18446744073709551615 from a balance of 0"
@@ -127,7 +136,10 @@ mod tests {
         let mut account = Account { balance: 50 };
         assert_eq!(
             account.withdraw(51),
-            Err(BankError::InsufficientFunds { balance: 50, requested: 51 })
+            Err(BankError::InsufficientFunds {
+                balance: 50,
+                requested: 51
+            })
         );
         assert_eq!(account.balance, 50);
     }
@@ -137,7 +149,10 @@ mod tests {
         let mut account = Account::default();
         assert_eq!(
             account.withdraw(5),
-            Err(BankError::InsufficientFunds { balance: 0, requested: 5 })
+            Err(BankError::InsufficientFunds {
+                balance: 0,
+                requested: 5
+            })
         );
         assert_eq!(account.balance, 0);
     }
@@ -146,7 +161,11 @@ mod tests {
     fn zero_withdrawal_is_a_zero_amount_error_and_changes_nothing() {
         for balance in [0, 10] {
             let mut account = Account { balance };
-            assert_eq!(account.withdraw(0), Err(BankError::ZeroAmount), "balance {balance}");
+            assert_eq!(
+                account.withdraw(0),
+                Err(BankError::ZeroAmount),
+                "balance {balance}"
+            );
             assert_eq!(account.balance, balance);
         }
     }
@@ -166,7 +185,10 @@ mod tests {
         assert_eq!(account.withdraw(u64::MAX - 1), Ok(0));
         assert_eq!(
             account.withdraw(u64::MAX),
-            Err(BankError::InsufficientFunds { balance: 0, requested: u64::MAX })
+            Err(BankError::InsufficientFunds {
+                balance: 0,
+                requested: u64::MAX
+            })
         );
     }
 }

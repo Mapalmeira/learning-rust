@@ -60,7 +60,10 @@ mod tests {
     #[test]
     fn point_rejects_coordinates_that_overflow_i32() {
         assert_eq!(parse_point("2147483648,0"), Err(number_error("2147483648")));
-        assert_eq!(parse_point("0,-2147483649"), Err(number_error("-2147483649")));
+        assert_eq!(
+            parse_point("0,-2147483649"),
+            Err(number_error("-2147483649"))
+        );
     }
 
     #[test]
@@ -100,7 +103,10 @@ mod tests {
         // x has an invalid digit, y overflows: the error is the one of x.
         assert_eq!(parse_point("x,99999999999"), Err(number_error("x")));
         // x overflows, y has an invalid digit: the error is the one of x.
-        assert_eq!(parse_point("99999999999,y"), Err(number_error("99999999999")));
+        assert_eq!(
+            parse_point("99999999999,y"),
+            Err(number_error("99999999999"))
+        );
         // x is empty, y has an invalid digit.
         assert_eq!(parse_point(",y"), Err(number_error("")));
     }

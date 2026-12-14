@@ -56,7 +56,12 @@ mod tests {
 
     #[test]
     fn run_keeps_the_numbers_below_an_add_untouched() {
-        let commands = [Command::Push(1), Command::Push(2), Command::Push(3), Command::Add];
+        let commands = [
+            Command::Push(1),
+            Command::Push(2),
+            Command::Push(3),
+            Command::Add,
+        ];
         assert_eq!(run(&commands), Some(vec![1, 5]));
     }
 
@@ -74,7 +79,12 @@ mod tests {
 
     #[test]
     fn run_pop_removes_only_the_top_number() {
-        let commands = [Command::Push(1), Command::Push(2), Command::Push(3), Command::Pop];
+        let commands = [
+            Command::Push(1),
+            Command::Push(2),
+            Command::Push(3),
+            Command::Pop,
+        ];
         assert_eq!(run(&commands), Some(vec![1, 2]));
     }
 
@@ -94,7 +104,12 @@ mod tests {
     fn run_failure_is_not_hidden_by_later_commands() {
         let commands = [Command::Pop, Command::Push(1), Command::Push(2)];
         assert_eq!(run(&commands), None);
-        let commands = [Command::Add, Command::Push(1), Command::Push(2), Command::Add];
+        let commands = [
+            Command::Add,
+            Command::Push(1),
+            Command::Push(2),
+            Command::Add,
+        ];
         assert_eq!(run(&commands), None);
     }
 
@@ -105,13 +120,23 @@ mod tests {
 
     #[test]
     fn run_add_after_a_pop_leaves_too_few_numbers() {
-        let commands = [Command::Push(1), Command::Push(2), Command::Pop, Command::Add];
+        let commands = [
+            Command::Push(1),
+            Command::Push(2),
+            Command::Pop,
+            Command::Add,
+        ];
         assert_eq!(run(&commands), None);
     }
 
     #[test]
     fn run_handles_negative_numbers() {
-        let commands = [Command::Push(-5), Command::Push(2), Command::Add, Command::Push(-1)];
+        let commands = [
+            Command::Push(-5),
+            Command::Push(2),
+            Command::Add,
+            Command::Push(-1),
+        ];
         assert_eq!(run(&commands), Some(vec![-3, -1]));
     }
 

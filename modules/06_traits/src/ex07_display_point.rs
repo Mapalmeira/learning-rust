@@ -83,7 +83,13 @@ mod tests {
     #[test]
     fn point_from_a_tuple_with_extreme_values() {
         let point: Point = (i32::MIN, i32::MAX).into();
-        assert_eq!(point, Point { x: i32::MIN, y: i32::MAX });
+        assert_eq!(
+            point,
+            Point {
+                x: i32::MIN,
+                y: i32::MAX
+            }
+        );
     }
 
     #[test]
@@ -93,7 +99,11 @@ mod tests {
 
     #[test]
     fn list_of_three_points_separates_them_with_comma_and_space() {
-        let points = [Point::from((1, 2)), Point::from((-3, 4)), Point::from((0, 0))];
+        let points = [
+            Point::from((1, 2)),
+            Point::from((-3, 4)),
+            Point::from((0, 0)),
+        ];
         assert_eq!(format_points(&points), "[(1, 2), (-3, 4), (0, 0)]");
     }
 

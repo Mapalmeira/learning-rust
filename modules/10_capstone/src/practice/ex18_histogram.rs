@@ -33,7 +33,6 @@ impl fmt::Display for Histogram {
 mod tests {
     use super::*;
 
-
     fn from_words(text: &str) -> Histogram {
         let text = text.to_owned();
         test_guard::bounded(move || Histogram::from_words(&text))

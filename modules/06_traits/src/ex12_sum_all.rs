@@ -51,7 +51,11 @@ mod tests {
         type Output = Point3;
 
         fn add(self, other: Point3) -> Point3 {
-            Point3 { x: self.x + other.x, y: self.y + other.y, z: self.z + other.z }
+            Point3 {
+                x: self.x + other.x,
+                y: self.y + other.y,
+                z: self.z + other.z,
+            }
         }
     }
 
@@ -114,8 +118,22 @@ mod tests {
 
     #[test]
     fn sum_of_a_user_defined_struct() {
-        let points = [Point3 { x: 1, y: 2, z: 3 }, Point3 { x: 10, y: 20, z: 30 }];
-        assert_eq!(sum_all(&points), Point3 { x: 11, y: 22, z: 33 });
+        let points = [
+            Point3 { x: 1, y: 2, z: 3 },
+            Point3 {
+                x: 10,
+                y: 20,
+                z: 30,
+            },
+        ];
+        assert_eq!(
+            sum_all(&points),
+            Point3 {
+                x: 11,
+                y: 22,
+                z: 33
+            }
+        );
     }
 
     #[test]

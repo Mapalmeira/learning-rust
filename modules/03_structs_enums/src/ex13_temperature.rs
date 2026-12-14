@@ -37,7 +37,9 @@ mod tests {
 
     #[test]
     fn freezing_point_in_both_scales() {
-        assert!(Temperature::Celsius(0.0).is_freezing() && Temperature::Fahrenheit(32.0).is_freezing());
+        assert!(
+            Temperature::Celsius(0.0).is_freezing() && Temperature::Fahrenheit(32.0).is_freezing()
+        );
     }
 
     #[test]

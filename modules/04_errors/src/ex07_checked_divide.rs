@@ -27,7 +27,10 @@ mod tests {
 
     #[test]
     fn divide_truncates_towards_zero() {
-        assert_eq!((checked_divide(7, 2), checked_divide(-7, 2)), (Ok(3), Ok(-3)));
+        assert_eq!(
+            (checked_divide(7, 2), checked_divide(-7, 2)),
+            (Ok(3), Ok(-3))
+        );
     }
 
     #[test]
@@ -43,14 +46,30 @@ mod tests {
     #[test]
     fn divide_errors_are_printable() {
         assert_eq!(
-            (DivideError::DivideByZero.to_string(), DivideError::Overflow.to_string()),
-            ("division by zero".to_string(), "division overflowed".to_string())
+            (
+                DivideError::DivideByZero.to_string(),
+                DivideError::Overflow.to_string()
+            ),
+            (
+                "division by zero".to_string(),
+                "division overflowed".to_string()
+            )
         );
     }
 
     #[test]
     fn divide_exact_results() {
-        let cases = [(6, 3, 2), (0, 5, 0), (0, -5, 0), (5, 1, 5), (5, -1, -5), (-5, -1, 5), (-6, 3, -2), (6, -3, -2), (-6, -3, 2)];
+        let cases = [
+            (6, 3, 2),
+            (0, 5, 0),
+            (0, -5, 0),
+            (5, 1, 5),
+            (5, -1, -5),
+            (-5, -1, 5),
+            (-6, 3, -2),
+            (6, -3, -2),
+            (-6, -3, 2),
+        ];
         for (a, b, expected) in cases {
             assert_eq!(checked_divide(a, b), Ok(expected), "{a} / {b}");
         }
@@ -58,7 +77,15 @@ mod tests {
 
     #[test]
     fn divide_truncates_towards_zero_for_every_sign() {
-        let cases = [(7, 2, 3), (-7, 2, -3), (7, -2, -3), (-7, -2, 3), (1, 2, 0), (-1, 2, 0), (1, -2, 0)];
+        let cases = [
+            (7, 2, 3),
+            (-7, 2, -3),
+            (7, -2, -3),
+            (-7, -2, 3),
+            (1, 2, 0),
+            (-1, 2, 0),
+            (1, -2, 0),
+        ];
         for (a, b, expected) in cases {
             assert_eq!(checked_divide(a, b), Ok(expected), "{a} / {b}");
         }
@@ -67,7 +94,11 @@ mod tests {
     #[test]
     fn divide_by_zero_wins_for_every_dividend() {
         for a in [0, 1, -1, i32::MAX, i32::MIN] {
-            assert_eq!(checked_divide(a, 0), Err(DivideError::DivideByZero), "{a} / 0");
+            assert_eq!(
+                checked_divide(a, 0),
+                Err(DivideError::DivideByZero),
+                "{a} / 0"
+            );
         }
     }
 

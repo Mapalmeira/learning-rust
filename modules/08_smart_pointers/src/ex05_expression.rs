@@ -34,7 +34,10 @@ mod tests {
 
     #[test]
     fn evaluate_nested_expression() {
-        let expr = Expr::Add(num(1), Box::new(Expr::Mul(num(2), Box::new(Expr::Neg(num(3))))));
+        let expr = Expr::Add(
+            num(1),
+            Box::new(Expr::Mul(num(2), Box::new(Expr::Neg(num(3))))),
+        );
         assert_eq!(eval(&expr), Some(-5));
     }
 
@@ -51,7 +54,10 @@ mod tests {
 
     #[test]
     fn render_with_parentheses() {
-        let expr = Expr::Add(num(1), Box::new(Expr::Mul(num(2), Box::new(Expr::Neg(num(3))))));
+        let expr = Expr::Add(
+            num(1),
+            Box::new(Expr::Mul(num(2), Box::new(Expr::Neg(num(3))))),
+        );
         assert_eq!(render(&expr), "(1 + (2 * -3))");
     }
 
@@ -90,9 +96,21 @@ mod tests {
 
     #[test]
     fn division_truncates_towards_zero_for_every_sign_combination() {
-        let table = [(7, 2, 3), (-7, 2, -3), (7, -2, -3), (-7, -2, 3), (1, 3, 0), (-1, 3, 0), (-6, 3, -2)];
+        let table = [
+            (7, 2, 3),
+            (-7, 2, -3),
+            (7, -2, -3),
+            (-7, -2, 3),
+            (1, 3, 0),
+            (-1, 3, 0),
+            (-6, 3, -2),
+        ];
         for (a, b, expected) in table {
-            assert_eq!(eval(&Expr::Div(num(a), num(b))), Some(expected), "{a} / {b}");
+            assert_eq!(
+                eval(&Expr::Div(num(a), num(b))),
+                Some(expected),
+                "{a} / {b}"
+            );
         }
     }
 

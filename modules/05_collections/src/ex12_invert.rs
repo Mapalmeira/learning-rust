@@ -54,7 +54,11 @@ mod tests {
         ]);
         assert_eq!(
             sorted(invert(&map)),
-            vec![(1, "b".to_string()), (2, "c".to_string()), (3, "a".to_string())]
+            vec![
+                (1, "b".to_string()),
+                (2, "c".to_string()),
+                (3, "a".to_string())
+            ]
         );
     }
 
@@ -80,6 +84,9 @@ mod tests {
     fn original_map_keeps_all_its_entries() {
         let map = HashMap::from([("a".to_string(), 1), ("b".to_string(), 2)]);
         invert(&map);
-        assert_eq!(map, HashMap::from([("a".to_string(), 1), ("b".to_string(), 2)]));
+        assert_eq!(
+            map,
+            HashMap::from([("a".to_string(), 1), ("b".to_string(), 2)])
+        );
     }
 }

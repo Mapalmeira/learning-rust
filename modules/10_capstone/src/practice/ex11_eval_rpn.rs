@@ -34,7 +34,6 @@ pub fn eval_rpn(text: &str) -> Result<i64, RpnError> {
 mod tests {
     use super::*;
 
-
     fn eval_rpn(text: &str) -> Result<i64, RpnError> {
         let text = text.to_owned();
         test_guard::bounded(move || super::eval_rpn(&text))
@@ -42,7 +41,10 @@ mod tests {
 
     #[test]
     fn simple_expressions() {
-        assert_eq!((eval_rpn("3 4 + 2 *"), eval_rpn("10 2 8 * + 3 -")), (Ok(14), Ok(23)));
+        assert_eq!(
+            (eval_rpn("3 4 + 2 *"), eval_rpn("10 2 8 * + 3 -")),
+            (Ok(14), Ok(23))
+        );
     }
 
     #[test]
@@ -71,7 +73,10 @@ mod tests {
             (eval_rpn("1 2"), eval_rpn("")),
             (Err(RpnError::LeftOver(2)), Err(RpnError::LeftOver(0)))
         );
-        assert_eq!(RpnError::LeftOver(2).to_string(), "expected one result, found 2");
+        assert_eq!(
+            RpnError::LeftOver(2).to_string(),
+            "expected one result, found 2"
+        );
     }
 
     #[test]
@@ -161,7 +166,10 @@ mod tests {
     fn bad_tokens_keep_the_whole_token() {
         assert_eq!(eval_rpn("12a"), Err(RpnError::BadToken("12a".to_string())));
         assert_eq!(eval_rpn("1.5"), Err(RpnError::BadToken("1.5".to_string())));
-        assert_eq!(eval_rpn("1 2 ++"), Err(RpnError::BadToken("++".to_string())));
+        assert_eq!(
+            eval_rpn("1 2 ++"),
+            Err(RpnError::BadToken("++".to_string()))
+        );
         assert_eq!(eval_rpn("é"), Err(RpnError::BadToken("é".to_string())));
     }
 
@@ -169,8 +177,14 @@ mod tests {
     fn display_of_each_error() {
         assert_eq!(RpnError::StackUnderflow.to_string(), "not enough operands");
         assert_eq!(RpnError::DivideByZero.to_string(), "division by zero");
-        assert_eq!(RpnError::LeftOver(0).to_string(), "expected one result, found 0");
-        assert_eq!(RpnError::BadToken("é".to_string()).to_string(), "bad token 'é'");
+        assert_eq!(
+            RpnError::LeftOver(0).to_string(),
+            "expected one result, found 0"
+        );
+        assert_eq!(
+            RpnError::BadToken("é".to_string()).to_string(),
+            "bad token 'é'"
+        );
     }
 
     #[test]

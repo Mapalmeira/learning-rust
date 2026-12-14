@@ -48,7 +48,10 @@ mod tests {
     #[test]
     fn longest_line_tie_after_a_shorter_line_keeps_the_earlier_one() {
         let text = String::from("a\nbb\ncc");
-        assert_eq!(longest_line(&text).as_ptr() as usize, text.as_ptr() as usize + 2);
+        assert_eq!(
+            longest_line(&text).as_ptr() as usize,
+            text.as_ptr() as usize + 2
+        );
     }
 
     #[test]
@@ -97,7 +100,10 @@ mod tests {
     fn longest_line_with_crlf_is_a_slice_of_the_text() {
         let text = String::from("a\r\nbbb\r\nc");
         let line = longest_line(&text);
-        assert_eq!((line, line.as_ptr() as usize), ("bbb", text.as_ptr() as usize + 3));
+        assert_eq!(
+            (line, line.as_ptr() as usize),
+            ("bbb", text.as_ptr() as usize + 3)
+        );
     }
 
     #[test]

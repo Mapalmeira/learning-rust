@@ -76,13 +76,20 @@ mod tests {
 
     #[test]
     fn missing_equals_wins_for_a_line_with_only_spaces_and_text() {
-        assert_eq!(parse_key_value("  name Ada "), Err(KeyValueError::MissingEquals));
+        assert_eq!(
+            parse_key_value("  name Ada "),
+            Err(KeyValueError::MissingEquals)
+        );
     }
 
     #[test]
     fn empty_key_with_any_value_is_rejected() {
         for line in ["=", "=value", "   =value", "= a=b", "=="] {
-            assert_eq!(parse_key_value(line), Err(KeyValueError::EmptyKey), "input {line:?}");
+            assert_eq!(
+                parse_key_value(line),
+                Err(KeyValueError::EmptyKey),
+                "input {line:?}"
+            );
         }
     }
 

@@ -111,9 +111,15 @@ mod tests {
 
     #[test]
     fn countdown_with_take_and_skip() {
-        assert_eq!(Countdown::new(10).take(3).collect::<Vec<_>>(), vec![10, 9, 8]);
+        assert_eq!(
+            Countdown::new(10).take(3).collect::<Vec<_>>(),
+            vec![10, 9, 8]
+        );
         assert_eq!(Countdown::new(5).skip(3).collect::<Vec<_>>(), vec![2, 1]);
-        assert_eq!(Countdown::new(3).take(10).collect::<Vec<_>>(), vec![3, 2, 1]);
+        assert_eq!(
+            Countdown::new(3).take(10).collect::<Vec<_>>(),
+            vec![3, 2, 1]
+        );
     }
 
     #[test]
@@ -134,7 +140,10 @@ mod tests {
 
     #[test]
     fn countdown_with_step_by_max_min_and_last() {
-        assert_eq!(Countdown::new(7).step_by(3).collect::<Vec<_>>(), vec![7, 4, 1]);
+        assert_eq!(
+            Countdown::new(7).step_by(3).collect::<Vec<_>>(),
+            vec![7, 4, 1]
+        );
         assert_eq!(Countdown::new(7).max(), Some(7));
         assert_eq!(Countdown::new(7).min(), Some(1));
         assert_eq!(Countdown::new(7).last(), Some(1));

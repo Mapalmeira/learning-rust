@@ -56,12 +56,18 @@ mod tests {
 
     #[test]
     fn running_total_reaches_the_maximum_value() {
-        assert_eq!(running_total(&[i32::MAX - 1, 1]), vec![i32::MAX - 1, i32::MAX]);
+        assert_eq!(
+            running_total(&[i32::MAX - 1, 1]),
+            vec![i32::MAX - 1, i32::MAX]
+        );
     }
 
     #[test]
     fn running_total_reaches_the_minimum_value() {
-        assert_eq!(running_total(&[i32::MIN + 1, -1]), vec![i32::MIN + 1, i32::MIN]);
+        assert_eq!(
+            running_total(&[i32::MIN + 1, -1]),
+            vec![i32::MIN + 1, i32::MIN]
+        );
     }
 
     #[test]

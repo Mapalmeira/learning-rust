@@ -51,6 +51,9 @@ mod tests {
 
     #[test]
     fn display_works_through_format_macro() {
-        assert_eq!(format!("error: {}", AgeError::Negative), "error: age cannot be negative");
+        assert_eq!(
+            format!("error: {}", AgeError::Negative),
+            "error: age cannot be negative"
+        );
     }
 }

@@ -7,7 +7,11 @@ pub enum InventoryError {
     /// The item is not in stock at all. It holds the item name.
     UnknownItem(String),
     /// Fewer units are in stock than requested.
-    NotEnough { item: String, available: u32, requested: u32 },
+    NotEnough {
+        item: String,
+        available: u32,
+        requested: u32,
+    },
 }
 
 /// Exercise 8a. Prints `unknown item '<item>'` or `only <available> <item> left, <requested> requested`.
@@ -84,7 +88,10 @@ mod tests {
         let error = inventory.remove("apple", 5).unwrap_err();
         assert_eq!(
             (error.to_string(), inventory.report()),
-            ("only 2 apple left, 5 requested".to_string(), "apple: 2".to_string())
+            (
+                "only 2 apple left, 5 requested".to_string(),
+                "apple: 2".to_string()
+            )
         );
     }
 
@@ -174,7 +181,10 @@ mod tests {
     #[test]
     fn successive_removals_use_the_remaining_count() {
         let mut inventory = stocked(&[("apple", 5)]);
-        assert_eq!((inventory.remove("apple", 2), inventory.remove("apple", 2)), (Ok(3), Ok(1)));
+        assert_eq!(
+            (inventory.remove("apple", 2), inventory.remove("apple", 2)),
+            (Ok(3), Ok(1))
+        );
         assert_eq!(
             inventory.remove("apple", 2),
             Err(InventoryError::NotEnough {

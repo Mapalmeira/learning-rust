@@ -42,7 +42,11 @@ mod tests {
     fn fibonacci_each_term_is_the_sum_of_the_two_before() {
         test_guard::bounded(|| {
             for n in 2..=92 {
-                assert_eq!(super::fibonacci(n), super::fibonacci(n - 1) + super::fibonacci(n - 2), "n = {n}");
+                assert_eq!(
+                    super::fibonacci(n),
+                    super::fibonacci(n - 1) + super::fibonacci(n - 2),
+                    "n = {n}"
+                );
             }
         });
     }

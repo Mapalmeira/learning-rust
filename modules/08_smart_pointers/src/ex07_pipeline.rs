@@ -142,7 +142,10 @@ mod tests {
     #[test]
     fn unknown_name_alone_is_an_error() {
         test_guard::bounded(|| {
-            assert_eq!(build_pipeline(&["triple"]).err(), Some("unknown step 'triple'".to_string()));
+            assert_eq!(
+                build_pipeline(&["triple"]).err(),
+                Some("unknown step 'triple'".to_string())
+            );
         });
     }
 
@@ -159,7 +162,10 @@ mod tests {
     #[test]
     fn an_unknown_name_first_is_reported_before_valid_ones() {
         test_guard::bounded(|| {
-            assert_eq!(build_pipeline(&["nope", "inc"]).err(), Some("unknown step 'nope'".to_string()));
+            assert_eq!(
+                build_pipeline(&["nope", "inc"]).err(),
+                Some("unknown step 'nope'".to_string())
+            );
         });
     }
 
@@ -179,7 +185,10 @@ mod tests {
     #[test]
     fn unknown_name_with_non_ascii_characters_is_reported_whole() {
         test_guard::bounded(|| {
-            assert_eq!(build_pipeline(&["dóuble"]).err(), Some("unknown step 'dóuble'".to_string()));
+            assert_eq!(
+                build_pipeline(&["dóuble"]).err(),
+                Some("unknown step 'dóuble'".to_string())
+            );
         });
     }
 }

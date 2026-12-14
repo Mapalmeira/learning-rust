@@ -36,7 +36,10 @@ mod tests {
     #[test]
     fn single_element_slice() {
         assert_eq!(get_at(&[-5], 0), Ok(-5));
-        assert_eq!(get_at(&[-5], 1), Err("index 1 out of range for length 1".to_string()));
+        assert_eq!(
+            get_at(&[-5], 1),
+            Err("index 1 out of range for length 1".to_string())
+        );
     }
 
     #[test]
@@ -48,7 +51,10 @@ mod tests {
 
     #[test]
     fn message_of_an_empty_slice() {
-        assert_eq!(get_at(&[], 0), Err("index 0 out of range for length 0".to_string()));
+        assert_eq!(
+            get_at(&[], 0),
+            Err("index 0 out of range for length 0".to_string())
+        );
     }
 
     #[test]

@@ -58,7 +58,6 @@ impl FromStr for Command {
 mod tests {
     use super::*;
 
-
     fn parse(line: &str) -> Result<Command, ParseError> {
         let line = line.to_owned();
         test_guard::bounded(move || line.parse())
@@ -139,34 +138,22 @@ mod tests {
 
     #[test]
     fn set_without_value_is_rejected() {
-        assert_eq!(
-            parse("SET a"),
-            Err(ParseError::BadArguments("SET"))
-        );
+        assert_eq!(parse("SET a"), Err(ParseError::BadArguments("SET")));
     }
 
     #[test]
     fn get_without_key_is_rejected() {
-        assert_eq!(
-            parse("GET"),
-            Err(ParseError::BadArguments("GET"))
-        );
+        assert_eq!(parse("GET"), Err(ParseError::BadArguments("GET")));
     }
 
     #[test]
     fn get_with_two_keys_is_rejected() {
-        assert_eq!(
-            parse("GET a b"),
-            Err(ParseError::BadArguments("GET"))
-        );
+        assert_eq!(parse("GET a b"), Err(ParseError::BadArguments("GET")));
     }
 
     #[test]
     fn count_with_argument_is_rejected() {
-        assert_eq!(
-            parse("COUNT a"),
-            Err(ParseError::BadArguments("COUNT"))
-        );
+        assert_eq!(parse("COUNT a"), Err(ParseError::BadArguments("COUNT")));
     }
 
     #[test]
@@ -297,44 +284,29 @@ mod tests {
         assert_eq!(parse("get"), Err(ParseError::BadArguments("GET")));
         assert_eq!(parse("set"), Err(ParseError::BadArguments("SET")));
         assert_eq!(parse("dEl"), Err(ParseError::BadArguments("DEL")));
-        assert_eq!(
-            parse("count x"),
-            Err(ParseError::BadArguments("COUNT"))
-        );
+        assert_eq!(parse("count x"), Err(ParseError::BadArguments("COUNT")));
     }
 
     #[test]
     fn set_without_arguments_is_rejected() {
         assert_eq!(parse("SET"), Err(ParseError::BadArguments("SET")));
-        assert_eq!(
-            parse("  SET   "),
-            Err(ParseError::BadArguments("SET"))
-        );
+        assert_eq!(parse("  SET   "), Err(ParseError::BadArguments("SET")));
     }
 
     #[test]
     fn set_with_only_a_key_and_spaces_is_rejected() {
-        assert_eq!(
-            parse("SET a   "),
-            Err(ParseError::BadArguments("SET"))
-        );
+        assert_eq!(parse("SET a   "), Err(ParseError::BadArguments("SET")));
     }
 
     #[test]
     fn del_with_wrong_number_of_arguments_is_rejected() {
         assert_eq!(parse("DEL"), Err(ParseError::BadArguments("DEL")));
-        assert_eq!(
-            parse("DEL a b"),
-            Err(ParseError::BadArguments("DEL"))
-        );
+        assert_eq!(parse("DEL a b"), Err(ParseError::BadArguments("DEL")));
     }
 
     #[test]
     fn get_with_three_arguments_is_rejected() {
-        assert_eq!(
-            parse("GET a b c"),
-            Err(ParseError::BadArguments("GET"))
-        );
+        assert_eq!(parse("GET a b c"), Err(ParseError::BadArguments("GET")));
     }
 
     #[test]
@@ -376,10 +348,7 @@ mod tests {
 
     #[test]
     fn trailing_spaces_after_the_key_do_not_make_a_value() {
-        assert_eq!(
-            parse("SET a  "),
-            Err(ParseError::BadArguments("SET"))
-        );
+        assert_eq!(parse("SET a  "), Err(ParseError::BadArguments("SET")));
     }
 
     #[test]

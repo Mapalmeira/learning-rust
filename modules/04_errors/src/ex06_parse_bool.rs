@@ -20,7 +20,10 @@ mod tests {
 
     #[test]
     fn no_answers() {
-        assert_eq!((parse_bool("No"), parse_bool("false")), (Ok(false), Ok(false)));
+        assert_eq!(
+            (parse_bool("No"), parse_bool("false")),
+            (Ok(false), Ok(false))
+        );
     }
 
     #[test]
@@ -33,8 +36,12 @@ mod tests {
 
     #[test]
     fn every_accepted_word_in_any_case() {
-        let yes = ["yes", "Yes", "YES", "yEs", "y", "Y", "true", "True", "TRUE", "tRuE"];
-        let no = ["no", "No", "NO", "nO", "n", "N", "false", "False", "FALSE", "fAlSe"];
+        let yes = [
+            "yes", "Yes", "YES", "yEs", "y", "Y", "true", "True", "TRUE", "tRuE",
+        ];
+        let no = [
+            "no", "No", "NO", "nO", "n", "N", "false", "False", "FALSE", "fAlSe",
+        ];
         for text in yes {
             assert_eq!(parse_bool(text), Ok(true), "input {text:?}");
         }
@@ -60,17 +67,36 @@ mod tests {
 
     #[test]
     fn empty_text_is_an_error() {
-        assert_eq!(parse_bool(""), Err("expected yes or no, got ''".to_string()));
+        assert_eq!(
+            parse_bool(""),
+            Err("expected yes or no, got ''".to_string())
+        );
     }
 
     #[test]
     fn whitespace_only_text_is_an_error_with_empty_text() {
-        assert_eq!(parse_bool("   "), Err("expected yes or no, got ''".to_string()));
+        assert_eq!(
+            parse_bool("   "),
+            Err("expected yes or no, got ''".to_string())
+        );
     }
 
     #[test]
     fn near_misses_are_errors() {
-        for text in ["ye", "yess", "yes please", "y es", "t", "f", "1", "0", "nope", "tru", "nn", "yy"] {
+        for text in [
+            "ye",
+            "yess",
+            "yes please",
+            "y es",
+            "t",
+            "f",
+            "1",
+            "0",
+            "nope",
+            "tru",
+            "nn",
+            "yy",
+        ] {
             assert_eq!(
                 parse_bool(text),
                 Err(format!("expected yes or no, got '{text}'")),
@@ -81,6 +107,9 @@ mod tests {
 
     #[test]
     fn error_message_shows_non_ascii_text_unchanged() {
-        assert_eq!(parse_bool(" sí "), Err("expected yes or no, got 'sí'".to_string()));
+        assert_eq!(
+            parse_bool(" sí "),
+            Err("expected yes or no, got 'sí'".to_string())
+        );
     }
 }

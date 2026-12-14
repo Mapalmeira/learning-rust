@@ -26,7 +26,14 @@ mod tests {
 
     #[test]
     fn min_max_all_six_orders_of_distinct_numbers() {
-        for (a, b, c) in [(1, 2, 3), (1, 3, 2), (2, 1, 3), (2, 3, 1), (3, 1, 2), (3, 2, 1)] {
+        for (a, b, c) in [
+            (1, 2, 3),
+            (1, 3, 2),
+            (2, 1, 3),
+            (2, 3, 1),
+            (3, 1, 2),
+            (3, 2, 1),
+        ] {
             assert_eq!(min_max(a, b, c), (1, 3), "input = ({a}, {b}, {c})");
         }
     }

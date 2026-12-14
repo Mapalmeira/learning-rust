@@ -52,7 +52,10 @@ mod tests {
 
     #[test]
     fn digits_beyond_the_u32_range() {
-        assert_eq!(sum_of_digits(4_294_967_296), 4 + 2 + 9 + 4 + 9 + 6 + 7 + 2 + 9 + 6);
+        assert_eq!(
+            sum_of_digits(4_294_967_296),
+            4 + 2 + 9 + 4 + 9 + 6 + 7 + 2 + 9 + 6
+        );
     }
 
     #[test]

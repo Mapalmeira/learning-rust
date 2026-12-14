@@ -27,7 +27,11 @@ mod tests {
     #[test]
     fn directions_are_parsed() {
         assert_eq!(
-            (parse_direction('N'), parse_direction('W'), parse_direction('x')),
+            (
+                parse_direction('N'),
+                parse_direction('W'),
+                parse_direction('x')
+            ),
             (Some(Direction::North), Some(Direction::West), None)
         );
     }

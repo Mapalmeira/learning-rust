@@ -39,7 +39,8 @@ mod tests {
     #[test]
     fn lights_have_durations() {
         assert_eq!(
-            [TrafficLight::Red, TrafficLight::Yellow, TrafficLight::Green].map(|l| l.duration_secs()),
+            [TrafficLight::Red, TrafficLight::Yellow, TrafficLight::Green]
+                .map(|l| l.duration_secs()),
             [30, 5, 25]
         );
     }
@@ -47,7 +48,10 @@ mod tests {
     #[test]
     fn cycle_is_the_same_from_any_light() {
         assert_eq!(
-            (cycle_secs(TrafficLight::Red), cycle_secs(TrafficLight::Yellow)),
+            (
+                cycle_secs(TrafficLight::Red),
+                cycle_secs(TrafficLight::Yellow)
+            ),
             (60, 60)
         );
     }

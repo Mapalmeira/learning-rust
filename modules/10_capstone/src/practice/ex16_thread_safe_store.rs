@@ -45,7 +45,10 @@ mod tests {
     fn increment_starts_from_zero() {
         test_guard::bounded(|| {
             let store = ThreadSafeStore::default();
-            assert_eq!((store.increment("hits", 2), store.increment("hits", 3)), (2, 5));
+            assert_eq!(
+                (store.increment("hits", 2), store.increment("hits", 3)),
+                (2, 5)
+            );
         });
     }
 
@@ -125,7 +128,11 @@ mod tests {
         let (first, second, stored) = test_guard::bounded(|| {
             let store = ThreadSafeStore::default();
             store.set("a", 10);
-            (store.increment("a", -3), store.increment("a", -20), store.get("a"))
+            (
+                store.increment("a", -3),
+                store.increment("a", -20),
+                store.get("a"),
+            )
         });
         assert_eq!((first, second, stored), (7, -13, Some(-13)));
     }
@@ -179,7 +186,9 @@ mod tests {
                 .map(|_| {
                     let store = store.clone();
                     thread::spawn(move || {
-                        (0..250).map(|_| store.increment("hits", 1)).collect::<Vec<_>>()
+                        (0..250)
+                            .map(|_| store.increment("hits", 1))
+                            .collect::<Vec<_>>()
                     })
                 })
                 .collect();
@@ -229,7 +238,9 @@ mod tests {
             for handle in handles {
                 handle.join().unwrap();
             }
-            (0..8).map(|n| store.get(&format!("key{n}"))).collect::<Vec<_>>()
+            (0..8)
+                .map(|n| store.get(&format!("key{n}")))
+                .collect::<Vec<_>>()
         });
         assert_eq!(values, (0..8).map(Some).collect::<Vec<_>>());
     }

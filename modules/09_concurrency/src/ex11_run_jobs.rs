@@ -41,7 +41,11 @@ mod tests {
         let (tx, rx) = std::sync::mpsc::channel::<()>();
         let jobs: Vec<Job> = vec![
             Box::new(move || {
-                if rx.recv_timeout(std::time::Duration::from_secs(5)).is_ok() { 1 } else { -1 }
+                if rx.recv_timeout(std::time::Duration::from_secs(5)).is_ok() {
+                    1
+                } else {
+                    -1
+                }
             }),
             Box::new(|| 2),
             Box::new(move || {
@@ -54,11 +58,7 @@ mod tests {
 
     #[test]
     fn extreme_and_negative_results() {
-        let jobs: Vec<Job> = vec![
-            Box::new(|| i64::MAX),
-            Box::new(|| i64::MIN),
-            Box::new(|| 0),
-        ];
+        let jobs: Vec<Job> = vec![Box::new(|| i64::MAX), Box::new(|| i64::MIN), Box::new(|| 0)];
         assert_eq!(run_jobs(jobs), vec![i64::MAX, i64::MIN, 0]);
     }
 

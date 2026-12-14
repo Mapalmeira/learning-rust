@@ -135,7 +135,10 @@ mod tests {
     fn insert_accepts_a_value_only_once() {
         test_guard::bounded(|| {
             let mut tree = Bst::new();
-            assert_eq!((tree.insert(7), tree.insert(7), tree.insert(7)), (true, false, false));
+            assert_eq!(
+                (tree.insert(7), tree.insert(7), tree.insert(7)),
+                (true, false, false)
+            );
         });
     }
 

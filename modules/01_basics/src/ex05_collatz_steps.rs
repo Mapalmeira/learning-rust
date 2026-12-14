@@ -74,7 +74,11 @@ mod tests {
     fn collatz_steps_of_n_and_twice_n_differ_by_one() {
         test_guard::bounded(|| {
             for n in 1..200u64 {
-                assert_eq!(super::collatz_steps(2 * n), super::collatz_steps(n) + 1, "n = {n}");
+                assert_eq!(
+                    super::collatz_steps(2 * n),
+                    super::collatz_steps(n) + 1,
+                    "n = {n}"
+                );
             }
         });
     }

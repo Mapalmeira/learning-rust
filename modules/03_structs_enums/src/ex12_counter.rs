@@ -41,7 +41,11 @@ mod tests {
     #[test]
     fn counter_stops_at_its_maximum() {
         let mut counter = Counter::new(2);
-        let results = (counter.increment(), counter.increment(), counter.increment());
+        let results = (
+            counter.increment(),
+            counter.increment(),
+            counter.increment(),
+        );
         assert_eq!((results, counter.get()), ((true, true, false), 2));
     }
 
@@ -109,7 +113,12 @@ mod tests {
     fn reset_keeps_the_maximum() {
         let mut counter = Counter::new(3);
         counter.reset();
-        let results = [counter.increment(), counter.increment(), counter.increment(), counter.increment()];
+        let results = [
+            counter.increment(),
+            counter.increment(),
+            counter.increment(),
+            counter.increment(),
+        ];
         assert_eq!(results, [true, true, true, false]);
     }
 

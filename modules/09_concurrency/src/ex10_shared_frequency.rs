@@ -18,7 +18,10 @@ mod tests {
     #[test]
     fn letters_of_all_texts_are_merged() {
         let counts = shared_frequency(vec!["Ab".to_string(), "a!".to_string()]);
-        assert_eq!(counts.into_iter().collect::<Vec<_>>(), vec![('a', 2), ('b', 1)]);
+        assert_eq!(
+            counts.into_iter().collect::<Vec<_>>(),
+            vec![('a', 2), ('b', 1)]
+        );
     }
 
     #[test]
@@ -33,7 +36,10 @@ mod tests {
 
     #[test]
     fn digits_spaces_and_punctuation_are_not_letters() {
-        assert_eq!(count(&["a1 b2, c3!\t-"]), vec![('a', 1), ('b', 1), ('c', 1)]);
+        assert_eq!(
+            count(&["a1 b2, c3!\t-"]),
+            vec![('a', 1), ('b', 1), ('c', 1)]
+        );
     }
 
     #[test]

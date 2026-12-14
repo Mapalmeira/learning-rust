@@ -37,7 +37,10 @@ mod tests {
     fn multiples_matches_a_naive_oracle_below_two_hundred() {
         test_guard::bounded(|| {
             for limit in 0..200u32 {
-                let expected: u64 = (0..limit).filter(|n| n % 3 == 0 || n % 5 == 0).map(u64::from).sum();
+                let expected: u64 = (0..limit)
+                    .filter(|n| n % 3 == 0 || n % 5 == 0)
+                    .map(u64::from)
+                    .sum();
                 assert_eq!(super::sum_of_multiples(limit), expected, "limit = {limit}");
             }
         });

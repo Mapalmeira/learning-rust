@@ -16,7 +16,13 @@ mod tests {
 
     #[test]
     fn one_word_is_a_prefix_of_the_other() {
-        assert_eq!((common_prefix("rust", "rustacean"), common_prefix("rustacean", "rust")), ("rust", "rust"));
+        assert_eq!(
+            (
+                common_prefix("rust", "rustacean"),
+                common_prefix("rustacean", "rust")
+            ),
+            ("rust", "rust")
+        );
     }
 
     #[test]

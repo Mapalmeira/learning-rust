@@ -25,7 +25,9 @@ mod tests {
     #[test]
     fn parser_yields_tokens_in_order() {
         let mut parser = Parser::new("  let x  =  5 ");
-        let tokens: Vec<_> = std::iter::from_fn(|| parser.next_token()).take(100).collect();
+        let tokens: Vec<_> = std::iter::from_fn(|| parser.next_token())
+            .take(100)
+            .collect();
         assert_eq!(tokens, vec!["let", "x", "=", "5"]);
     }
 
@@ -60,33 +62,45 @@ mod tests {
     #[test]
     fn parser_yields_a_single_token() {
         let mut parser = Parser::new("solo");
-        assert_eq!((parser.next_token(), parser.next_token()), (Some("solo"), None));
+        assert_eq!(
+            (parser.next_token(), parser.next_token()),
+            (Some("solo"), None)
+        );
     }
 
     #[test]
     fn parser_splits_on_tabs_and_newlines() {
         let mut parser = Parser::new("a\tb\nc\r\nd");
-        let tokens: Vec<_> = std::iter::from_fn(|| parser.next_token()).take(100).collect();
+        let tokens: Vec<_> = std::iter::from_fn(|| parser.next_token())
+            .take(100)
+            .collect();
         assert_eq!(tokens, vec!["a", "b", "c", "d"]);
     }
 
     #[test]
     fn parser_treats_repeated_whitespace_as_one_separator() {
         let mut parser = Parser::new("a \t\n  b");
-        let tokens: Vec<_> = std::iter::from_fn(|| parser.next_token()).take(100).collect();
+        let tokens: Vec<_> = std::iter::from_fn(|| parser.next_token())
+            .take(100)
+            .collect();
         assert_eq!(tokens, vec!["a", "b"]);
     }
 
     #[test]
     fn parser_ignores_trailing_whitespace() {
         let mut parser = Parser::new("a   ");
-        assert_eq!((parser.next_token(), parser.next_token()), (Some("a"), None));
+        assert_eq!(
+            (parser.next_token(), parser.next_token()),
+            (Some("a"), None)
+        );
     }
 
     #[test]
     fn parser_yields_multibyte_tokens_whole() {
         let mut parser = Parser::new("é → 🦀x naïve");
-        let tokens: Vec<_> = std::iter::from_fn(|| parser.next_token()).take(100).collect();
+        let tokens: Vec<_> = std::iter::from_fn(|| parser.next_token())
+            .take(100)
+            .collect();
         assert_eq!(tokens, vec!["é", "→", "🦀x", "naïve"]);
     }
 
@@ -107,7 +121,9 @@ mod tests {
         let tokens: Vec<&str>;
         {
             let mut parser = Parser::new(&text);
-            tokens = std::iter::from_fn(|| parser.next_token()).take(100).collect();
+            tokens = std::iter::from_fn(|| parser.next_token())
+                .take(100)
+                .collect();
         }
         assert_eq!(tokens, vec!["one", "two", "three"]);
     }
@@ -115,14 +131,19 @@ mod tests {
     #[test]
     fn parser_splits_on_non_breaking_and_other_unicode_spaces() {
         let mut parser = Parser::new("a\u{a0}b\u{2003}c\u{3000}d");
-        let tokens: Vec<_> = std::iter::from_fn(|| parser.next_token()).take(100).collect();
+        let tokens: Vec<_> = std::iter::from_fn(|| parser.next_token())
+            .take(100)
+            .collect();
         assert_eq!(tokens, vec!["a", "b", "c", "d"]);
     }
 
     #[test]
     fn parser_skips_leading_and_trailing_unicode_whitespace() {
         let mut parser = Parser::new("\u{a0}\u{a0}x\u{a0}");
-        assert_eq!((parser.next_token(), parser.next_token()), (Some("x"), None));
+        assert_eq!(
+            (parser.next_token(), parser.next_token()),
+            (Some("x"), None)
+        );
     }
 
     #[test]

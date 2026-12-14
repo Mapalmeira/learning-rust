@@ -26,7 +26,10 @@ mod tests {
 
     fn assert_celsius(text: &str, expected: f64) {
         match parse_temperature(text) {
-            Ok(got) => assert!(close(got, expected), "input {text:?}: got {got}, expected {expected}"),
+            Ok(got) => assert!(
+                close(got, expected),
+                "input {text:?}: got {got}, expected {expected}"
+            ),
             Err(error) => panic!("input {text:?}: unexpected error {error:?}"),
         }
     }
@@ -77,10 +80,18 @@ mod tests {
 
     #[test]
     fn fahrenheit_below_and_above_freezing() {
-        let cases = [("0F", -17.777777777777779), ("98.6F", 37.0), ("-459.67F", -273.15), ("50F", 10.0)];
+        let cases = [
+            ("0F", -17.777777777777779),
+            ("98.6F", 37.0),
+            ("-459.67F", -273.15),
+            ("50F", 10.0),
+        ];
         for (text, expected) in cases {
             let got = parse_temperature(text).unwrap();
-            assert!(close(got, expected), "{text}: got {got}, expected {expected}");
+            assert!(
+                close(got, expected),
+                "{text}: got {got}, expected {expected}"
+            );
         }
     }
 
@@ -107,20 +118,31 @@ mod tests {
     #[test]
     fn space_between_number_and_unit_is_a_bad_number() {
         for text in ["21.5 C", "21.5   c", "-40 F", "5 f", " 5 C "] {
-            assert_eq!(parse_temperature(text), Err(TemperatureError::BadNumber), "input {text:?}");
+            assert_eq!(
+                parse_temperature(text),
+                Err(TemperatureError::BadNumber),
+                "input {text:?}"
+            );
         }
     }
 
     #[test]
     fn empty_and_whitespace_only_text_miss_the_unit() {
         assert_eq!(parse_temperature(""), Err(TemperatureError::MissingUnit));
-        assert_eq!(parse_temperature("    "), Err(TemperatureError::MissingUnit));
+        assert_eq!(
+            parse_temperature("    "),
+            Err(TemperatureError::MissingUnit)
+        );
     }
 
     #[test]
     fn other_units_and_trailing_text_miss_the_unit() {
         for text in ["21K", "21.5 degrees", "warm", "21C!", "21CF x", "21°", "é"] {
-            assert_eq!(parse_temperature(text), Err(TemperatureError::MissingUnit), "input {text:?}");
+            assert_eq!(
+                parse_temperature(text),
+                Err(TemperatureError::MissingUnit),
+                "input {text:?}"
+            );
         }
     }
 
@@ -133,7 +155,11 @@ mod tests {
     #[test]
     fn malformed_numbers_are_bad_numbers() {
         for text in ["1.5.2C", "abcF", "--5C", "20°C", "twentyF", "1,5C"] {
-            assert_eq!(parse_temperature(text), Err(TemperatureError::BadNumber), "input {text:?}");
+            assert_eq!(
+                parse_temperature(text),
+                Err(TemperatureError::BadNumber),
+                "input {text:?}"
+            );
         }
     }
 

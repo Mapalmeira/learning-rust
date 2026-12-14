@@ -54,7 +54,10 @@ mod tests {
     #[test]
     fn frequencies_do_not_depend_on_the_position_of_the_elements() {
         assert_eq!(frequencies(&[1, 1, 2, 2, 2]), frequencies(&[2, 1, 2, 1, 2]));
-        assert_eq!(frequencies(&[1, 1, 2, 2, 2]), HashMap::from([(1, 2), (2, 3)]));
+        assert_eq!(
+            frequencies(&[1, 1, 2, 2, 2]),
+            HashMap::from([(1, 2), (2, 3)])
+        );
     }
 
     #[test]

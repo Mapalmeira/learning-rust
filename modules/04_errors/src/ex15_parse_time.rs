@@ -38,7 +38,10 @@ mod tests {
 
     #[test]
     fn midnight_and_last_minute() {
-        assert_eq!((parse_time("0:00"), parse_time(" 23:59 ")), (Ok((0, 0)), Ok((23, 59))));
+        assert_eq!(
+            (parse_time("0:00"), parse_time(" 23:59 ")),
+            (Ok((0, 0)), Ok((23, 59)))
+        );
     }
 
     #[test]
@@ -85,21 +88,33 @@ mod tests {
     #[test]
     fn hour_above_23_is_out_of_range() {
         for text in ["24:00", "24:59", "25:00", "99:00", "100:00"] {
-            assert_eq!(parse_time(text), Err(TimeError::OutOfRange), "input {text:?}");
+            assert_eq!(
+                parse_time(text),
+                Err(TimeError::OutOfRange),
+                "input {text:?}"
+            );
         }
     }
 
     #[test]
     fn minute_above_59_is_out_of_range() {
         for text in ["0:60", "23:60", "12:61", "12:99", "12:100"] {
-            assert_eq!(parse_time(text), Err(TimeError::OutOfRange), "input {text:?}");
+            assert_eq!(
+                parse_time(text),
+                Err(TimeError::OutOfRange),
+                "input {text:?}"
+            );
         }
     }
 
     #[test]
     fn numbers_above_u8_are_out_of_range_not_number_errors() {
         for text in ["255:00", "256:00", "1000:00", "12:255", "12:256", "12:1000"] {
-            assert_eq!(parse_time(text), Err(TimeError::OutOfRange), "input {text:?}");
+            assert_eq!(
+                parse_time(text),
+                Err(TimeError::OutOfRange),
+                "input {text:?}"
+            );
         }
     }
 
@@ -122,7 +137,10 @@ mod tests {
     #[test]
     fn negative_parts_are_number_errors() {
         for text in ["-1:00", "12:-5", "-5:-5", "-24:00", "12:-60"] {
-            assert!(matches!(parse_time(text), Err(TimeError::Number(_))), "input {text:?}");
+            assert!(
+                matches!(parse_time(text), Err(TimeError::Number(_))),
+                "input {text:?}"
+            );
         }
     }
 

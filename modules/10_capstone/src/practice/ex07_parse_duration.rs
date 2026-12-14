@@ -30,7 +30,6 @@ pub fn parse_duration(text: &str) -> Result<u64, DurationError> {
 mod tests {
     use super::*;
 
-
     fn parse_duration(text: &str) -> Result<u64, DurationError> {
         let text = text.to_owned();
         test_guard::bounded(move || super::parse_duration(&text))
@@ -59,18 +58,31 @@ mod tests {
     #[test]
     fn unknown_unit() {
         let error = parse_duration("3d").unwrap_err();
-        assert_eq!((error.to_string(), error), ("unknown unit 'd'".to_string(), DurationError::UnknownUnit('d')));
+        assert_eq!(
+            (error.to_string(), error),
+            (
+                "unknown unit 'd'".to_string(),
+                DurationError::UnknownUnit('d')
+            )
+        );
     }
 
     #[test]
     fn blank_duration() {
-        assert_eq!(parse_duration("  ").unwrap_err().to_string(), "empty duration");
+        assert_eq!(
+            parse_duration("  ").unwrap_err().to_string(),
+            "empty duration"
+        );
     }
 
     #[test]
     fn each_unit_alone() {
         assert_eq!(
-            (parse_duration("1h"), parse_duration("1m"), parse_duration("1s")),
+            (
+                parse_duration("1h"),
+                parse_duration("1m"),
+                parse_duration("1s")
+            ),
             (Ok(3600), Ok(60), Ok(1))
         );
     }
@@ -143,14 +155,23 @@ mod tests {
         let error = parse_duration("3é").unwrap_err();
         assert_eq!(
             (error.to_string(), error),
-            ("unknown unit 'é'".to_string(), DurationError::UnknownUnit('é'))
+            (
+                "unknown unit 'é'".to_string(),
+                DurationError::UnknownUnit('é')
+            )
         );
     }
 
     #[test]
     fn display_of_each_error() {
         assert_eq!(DurationError::Empty.to_string(), "empty duration");
-        assert_eq!(DurationError::MissingUnit.to_string(), "number without unit");
-        assert_eq!(DurationError::UnknownUnit('s').to_string(), "unknown unit 's'");
+        assert_eq!(
+            DurationError::MissingUnit.to_string(),
+            "number without unit"
+        );
+        assert_eq!(
+            DurationError::UnknownUnit('s').to_string(),
+            "unknown unit 's'"
+        );
     }
 }

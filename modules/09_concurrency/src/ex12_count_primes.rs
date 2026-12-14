@@ -21,7 +21,10 @@ mod tests {
 
     #[test]
     fn result_does_not_depend_on_the_workers() {
-        assert_eq!((count_primes(10_000, 1), count_primes(10_000, 7)), (1229, 1229));
+        assert_eq!(
+            (count_primes(10_000, 1), count_primes(10_000, 7)),
+            (1229, 1229)
+        );
     }
 
     #[test]
@@ -41,7 +44,17 @@ mod tests {
 
     #[test]
     fn small_limits() {
-        let table = [(0, 0), (1, 0), (2, 0), (3, 1), (4, 2), (5, 2), (6, 3), (7, 3), (8, 4)];
+        let table = [
+            (0, 0),
+            (1, 0),
+            (2, 0),
+            (3, 1),
+            (4, 2),
+            (5, 2),
+            (6, 3),
+            (7, 3),
+            (8, 4),
+        ];
         for (limit, expected) in table {
             assert_eq!(count_primes(limit, 2), expected, "limit {limit}");
         }

@@ -83,7 +83,10 @@ mod tests {
         let mut store = UndoStore::default();
         store.set("a", "1");
         store.set("b", "2");
-        assert_eq!((store.get("a"), store.get("b"), store.get("c")), (Some("1"), Some("2"), None));
+        assert_eq!(
+            (store.get("a"), store.get("b"), store.get("c")),
+            (Some("1"), Some("2"), None)
+        );
     }
 
     #[test]

@@ -20,7 +20,10 @@ mod tests {
 
     #[test]
     fn keys_are_selected_in_order() {
-        assert_eq!(keys_with_prefix(&sample(), "user"), vec!["user:1", "user:2", "username"]);
+        assert_eq!(
+            keys_with_prefix(&sample(), "user"),
+            vec!["user:1", "user:2", "username"]
+        );
     }
 
     #[test]
@@ -44,7 +47,9 @@ mod tests {
     }
 
     fn map_of(keys: &[&str]) -> BTreeMap<String, String> {
-        keys.iter().map(|k| (k.to_string(), String::new())).collect()
+        keys.iter()
+            .map(|k| (k.to_string(), String::new()))
+            .collect()
     }
 
     #[test]

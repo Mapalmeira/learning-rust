@@ -54,18 +54,12 @@ mod tests {
 
     #[test]
     fn letters_next_to_digits_and_punctuation_are_counted() {
-        assert_eq!(
-            pairs(char_frequency("a1b2-a_b.")),
-            vec![('a', 2), ('b', 2)]
-        );
+        assert_eq!(pairs(char_frequency("a1b2-a_b.")), vec![('a', 2), ('b', 2)]);
     }
 
     #[test]
     fn non_ascii_letters_are_counted_in_lower_case() {
-        assert_eq!(
-            pairs(char_frequency("Éé ñ")),
-            vec![('é', 2), ('ñ', 1)]
-        );
+        assert_eq!(pairs(char_frequency("Éé ñ")), vec![('é', 2), ('ñ', 1)]);
     }
 
     #[test]

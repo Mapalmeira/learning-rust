@@ -28,13 +28,19 @@ mod tests {
 
     #[test]
     fn no_items() {
-        assert_eq!(max_by_score(&Vec::<String>::new(), |s| s.len() as i64), None);
+        assert_eq!(
+            max_by_score(&Vec::<String>::new(), |s| s.len() as i64),
+            None
+        );
     }
 
     #[test]
     fn single_item_is_the_maximum() {
         let items = [7];
-        assert!(std::ptr::eq(max_by_score(&items, |&n| n).unwrap(), &items[0]));
+        assert!(std::ptr::eq(
+            max_by_score(&items, |&n| n).unwrap(),
+            &items[0]
+        ));
     }
 
     #[test]
@@ -50,13 +56,19 @@ mod tests {
     #[test]
     fn all_equal_scores_pick_the_first_element() {
         let items = [10, 20, 30];
-        assert!(std::ptr::eq(max_by_score(&items, |_| 1).unwrap(), &items[0]));
+        assert!(std::ptr::eq(
+            max_by_score(&items, |_| 1).unwrap(),
+            &items[0]
+        ));
     }
 
     #[test]
     fn a_tie_in_the_middle_keeps_the_earlier_element() {
         let items = [(1, 'a'), (5, 'b'), (5, 'c'), (2, 'd')];
-        assert!(std::ptr::eq(max_by_score(&items, |p| p.0).unwrap(), &items[1]));
+        assert!(std::ptr::eq(
+            max_by_score(&items, |p| p.0).unwrap(),
+            &items[1]
+        ));
     }
 
     #[test]
@@ -66,14 +78,23 @@ mod tests {
 
     #[test]
     fn scores_at_the_bounds_of_i64() {
-        assert_eq!(max_by_score(&[0, 1, 2], |&n| if n == 1 { i64::MAX } else { 0 }), Some(&1));
-        assert_eq!(max_by_score(&[0, 1, 2], |&n| if n == 1 { i64::MIN } else { 0 }), Some(&0));
+        assert_eq!(
+            max_by_score(&[0, 1, 2], |&n| if n == 1 { i64::MAX } else { 0 }),
+            Some(&1)
+        );
+        assert_eq!(
+            max_by_score(&[0, 1, 2], |&n| if n == 1 { i64::MIN } else { 0 }),
+            Some(&0)
+        );
     }
 
     #[test]
     fn all_scores_equal_to_the_minimum_still_give_an_element() {
         let items = [1, 2, 3];
-        assert!(std::ptr::eq(max_by_score(&items, |_| i64::MIN).unwrap(), &items[0]));
+        assert!(std::ptr::eq(
+            max_by_score(&items, |_| i64::MIN).unwrap(),
+            &items[0]
+        ));
     }
 
     #[test]
@@ -102,7 +123,10 @@ mod tests {
     #[test]
     fn works_with_non_copy_items() {
         let items = vec![vec![1], vec![1, 2, 3], vec![1, 2]];
-        assert_eq!(max_by_score(&items, |v| v.len() as i64), Some(&vec![1, 2, 3]));
+        assert_eq!(
+            max_by_score(&items, |v| v.len() as i64),
+            Some(&vec![1, 2, 3])
+        );
     }
 
     #[test]

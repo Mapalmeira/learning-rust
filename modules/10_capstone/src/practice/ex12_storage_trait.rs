@@ -65,14 +65,20 @@ mod tests {
         let mut storage = MemoryStorage::default();
         storage.set("a", "1");
         storage.set("a", "2");
-        assert_eq!((storage.get("a"), storage.get("b")), (Some("2".to_string()), None));
+        assert_eq!(
+            (storage.get("a"), storage.get("b")),
+            (Some("2".to_string()), None)
+        );
     }
 
     #[test]
     fn get_or_falls_back_to_the_default() {
         let mut storage = MemoryStorage::default();
         storage.set("a", "1");
-        assert_eq!((storage.get_or("a", "?"), storage.get_or("b", "?")), ("1".to_string(), "?".to_string()));
+        assert_eq!(
+            (storage.get_or("a", "?"), storage.get_or("b", "?")),
+            ("1".to_string(), "?".to_string())
+        );
     }
 
     #[test]
@@ -168,7 +174,10 @@ mod tests {
         let mut inner = MemoryStorage::default();
         inner.set("a", "1");
         let storage = LoggingStorage::new(inner);
-        assert_eq!((storage.get("a"), storage.get("b")), (Some("1".to_string()), None));
+        assert_eq!(
+            (storage.get("a"), storage.get("b")),
+            (Some("1".to_string()), None)
+        );
         assert_eq!(storage.get_or("b", "?"), "?");
         assert!(storage.log.is_empty());
     }

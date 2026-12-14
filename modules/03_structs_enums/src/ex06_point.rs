@@ -72,9 +72,18 @@ mod tests {
 
     #[test]
     fn translate_reaches_the_limits_of_i32() {
-        let mut point = Point { x: i32::MAX - 1, y: i32::MIN + 1 };
+        let mut point = Point {
+            x: i32::MAX - 1,
+            y: i32::MIN + 1,
+        };
         point.translate(1, -1);
-        assert_eq!(point, Point { x: i32::MAX, y: i32::MIN });
+        assert_eq!(
+            point,
+            Point {
+                x: i32::MAX,
+                y: i32::MIN
+            }
+        );
     }
 
     #[test]
@@ -102,7 +111,10 @@ mod tests {
     fn manhattan_distance_in_the_negative_quadrant() {
         let a = Point { x: -1, y: -2 };
         let b = Point { x: -4, y: -10 };
-        assert_eq!((a.manhattan_distance(&b), b.manhattan_distance(&a)), (11, 11));
+        assert_eq!(
+            (a.manhattan_distance(&b), b.manhattan_distance(&a)),
+            (11, 11)
+        );
     }
 
     #[test]

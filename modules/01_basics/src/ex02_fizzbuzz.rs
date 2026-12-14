@@ -32,14 +32,21 @@ mod tests {
 
     #[test]
     fn fizzbuzz_smallest_numbers_are_plain() {
-        assert_eq!((fizzbuzz(1), fizzbuzz(2)), ("1".to_string(), "2".to_string()));
+        assert_eq!(
+            (fizzbuzz(1), fizzbuzz(2)),
+            ("1".to_string(), "2".to_string())
+        );
     }
 
     #[test]
     fn fizzbuzz_first_multiples_of_each_kind() {
         assert_eq!(
             (fizzbuzz(3), fizzbuzz(5), fizzbuzz(15)),
-            ("Fizz".to_string(), "Buzz".to_string(), "FizzBuzz".to_string())
+            (
+                "Fizz".to_string(),
+                "Buzz".to_string(),
+                "FizzBuzz".to_string()
+            )
         );
     }
 
@@ -47,7 +54,12 @@ mod tests {
     fn fizzbuzz_neighbours_of_a_multiple_of_fifteen() {
         assert_eq!(
             (fizzbuzz(14), fizzbuzz(16), fizzbuzz(29), fizzbuzz(31)),
-            ("14".to_string(), "16".to_string(), "29".to_string(), "31".to_string())
+            (
+                "14".to_string(),
+                "16".to_string(),
+                "29".to_string(),
+                "31".to_string()
+            )
         );
     }
 
@@ -60,7 +72,10 @@ mod tests {
 
     #[test]
     fn fizzbuzz_multi_digit_plain_numbers_keep_all_digits() {
-        assert_eq!((fizzbuzz(101), fizzbuzz(1234)), ("101".to_string(), "1234".to_string()));
+        assert_eq!(
+            (fizzbuzz(101), fizzbuzz(1234)),
+            ("101".to_string(), "1234".to_string())
+        );
     }
 
     #[test]

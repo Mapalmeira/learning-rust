@@ -36,7 +36,6 @@ pub fn parse_table(text: &str) -> Result<Vec<Person>, TableError> {
 mod tests {
     use super::*;
 
-
     fn parse_table(text: &str) -> Result<Vec<Person>, TableError> {
         let text = text.to_owned();
         test_guard::bounded(move || super::parse_table(&text))
@@ -48,8 +47,16 @@ mod tests {
         assert_eq!(
             people,
             vec![
-                Person { name: "Ada".to_string(), age: 36, city: "London".to_string() },
-                Person { name: "Alan".to_string(), age: 41, city: "Wilmslow".to_string() },
+                Person {
+                    name: "Ada".to_string(),
+                    age: 36,
+                    city: "London".to_string()
+                },
+                Person {
+                    name: "Alan".to_string(),
+                    age: 41,
+                    city: "Wilmslow".to_string()
+                },
             ]
         );
     }
@@ -63,7 +70,13 @@ mod tests {
     #[test]
     fn bad_age_reports_the_text() {
         let error = parse_table("Ada, old, London").unwrap_err();
-        assert_eq!(error, TableError::BadAge { line: 1, text: "old".to_string() });
+        assert_eq!(
+            error,
+            TableError::BadAge {
+                line: 1,
+                text: "old".to_string()
+            }
+        );
         assert_eq!(error.to_string(), "line 1: bad age 'old'");
     }
 
@@ -73,7 +86,11 @@ mod tests {
     }
 
     fn person(name: &str, age: u8, city: &str) -> Person {
-        Person { name: name.to_string(), age, city: city.to_string() }
+        Person {
+            name: name.to_string(),
+            age,
+            city: city.to_string(),
+        }
     }
 
     #[test]
@@ -93,7 +110,11 @@ mod tests {
     fn rows_keep_the_order_of_the_lines() {
         assert_eq!(
             parse_table("B,2,y\nA,1,x\nC,3,z\n"),
-            Ok(vec![person("B", 2, "y"), person("A", 1, "x"), person("C", 3, "z")])
+            Ok(vec![
+                person("B", 2, "y"),
+                person("A", 1, "x"),
+                person("C", 3, "z")
+            ])
         );
     }
 
@@ -108,18 +129,30 @@ mod tests {
     #[test]
     fn an_age_above_255_is_bad() {
         let error = parse_table("a,256,x").unwrap_err();
-        assert_eq!(error, TableError::BadAge { line: 1, text: "256".to_string() });
+        assert_eq!(
+            error,
+            TableError::BadAge {
+                line: 1,
+                text: "256".to_string()
+            }
+        );
     }
 
     #[test]
     fn a_negative_or_fractional_age_is_bad() {
         assert_eq!(
             parse_table("a,-1,x"),
-            Err(TableError::BadAge { line: 1, text: "-1".to_string() })
+            Err(TableError::BadAge {
+                line: 1,
+                text: "-1".to_string()
+            })
         );
         assert_eq!(
             parse_table("a,3.5,x"),
-            Err(TableError::BadAge { line: 1, text: "3.5".to_string() })
+            Err(TableError::BadAge {
+                line: 1,
+                text: "3.5".to_string()
+            })
         );
     }
 
@@ -127,7 +160,10 @@ mod tests {
     fn an_empty_age_is_bad_and_reported_as_empty_text() {
         assert_eq!(
             parse_table("a,,x"),
-            Err(TableError::BadAge { line: 1, text: String::new() })
+            Err(TableError::BadAge {
+                line: 1,
+                text: String::new()
+            })
         );
         assert_eq!(
             parse_table("a,  ,x").unwrap_err().to_string(),
@@ -139,7 +175,10 @@ mod tests {
     fn the_bad_age_text_is_trimmed() {
         assert_eq!(
             parse_table("a,  old  ,x"),
-            Err(TableError::BadAge { line: 1, text: "old".to_string() })
+            Err(TableError::BadAge {
+                line: 1,
+                text: "old".to_string()
+            })
         );
     }
 
@@ -183,7 +222,10 @@ mod tests {
     fn line_numbers_start_at_one_and_count_blank_lines() {
         assert_eq!(
             parse_table("\n\na,x,b"),
-            Err(TableError::BadAge { line: 3, text: "x".to_string() })
+            Err(TableError::BadAge {
+                line: 3,
+                text: "x".to_string()
+            })
         );
     }
 
@@ -199,7 +241,10 @@ mod tests {
     fn the_first_error_stops_the_parse() {
         assert_eq!(
             parse_table("a,1,x\nb,old,y\nc"),
-            Err(TableError::BadAge { line: 2, text: "old".to_string() })
+            Err(TableError::BadAge {
+                line: 2,
+                text: "old".to_string()
+            })
         );
     }
 
@@ -223,7 +268,11 @@ mod tests {
             "line 12: expected 3 fields, found 4"
         );
         assert_eq!(
-            TableError::BadAge { line: 7, text: "x y".to_string() }.to_string(),
+            TableError::BadAge {
+                line: 7,
+                text: "x y".to_string()
+            }
+            .to_string(),
             "line 7: bad age 'x y'"
         );
     }

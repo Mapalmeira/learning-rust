@@ -26,8 +26,14 @@ mod tests {
         assert_eq!(
             parse_config(text),
             vec![
-                Setting { key: "name", value: "demo" },
-                Setting { key: "port", value: "8080" }
+                Setting {
+                    key: "name",
+                    value: "demo"
+                },
+                Setting {
+                    key: "port",
+                    value: "8080"
+                }
             ]
         );
     }
@@ -60,18 +66,27 @@ mod tests {
 
     #[test]
     fn values_keep_inner_spaces() {
-        assert_eq!(pairs(&parse_config("title = hello big world")), vec![("title", "hello big world")]);
+        assert_eq!(
+            pairs(&parse_config("title = hello big world")),
+            vec![("title", "hello big world")]
+        );
     }
 
     #[test]
     fn only_the_first_equals_sign_separates() {
-        assert_eq!(pairs(&parse_config("expr = a = b")), vec![("expr", "a = b")]);
+        assert_eq!(
+            pairs(&parse_config("expr = a = b")),
+            vec![("expr", "a = b")]
+        );
         assert_eq!(pairs(&parse_config("a==b")), vec![("a", "=b")]);
     }
 
     #[test]
     fn empty_value_is_kept() {
-        assert_eq!(pairs(&parse_config("key =\nother=   ")), vec![("key", ""), ("other", "")]);
+        assert_eq!(
+            pairs(&parse_config("key =\nother=   ")),
+            vec![("key", ""), ("other", "")]
+        );
     }
 
     #[test]
@@ -81,7 +96,10 @@ mod tests {
 
     #[test]
     fn hash_inside_a_value_is_kept() {
-        assert_eq!(pairs(&parse_config("color = #fff")), vec![("color", "#fff")]);
+        assert_eq!(
+            pairs(&parse_config("color = #fff")),
+            vec![("color", "#fff")]
+        );
     }
 
     #[test]
@@ -91,23 +109,38 @@ mod tests {
 
     #[test]
     fn lines_without_equals_are_skipped_between_settings() {
-        assert_eq!(pairs(&parse_config("a=1\njunk\nb=2\nmore junk\nc=3")), vec![("a", "1"), ("b", "2"), ("c", "3")]);
+        assert_eq!(
+            pairs(&parse_config("a=1\njunk\nb=2\nmore junk\nc=3")),
+            vec![("a", "1"), ("b", "2"), ("c", "3")]
+        );
     }
 
     #[test]
     fn duplicate_keys_are_all_kept_in_order() {
-        assert_eq!(pairs(&parse_config("k=1\nk=2")), vec![("k", "1"), ("k", "2")]);
+        assert_eq!(
+            pairs(&parse_config("k=1\nk=2")),
+            vec![("k", "1"), ("k", "2")]
+        );
     }
 
     #[test]
     fn last_line_with_and_without_a_trailing_newline() {
-        assert_eq!(pairs(&parse_config("a=1\nb=2")), vec![("a", "1"), ("b", "2")]);
-        assert_eq!(pairs(&parse_config("a=1\nb=2\n")), vec![("a", "1"), ("b", "2")]);
+        assert_eq!(
+            pairs(&parse_config("a=1\nb=2")),
+            vec![("a", "1"), ("b", "2")]
+        );
+        assert_eq!(
+            pairs(&parse_config("a=1\nb=2\n")),
+            vec![("a", "1"), ("b", "2")]
+        );
     }
 
     #[test]
     fn multibyte_keys_and_values() {
-        assert_eq!(pairs(&parse_config("clé = välue→✓\n🦀=é")), vec![("clé", "välue→✓"), ("🦀", "é")]);
+        assert_eq!(
+            pairs(&parse_config("clé = välue→✓\n🦀=é")),
+            vec![("clé", "välue→✓"), ("🦀", "é")]
+        );
     }
 
     #[test]
@@ -122,7 +155,10 @@ mod tests {
 
     #[test]
     fn crlf_line_endings_are_not_part_of_the_value() {
-        assert_eq!(pairs(&parse_config("a=1\r\nb = 2\r\n\r\n# c\r\nc=3\r\n")), vec![("a", "1"), ("b", "2"), ("c", "3")]);
+        assert_eq!(
+            pairs(&parse_config("a=1\r\nb = 2\r\n\r\n# c\r\nc=3\r\n")),
+            vec![("a", "1"), ("b", "2"), ("c", "3")]
+        );
     }
 
     #[test]
@@ -150,7 +186,10 @@ mod tests {
 
     #[test]
     fn lines_with_an_empty_key_do_not_hide_other_settings() {
-        assert_eq!(pairs(&parse_config("= x\na=1\n=\nb=2")), vec![("a", "1"), ("b", "2")]);
+        assert_eq!(
+            pairs(&parse_config("= x\na=1\n=\nb=2")),
+            vec![("a", "1"), ("b", "2")]
+        );
     }
 
     #[test]

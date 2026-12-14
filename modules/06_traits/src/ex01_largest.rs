@@ -92,7 +92,10 @@ mod tests {
         let versions = [
             Version { major: 1, minor: 9 },
             Version { major: 2, minor: 0 },
-            Version { major: 1, minor: 10 },
+            Version {
+                major: 1,
+                minor: 10,
+            },
         ];
         assert_eq!(largest(&versions), Some(Version { major: 2, minor: 0 }));
     }

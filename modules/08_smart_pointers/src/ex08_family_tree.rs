@@ -94,7 +94,10 @@ mod tests {
             let leaf = TreeNode::new(3);
             TreeNode::add_child(&middle, Rc::clone(&leaf));
             TreeNode::add_child(&root, Rc::clone(&middle));
-            assert_eq!((leaf.parent_value(), middle.parent_value()), (Some(2), Some(1)));
+            assert_eq!(
+                (leaf.parent_value(), middle.parent_value()),
+                (Some(2), Some(1))
+            );
         });
     }
 

@@ -71,12 +71,18 @@ mod tests {
 
     #[test]
     fn words_are_split_on_any_whitespace() {
-        assert_eq!(words_starting_with("a1\tb\na2\r\n a3", "a"), vec!["a1", "a2", "a3"]);
+        assert_eq!(
+            words_starting_with("a1\tb\na2\r\n a3", "a"),
+            vec!["a1", "a2", "a3"]
+        );
     }
 
     #[test]
     fn multibyte_prefix_and_words() {
-        assert_eq!(words_starting_with("éclair école ecole →x", "é"), vec!["éclair", "école"]);
+        assert_eq!(
+            words_starting_with("éclair école ecole →x", "é"),
+            vec!["éclair", "école"]
+        );
         assert_eq!(words_starting_with("→a →b a→", "→"), vec!["→a", "→b"]);
     }
 
@@ -99,12 +105,18 @@ mod tests {
 
     #[test]
     fn words_are_split_on_unicode_whitespace() {
-        assert_eq!(words_starting_with("a1\u{a0}a2\u{2003}b a3", "a"), vec!["a1", "a2", "a3"]);
+        assert_eq!(
+            words_starting_with("a1\u{a0}a2\u{2003}b a3", "a"),
+            vec!["a1", "a2", "a3"]
+        );
     }
 
     #[test]
     fn non_breaking_space_is_not_part_of_a_word() {
-        assert_eq!(words_starting_with("go\u{a0}gopher", "go"), vec!["go", "gopher"]);
+        assert_eq!(
+            words_starting_with("go\u{a0}gopher", "go"),
+            vec!["go", "gopher"]
+        );
         assert!(words_starting_with("ab\u{a0}cd", "ab\u{a0}").is_empty());
     }
 }

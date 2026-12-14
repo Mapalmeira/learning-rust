@@ -74,7 +74,10 @@ mod tests {
     #[test]
     fn descending_values_are_not_sorted() {
         test_guard::bounded(|| {
-            let expected = List::Cons(3, Box::new(List::Cons(1, Box::new(List::Cons(2, Box::new(List::Nil))))));
+            let expected = List::Cons(
+                3,
+                Box::new(List::Cons(1, Box::new(List::Cons(2, Box::new(List::Nil))))),
+            );
             assert_eq!(List::from_slice(&[3, 1, 2]), expected);
         });
     }
@@ -126,7 +129,9 @@ mod tests {
     fn tail_of_the_list_is_the_rest_of_the_values() {
         test_guard::bounded(|| {
             let list = List::from_slice(&[9, 8, 7]);
-            let List::Cons(head, tail) = list else { panic!("list should not be empty") };
+            let List::Cons(head, tail) = list else {
+                panic!("list should not be empty")
+            };
             assert_eq!(head, 9);
             assert_eq!(*tail, List::from_slice(&[8, 7]));
         });

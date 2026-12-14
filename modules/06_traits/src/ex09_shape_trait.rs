@@ -95,100 +95,176 @@ mod tests {
 
     #[test]
     fn rectangle_summary() {
-        let rect = Rect { width: 2.0, height: 3.0 };
+        let rect = Rect {
+            width: 2.0,
+            height: 3.0,
+        };
         assert_eq!(summary(&rect), "rectangle: area 6.00, perimeter 10.00");
     }
 
     #[test]
     fn triangle_uses_the_default_label() {
-        let triangle = Triangle { a: 3.0, b: 4.0, c: 5.0 };
+        let triangle = Triangle {
+            a: 3.0,
+            b: 4.0,
+            c: 5.0,
+        };
         assert_eq!(summary(&triangle), "shape: area 6.00, perimeter 12.00");
     }
 
     #[test]
     fn rectangle_area_and_perimeter_use_both_sides() {
-        let rect = Rect { width: 2.0, height: 5.0 };
+        let rect = Rect {
+            width: 2.0,
+            height: 5.0,
+        };
         assert_close(rect.area(), 10.0);
         assert_close(rect.perimeter(), 14.0);
     }
 
     #[test]
     fn rectangle_with_equal_sides() {
-        let rect = Rect { width: 4.0, height: 4.0 };
+        let rect = Rect {
+            width: 4.0,
+            height: 4.0,
+        };
         assert_close(rect.area(), 16.0);
         assert_close(rect.perimeter(), 16.0);
     }
 
     #[test]
     fn rectangle_with_a_zero_side_has_no_area() {
-        let rect = Rect { width: 0.0, height: 5.0 };
+        let rect = Rect {
+            width: 0.0,
+            height: 5.0,
+        };
         assert_close(rect.area(), 0.0);
         assert_close(rect.perimeter(), 10.0);
     }
 
     #[test]
     fn rectangle_label() {
-        assert_eq!(Rect { width: 1.0, height: 1.0 }.label(), "rectangle");
+        assert_eq!(
+            Rect {
+                width: 1.0,
+                height: 1.0
+            }
+            .label(),
+            "rectangle"
+        );
     }
 
     #[test]
     fn triangle_label_is_the_default() {
-        assert_eq!(Triangle { a: 3.0, b: 4.0, c: 5.0 }.label(), "shape");
+        assert_eq!(
+            Triangle {
+                a: 3.0,
+                b: 4.0,
+                c: 5.0
+            }
+            .label(),
+            "shape"
+        );
     }
 
     #[test]
     fn triangle_area_with_heron_formula() {
-        let triangle = Triangle { a: 13.0, b: 14.0, c: 15.0 };
+        let triangle = Triangle {
+            a: 13.0,
+            b: 14.0,
+            c: 15.0,
+        };
         assert_close(triangle.area(), 84.0);
         assert_close(triangle.perimeter(), 42.0);
     }
 
     #[test]
     fn triangle_area_does_not_depend_on_the_order_of_the_sides() {
-        assert_close(Triangle { a: 5.0, b: 3.0, c: 4.0 }.area(), 6.0);
-        assert_close(Triangle { a: 4.0, b: 5.0, c: 3.0 }.area(), 6.0);
+        assert_close(
+            Triangle {
+                a: 5.0,
+                b: 3.0,
+                c: 4.0,
+            }
+            .area(),
+            6.0,
+        );
+        assert_close(
+            Triangle {
+                a: 4.0,
+                b: 5.0,
+                c: 3.0,
+            }
+            .area(),
+            6.0,
+        );
     }
 
     #[test]
     fn equilateral_triangle_area() {
-        let triangle = Triangle { a: 2.0, b: 2.0, c: 2.0 };
+        let triangle = Triangle {
+            a: 2.0,
+            b: 2.0,
+            c: 2.0,
+        };
         assert_close(triangle.area(), 3.0_f64.sqrt());
         assert_close(triangle.perimeter(), 6.0);
     }
 
     #[test]
     fn triangle_perimeter_adds_the_three_sides() {
-        let triangle = Triangle { a: 2.0, b: 3.0, c: 4.0 };
+        let triangle = Triangle {
+            a: 2.0,
+            b: 3.0,
+            c: 4.0,
+        };
         assert_close(triangle.perimeter(), 9.0);
     }
 
     #[test]
     fn flat_triangle_has_no_area() {
-        let triangle = Triangle { a: 1.0, b: 2.0, c: 3.0 };
+        let triangle = Triangle {
+            a: 1.0,
+            b: 2.0,
+            c: 3.0,
+        };
         assert_close(triangle.area(), 0.0);
     }
 
     #[test]
     fn summary_rounds_to_two_decimals() {
-        let rect = Rect { width: 1.0, height: 1.0 / 3.0 };
+        let rect = Rect {
+            width: 1.0,
+            height: 1.0 / 3.0,
+        };
         assert_eq!(summary(&rect), "rectangle: area 0.33, perimeter 2.67");
     }
 
     #[test]
     fn summary_pads_whole_numbers_to_two_decimals() {
-        let rect = Rect { width: 1.0, height: 1.0 };
+        let rect = Rect {
+            width: 1.0,
+            height: 1.0,
+        };
         assert_eq!(summary(&rect), "rectangle: area 1.00, perimeter 4.00");
     }
 
     #[test]
     fn summary_of_a_zero_area() {
-        let rect = Rect { width: 0.0, height: 0.0 };
+        let rect = Rect {
+            width: 0.0,
+            height: 0.0,
+        };
         assert_eq!(summary(&rect), "rectangle: area 0.00, perimeter 0.00");
     }
 
     #[test]
     fn summary_of_an_irrational_area() {
-        let triangle = Triangle { a: 2.0, b: 2.0, c: 2.0 };
+        let triangle = Triangle {
+            a: 2.0,
+            b: 2.0,
+            c: 2.0,
+        };
         assert_eq!(summary(&triangle), "shape: area 1.73, perimeter 6.00");
     }
 

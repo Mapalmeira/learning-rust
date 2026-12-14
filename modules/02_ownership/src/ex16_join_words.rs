@@ -80,7 +80,10 @@ mod tests {
 
     #[test]
     fn join_with_a_separator_longer_than_the_words() {
-        assert_eq!(join_words(&["a", "b", "c"], " and then "), "a and then b and then c");
+        assert_eq!(
+            join_words(&["a", "b", "c"], " and then "),
+            "a and then b and then c"
+        );
     }
 
     #[test]

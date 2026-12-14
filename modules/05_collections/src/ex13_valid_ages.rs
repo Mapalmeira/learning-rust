@@ -12,7 +12,10 @@ mod tests {
 
     #[test]
     fn invalid_ages_are_skipped() {
-        assert_eq!(valid_ages(&["42", "abc", " 7 ", "-1", "151", "150"]), vec![42, 7, 150]);
+        assert_eq!(
+            valid_ages(&["42", "abc", " 7 ", "-1", "151", "150"]),
+            vec![42, 7, 150]
+        );
     }
 
     #[test]
@@ -37,7 +40,10 @@ mod tests {
 
     #[test]
     fn numbers_above_the_u8_range_are_skipped() {
-        assert_eq!(valid_ages(&["255", "256", "300", "65536", "99999999999"]), Vec::<u8>::new());
+        assert_eq!(
+            valid_ages(&["255", "256", "300", "65536", "99999999999"]),
+            Vec::<u8>::new()
+        );
     }
 
     #[test]
@@ -62,7 +68,10 @@ mod tests {
 
     #[test]
     fn valid_ages_keep_their_order_and_duplicates() {
-        assert_eq!(valid_ages(&["30", "10", "30", "x", "20"]), vec![30, 10, 30, 20]);
+        assert_eq!(
+            valid_ages(&["30", "10", "30", "x", "20"]),
+            vec![30, 10, 30, 20]
+        );
     }
 
     #[test]
@@ -87,7 +96,10 @@ mod tests {
 
     #[test]
     fn tabs_and_newlines_around_a_number_are_ignored() {
-        assert_eq!(valid_ages(&["\t30", "40\n", "\n 50 \t", "\r\n60"]), vec![30, 40, 50, 60]);
+        assert_eq!(
+            valid_ages(&["\t30", "40\n", "\n 50 \t", "\r\n60"]),
+            vec![30, 40, 50, 60]
+        );
     }
 
     #[test]
