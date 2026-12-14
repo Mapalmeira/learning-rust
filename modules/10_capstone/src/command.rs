@@ -41,7 +41,9 @@ impl fmt::Display for ParseError {
 /// Exercise 2. Parses one line into a `Command`. Implementing `FromStr` makes `line.parse::<Command>()` work.
 ///
 /// Command names are case-insensitive. Words are separated by single spaces.
-/// `SET` takes a key and a value, and the value is everything after the key, spaces included.
+/// Leading and trailing spaces of the whole line are ignored.
+/// `SET` takes a key and a value, and the value is everything after the single space that follows the key,
+/// spaces included, so `SET a   b` stores `  b`.
 /// `GET` and `DEL` take exactly one argument. `COUNT` takes none.
 impl FromStr for Command {
     type Err = ParseError;
@@ -349,6 +351,27 @@ mod tests {
         assert_eq!(
             ParseError::UnknownCommand("é".to_string()).to_string(),
             "unknown command 'é'"
+        );
+    }
+
+    #[test]
+    fn set_value_starts_after_the_single_space_that_follows_the_key() {
+        assert_eq!("SET a   b".parse(), Ok(set("a", "  b")));
+        assert_eq!("SET a  b c".parse(), Ok(set("a", " b c")));
+    }
+
+    #[test]
+    fn leading_and_trailing_spaces_of_the_whole_line_are_ignored() {
+        assert_eq!("   SET a b".parse(), Ok(set("a", "b")));
+        assert_eq!("SET a b   ".parse(), Ok(set("a", "b")));
+        assert_eq!("  SET a  b  ".parse(), Ok(set("a", " b")));
+    }
+
+    #[test]
+    fn trailing_spaces_after_the_key_do_not_make_a_value() {
+        assert_eq!(
+            "SET a  ".parse::<Command>(),
+            Err(ParseError::BadArguments("SET"))
         );
     }
 }

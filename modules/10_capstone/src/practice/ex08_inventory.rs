@@ -24,7 +24,7 @@ pub struct Inventory {
 }
 
 impl Inventory {
-    /// Exercise 8b. Adds `quantity` units of `item`.
+    /// Exercise 8b. Adds `quantity` units of `item`. Quantities never overflow a `u32`.
     pub fn add(&mut self, item: &str, quantity: u32) {
         todo!()
     }
@@ -37,6 +37,7 @@ impl Inventory {
     }
 
     /// Exercise 8d. Returns a report with one `<item>: <count>` line per item, alphabetically, joined with newlines.
+    /// Items are ordered as plain text, so an uppercase letter sorts before a lowercase one.
     pub fn report(&self) -> String {
         todo!()
     }
@@ -219,6 +220,15 @@ mod tests {
         assert_eq!(
             InventoryError::UnknownItem("café".to_string()).to_string(),
             "unknown item 'café'"
+        );
+    }
+
+    #[test]
+    fn report_orders_items_as_plain_text() {
+        let inventory = stocked(&[("apple", 1), ("Zebra", 2), ("Banana", 3), ("cherry", 4)]);
+        assert_eq!(
+            inventory.report(),
+            "Banana: 3\nZebra: 2\napple: 1\ncherry: 4"
         );
     }
 }

@@ -23,7 +23,9 @@ impl fmt::Display for RpnError {
 /// Exercise 11b. Evaluates an expression in reverse Polish notation, such as `"3 4 + 2 *"` (which is 14).
 ///
 /// Each operator takes the two most recent numbers `a` and `b` (`b` is the latest) and gives `a op b`.
-/// Tokens are separated by whitespace. Numbers may be negative, such as `-3`.
+/// Tokens are separated by whitespace. Numbers may be negative, such as `-3`. Division truncates toward zero.
+/// Tokens are processed from left to right and the first problem found is the one reported.
+/// No operation overflows an `i64`.
 pub fn eval_rpn(text: &str) -> Result<i64, RpnError> {
     todo!()
 }
@@ -163,5 +165,28 @@ mod tests {
         assert_eq!(RpnError::DivideByZero.to_string(), "division by zero");
         assert_eq!(RpnError::LeftOver(0).to_string(), "expected one result, found 0");
         assert_eq!(RpnError::BadToken("é".to_string()).to_string(), "bad token 'é'");
+    }
+
+    #[test]
+    fn division_truncates_toward_zero() {
+        assert_eq!(eval_rpn("-7 2 /"), Ok(-3));
+        assert_eq!(eval_rpn("7 -2 /"), Ok(-3));
+        assert_eq!(eval_rpn("-7 -2 /"), Ok(3));
+        assert_eq!(eval_rpn("-1 2 /"), Ok(0));
+    }
+
+    #[test]
+    fn the_first_problem_found_from_the_left_is_reported() {
+        assert_eq!(eval_rpn("1 0 / x"), Err(RpnError::DivideByZero));
+        assert_eq!(eval_rpn("x 1 +"), Err(RpnError::BadToken("x".to_string())));
+        assert_eq!(eval_rpn("+ x"), Err(RpnError::StackUnderflow));
+        assert_eq!(eval_rpn("1 x +"), Err(RpnError::BadToken("x".to_string())));
+        assert_eq!(eval_rpn("1 2 + + x"), Err(RpnError::StackUnderflow));
+    }
+
+    #[test]
+    fn a_problem_is_reported_before_leftover_numbers_are_counted() {
+        assert_eq!(eval_rpn("1 2 x"), Err(RpnError::BadToken("x".to_string())));
+        assert_eq!(eval_rpn("1 2 3 0 /"), Err(RpnError::DivideByZero));
     }
 }
