@@ -29,7 +29,7 @@ The modules are meant to be done in order, since each one relies on the ideas of
 
 A module starts with its `LESSON.md`. Reading it in full and typing the examples, then changing them to see what the compiler reports, prepares the exercises that follow.
 
-The exercises live in the module's `src/` directory, one file per exercise, named `exNN_<name>.rs`.
+The exercises live in the module's `src/` directory, one file per exercise, named `exNN_<name>.rs` (in the capstone, the review exercises are in `src/practice/`).
 A file holds a function (or an `impl` block) whose body is `todo!()`, a doc comment that states the task and its constraints, and the tests at the bottom.
 The first exercises of a module cover its lesson. The remaining ones are review exercises, which combine the lesson with ideas from earlier modules so that those stay fresh.
 
@@ -46,7 +46,7 @@ cargo test -p basics ex05
 cargo test -p basics collatz_of_six
 ```
 
-Every exercise starts unsolved, so the tests of every module start red. A bare `cargo test` at the repository root would run all modules and show all of them red until the course is finished, which is why `-p` is always passed.
+Every exercise starts unsolved, so its tests start red. The `-p` flag limits the run to one module, because a bare `cargo test` at the repository root runs all of them.
 
 | Module | Package name |
 |--------|--------------|
@@ -62,25 +62,8 @@ Every exercise starts unsolved, so the tests of every module start red. A bare `
 | 10 | `capstone` |
 
 Compiler errors are best read from the top: Rust's messages usually name the problem, point to the line and often suggest a fix.
-Running `cargo fmt` before moving on to the next exercise keeps the code consistently formatted.
-Looking for solutions online is best postponed until the compiler has been fought for a while, because that struggle is where most of the learning happens.
-A working solution is only the first step, and a code review afterwards shows the idiomatic way to write it.
-
-## Safety of the tests
-
-A wrong solution can contain a loop that never ends, and a loop that also collects results grows its memory until the whole machine slows down.
-To keep such mistakes harmless, the tests of every module run with a memory ceiling of 1 GiB: when a test process asks for more, it stops with a message instead of exhausting the machine.
-Many tests also give each call three seconds to finish and fail with a message about a probable endless loop when it does not.
-Both guards come from the `support/test_guard` crate, which only the test builds use.
 
 ## Where to read more
 
 The official book, [The Rust Programming Language](https://doc.rust-lang.org/book/), is the best companion, and each lesson ends with the chapters that cover the same topic in more depth.
 [Rust by Example](https://doc.rust-lang.org/rust-by-example/) is a good second reference. The standard library documentation, opened with `cargo doc --open`, is the reference consulted every day.
-
-## Repository layout
-
-Each directory under `modules/` is a Cargo package that holds a `LESSON.md` and a `src/` directory with one file per exercise, each with its own tests. The module's `lib.rs` only declares those files.
-The capstone keeps its project in `command.rs` and `store.rs`, and places its review exercises in `src/practice/`.
-The directory `support/` holds `test_guard`, the crate with the test guards described above.
-The root `Cargo.toml` joins all packages in one workspace, so they share one `target/` directory and one toolchain.
