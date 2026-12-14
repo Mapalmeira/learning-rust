@@ -9,6 +9,9 @@
 // Delete the next line once the exercises are solved, so the compiler can report unused code again.
 #![allow(unused_variables, unused_imports, dead_code)]
 
+#[cfg(test)]
+test_guard::cap_memory!();
+
 mod ex01_word_count;
 mod ex02_squares_of_evens;
 mod ex03_group_by_length;
