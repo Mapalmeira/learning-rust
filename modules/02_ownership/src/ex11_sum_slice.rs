@@ -8,6 +8,11 @@ pub fn sum_slice(numbers: &[i32]) -> i32 {
 mod tests {
     use super::*;
 
+    fn sum_slice(numbers: &[i32]) -> i32 {
+        let numbers = numbers.to_vec();
+        test_guard::bounded(move || super::sum_slice(&numbers))
+    }
+
     #[test]
     fn sum_of_an_array() {
         assert_eq!(sum_slice(&[1, 2, 3]), 6);

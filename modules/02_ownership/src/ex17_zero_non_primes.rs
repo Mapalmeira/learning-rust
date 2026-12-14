@@ -7,6 +7,15 @@ pub fn zero_non_primes(numbers: &mut [u32]) {
 mod tests {
     use super::*;
 
+    fn zero_non_primes(numbers: &mut [u32]) {
+        let mut owned = numbers.to_vec();
+        let owned = test_guard::bounded(move || {
+            super::zero_non_primes(&mut owned);
+            owned
+        });
+        numbers.copy_from_slice(&owned);
+    }
+
     #[test]
     fn non_primes_become_zero() {
         let mut numbers = [0, 1, 2, 3, 4, 5, 9, 11];

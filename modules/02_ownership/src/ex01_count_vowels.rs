@@ -7,6 +7,11 @@ pub fn count_vowels(text: &str) -> usize {
 mod tests {
     use super::*;
 
+    fn count_vowels(text: &str) -> usize {
+        let text = text.to_owned();
+        test_guard::bounded(move || super::count_vowels(&text))
+    }
+
     #[test]
     fn vowels_are_counted_in_both_cases() {
         assert_eq!(count_vowels("Rust Is Awesome"), 6);

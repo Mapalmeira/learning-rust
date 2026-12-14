@@ -9,6 +9,15 @@ pub fn swap_ends(numbers: &mut [i32]) {
 mod tests {
     use super::*;
 
+    fn swap_ends(numbers: &mut [i32]) {
+        let mut owned = numbers.to_vec();
+        let owned = test_guard::bounded(move || {
+            super::swap_ends(&mut owned);
+            owned
+        });
+        numbers.copy_from_slice(&owned);
+    }
+
     #[test]
     fn swap_ends_of_three_numbers() {
         let mut numbers = [1, 2, 3];

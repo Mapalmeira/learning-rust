@@ -9,6 +9,15 @@ pub fn double_in_place(numbers: &mut [i32]) {
 mod tests {
     use super::*;
 
+    fn double_in_place(numbers: &mut [i32]) {
+        let mut owned = numbers.to_vec();
+        let owned = test_guard::bounded(move || {
+            super::double_in_place(&mut owned);
+            owned
+        });
+        numbers.copy_from_slice(&owned);
+    }
+
     #[test]
     fn doubling_changes_an_array() {
         let mut numbers = [1, 2, 3];

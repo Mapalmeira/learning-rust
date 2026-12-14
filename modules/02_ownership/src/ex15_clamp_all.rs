@@ -13,6 +13,15 @@ pub fn clamp_all(numbers: &mut [i32], low: i32, high: i32) {
 mod tests {
     use super::*;
 
+    fn clamp_all(numbers: &mut [i32], low: i32, high: i32) {
+        let mut owned = numbers.to_vec();
+        let owned = test_guard::bounded(move || {
+            super::clamp_all(&mut owned, low, high);
+            owned
+        });
+        numbers.copy_from_slice(&owned);
+    }
+
     #[test]
     fn clamp_raises_and_lowers() {
         let mut numbers = [-5, 0, 5, 10, 15];

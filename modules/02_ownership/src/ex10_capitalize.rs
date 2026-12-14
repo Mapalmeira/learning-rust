@@ -10,6 +10,10 @@ pub fn capitalize(text: String) -> String {
 mod tests {
     use super::*;
 
+    fn capitalize(text: String) -> String {
+        test_guard::bounded(move || super::capitalize(text))
+    }
+
     #[test]
     fn capitalize_changes_only_the_first_character() {
         assert_eq!(capitalize(String::from("hello World")), "Hello World");

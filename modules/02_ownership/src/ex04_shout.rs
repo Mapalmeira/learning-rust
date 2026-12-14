@@ -9,6 +9,10 @@ pub fn shout(text: String) -> String {
 mod tests {
     use super::*;
 
+    fn shout(text: String) -> String {
+        test_guard::bounded(move || super::shout(text))
+    }
+
     #[test]
     fn shout_returns_upper_case() {
         assert_eq!(shout(String::from("hi there")), "HI THERE");

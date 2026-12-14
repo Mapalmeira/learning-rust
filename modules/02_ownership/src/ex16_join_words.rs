@@ -9,6 +9,15 @@ pub fn join_words(words: &[&str], separator: &str) -> String {
 mod tests {
     use super::*;
 
+    fn join_words(words: &[&str], separator: &str) -> String {
+        let words: Vec<String> = words.iter().map(|w| w.to_string()).collect();
+        let separator = separator.to_owned();
+        test_guard::bounded(move || {
+            let refs: Vec<&str> = words.iter().map(|w| w.as_str()).collect();
+            super::join_words(&refs, &separator)
+        })
+    }
+
     #[test]
     fn join_with_a_dash() {
         assert_eq!(join_words(&["a", "b", "c"], "-"), "a-b-c");

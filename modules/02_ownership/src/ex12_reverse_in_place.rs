@@ -9,6 +9,15 @@ pub fn reverse_in_place(numbers: &mut [i32]) {
 mod tests {
     use super::*;
 
+    fn reverse_in_place(numbers: &mut [i32]) {
+        let mut owned = numbers.to_vec();
+        let owned = test_guard::bounded(move || {
+            super::reverse_in_place(&mut owned);
+            owned
+        });
+        numbers.copy_from_slice(&owned);
+    }
+
     #[test]
     fn reverse_an_odd_length_array() {
         let mut numbers = [1, 2, 3, 4, 5];

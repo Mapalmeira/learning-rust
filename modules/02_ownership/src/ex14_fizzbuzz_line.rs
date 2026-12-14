@@ -9,6 +9,10 @@ pub fn fizzbuzz_line(n: u32) -> String {
 mod tests {
     use super::*;
 
+    fn fizzbuzz_line(n: u32) -> String {
+        test_guard::bounded(move || super::fizzbuzz_line(n))
+    }
+
     #[test]
     fn fizzbuzz_line_up_to_fifteen() {
         assert_eq!(

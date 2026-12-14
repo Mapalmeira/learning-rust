@@ -7,6 +7,14 @@ pub fn append_exclamation(text: &mut String) {
 mod tests {
     use super::*;
 
+    fn append_exclamation(text: &mut String) {
+        let mut owned = std::mem::take(text);
+        *text = test_guard::bounded(move || {
+            super::append_exclamation(&mut owned);
+            owned
+        });
+    }
+
     #[test]
     fn exclamation_changes_the_callers_string() {
         let mut text = String::from("hi");

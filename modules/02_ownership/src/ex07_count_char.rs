@@ -7,6 +7,11 @@ pub fn count_char(text: &str, target: char) -> usize {
 mod tests {
     use super::*;
 
+    fn count_char(text: &str, target: char) -> usize {
+        let text = text.to_owned();
+        test_guard::bounded(move || super::count_char(&text, target))
+    }
+
     #[test]
     fn count_char_finds_every_occurrence() {
         assert_eq!(count_char("banana", 'a'), 3);

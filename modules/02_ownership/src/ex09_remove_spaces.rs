@@ -9,6 +9,14 @@ pub fn remove_spaces(text: &mut String) {
 mod tests {
     use super::*;
 
+    fn remove_spaces(text: &mut String) {
+        let mut owned = std::mem::take(text);
+        *text = test_guard::bounded(move || {
+            super::remove_spaces(&mut owned);
+            owned
+        });
+    }
+
     #[test]
     fn spaces_are_removed_everywhere() {
         let mut text = String::from(" a b  c ");
