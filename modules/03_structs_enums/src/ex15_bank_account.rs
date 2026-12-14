@@ -22,6 +22,8 @@ impl BankAccount {
     }
 
     /// Exercise 15d. Adds `amount` cents to the balance.
+    ///
+    /// The new balance fits in a `u64`.
     pub fn deposit(&mut self, amount: u64) {
         todo!()
     }

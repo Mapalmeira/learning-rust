@@ -1,4 +1,5 @@
 /// Exercise 14a. Returns the first number of `numbers` doubled, or `None` when the slice is empty.
+/// The doubled number fits in an `i32`.
 ///
 /// Solve it without `match` and without `if let`.
 pub fn double_first(numbers: &[i32]) -> Option<i32> {

@@ -1,6 +1,7 @@
-/// Exercise 3. Divides `a` by `b`, or returns `None` when `b` is zero.
+/// Exercise 3. Divides `a` by `b`.
 ///
-/// The quotient is rounded toward zero.
+/// Returns `None` when the division is impossible: when `b` is zero, and for `i32::MIN / -1`,
+/// whose quotient does not fit in an `i32`. The quotient is rounded toward zero.
 pub fn safe_divide(a: i32, b: i32) -> Option<i32> {
     todo!()
 }
@@ -54,5 +55,21 @@ mod tests {
         assert_eq!(safe_divide(i32::MIN, 1), Some(i32::MIN));
         assert_eq!(safe_divide(i32::MIN, i32::MAX), Some(-1));
         assert_eq!(safe_divide(i32::MAX, -1), Some(-i32::MAX));
+    }
+
+    #[test]
+    fn divide_the_minimum_by_minus_one_returns_none() {
+        assert_eq!(safe_divide(i32::MIN, -1), None);
+    }
+
+    #[test]
+    fn divide_next_to_the_minimum_by_minus_one_does_not_overflow() {
+        assert_eq!(safe_divide(i32::MIN + 1, -1), Some(i32::MAX));
+    }
+
+    #[test]
+    fn divide_the_minimum_by_other_divisors() {
+        assert_eq!(safe_divide(i32::MIN, -2), Some(1 << 30));
+        assert_eq!(safe_divide(i32::MIN, 2), Some(-(1 << 30)));
     }
 }

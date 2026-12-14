@@ -17,6 +17,8 @@ impl Point {
     }
 
     /// Exercise 6c. Returns the Manhattan distance to `other`: `|x1 - x2| + |y1 - y2|`.
+    ///
+    /// The distance fits in a `u32`.
     pub fn manhattan_distance(&self, other: &Point) -> u32 {
         todo!()
     }

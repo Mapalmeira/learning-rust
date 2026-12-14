@@ -14,6 +14,8 @@ impl Temperature {
     }
 
     /// Exercise 13b. Returns `true` when water freezes at this temperature (0 °C or below).
+    ///
+    /// The temperature is never NaN.
     pub fn is_freezing(&self) -> bool {
         todo!()
     }
@@ -30,7 +32,7 @@ mod tests {
 
     #[test]
     fn fahrenheit_is_converted() {
-        assert_eq!(Temperature::Fahrenheit(212.0).to_celsius(), 100.0);
+        assert_close(Temperature::Fahrenheit(212.0).to_celsius(), 100.0);
     }
 
     #[test]
