@@ -32,4 +32,56 @@ mod tests {
         increment_a();
         assert_eq!((read_a(), read_b()), (1, 0));
     }
+
+    #[test]
+    fn counter_counts_every_increment() {
+        let (increment, read) = shared_counter();
+        for _ in 0..1000 {
+            increment();
+        }
+        assert_eq!(read(), 1000);
+    }
+
+    #[test]
+    fn increment_adds_exactly_one() {
+        let (increment, read) = shared_counter();
+        increment();
+        assert_eq!(read(), 1);
+    }
+
+    #[test]
+    fn reading_does_not_change_the_counter() {
+        let (increment, read) = shared_counter();
+        increment();
+        assert_eq!((read(), read(), read()), (1, 1, 1));
+    }
+
+    #[test]
+    fn reader_follows_increments_made_after_an_earlier_read() {
+        let (increment, read) = shared_counter();
+        assert_eq!(read(), 0);
+        increment();
+        assert_eq!(read(), 1);
+        increment();
+        assert_eq!(read(), 2);
+    }
+
+    #[test]
+    fn the_second_counter_is_not_affected_by_the_first_one_and_back() {
+        let (increment_a, read_a) = shared_counter();
+        let (increment_b, read_b) = shared_counter();
+        increment_b();
+        increment_b();
+        increment_a();
+        assert_eq!((read_a(), read_b()), (1, 2));
+    }
+
+    #[test]
+    fn closures_work_after_being_moved() {
+        let (increment, read) = shared_counter();
+        let boxed: Box<dyn Fn()> = Box::new(increment);
+        boxed();
+        boxed();
+        assert_eq!(read(), 2);
+    }
 }
