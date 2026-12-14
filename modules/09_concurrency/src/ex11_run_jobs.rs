@@ -18,10 +18,7 @@ mod tests {
         let jobs: Vec<Job> = vec![
             Box::new(|| 40 + 2),
             Box::new(move || owned.iter().sum()),
-            Box::new(|| {
-                thread::sleep(std::time::Duration::from_millis(20));
-                -1
-            }),
+            Box::new(|| -1),
         ];
         assert_eq!(run_jobs(jobs), vec![42, 6, -1]);
     }
@@ -29,5 +26,64 @@ mod tests {
     #[test]
     fn no_jobs() {
         assert!(run_jobs(vec![]).is_empty());
+    }
+
+    #[test]
+    fn one_job() {
+        assert_eq!(run_jobs(vec![Box::new(|| 5)]), vec![5]);
+    }
+
+    #[test]
+    fn results_keep_the_order_when_the_first_job_finishes_last() {
+        // The first job can only finish after the last one has run, so the
+        // jobs must run in their own threads and the results must still be
+        // returned in the order of the jobs.
+        let (tx, rx) = std::sync::mpsc::channel::<()>();
+        let jobs: Vec<Job> = vec![
+            Box::new(move || {
+                if rx.recv_timeout(std::time::Duration::from_secs(5)).is_ok() { 1 } else { -1 }
+            }),
+            Box::new(|| 2),
+            Box::new(move || {
+                tx.send(()).unwrap();
+                3
+            }),
+        ];
+        assert_eq!(run_jobs(jobs), vec![1, 2, 3]);
+    }
+
+    #[test]
+    fn extreme_and_negative_results() {
+        let jobs: Vec<Job> = vec![
+            Box::new(|| i64::MAX),
+            Box::new(|| i64::MIN),
+            Box::new(|| 0),
+        ];
+        assert_eq!(run_jobs(jobs), vec![i64::MAX, i64::MIN, 0]);
+    }
+
+    #[test]
+    fn jobs_that_own_their_data() {
+        let words = vec!["a".to_string(), "bcd".to_string(), String::new()];
+        let jobs: Vec<Job> = words
+            .into_iter()
+            .map(|w| Box::new(move || w.len() as i64) as Job)
+            .collect();
+        assert_eq!(run_jobs(jobs), vec![1, 3, 0]);
+    }
+
+    #[test]
+    fn many_jobs_in_order() {
+        let jobs: Vec<Job> = (0..100_i64)
+            .map(|i| Box::new(move || i * 10) as Job)
+            .collect();
+        let expected: Vec<i64> = (0..100).map(|i| i * 10).collect();
+        assert_eq!(run_jobs(jobs), expected);
+    }
+
+    #[test]
+    fn equal_results_are_all_kept() {
+        let jobs: Vec<Job> = (0..4).map(|_| Box::new(|| 7_i64) as Job).collect();
+        assert_eq!(run_jobs(jobs), vec![7, 7, 7, 7]);
     }
 }

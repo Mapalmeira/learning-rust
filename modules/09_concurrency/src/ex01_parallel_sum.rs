@@ -6,7 +6,7 @@ use std::thread;
 /// then add the partial sums.
 ///
 /// # Panics
-/// Panics when `workers` is 0.
+/// Panics when `workers` is 0, with a message that contains `at least one worker`.
 pub fn parallel_sum(numbers: Vec<u64>, workers: usize) -> u64 {
     todo!()
 }
@@ -39,5 +39,44 @@ mod tests {
     #[should_panic(expected = "at least one worker")]
     fn parallel_sum_rejects_zero_workers() {
         parallel_sum(vec![1], 0);
+    }
+
+    #[test]
+    fn parallel_sum_of_one_number() {
+        assert_eq!(parallel_sum(vec![7], 1), 7);
+        assert_eq!(parallel_sum(vec![7], 4), 7);
+    }
+
+    #[test]
+    fn parallel_sum_with_as_many_workers_as_numbers() {
+        assert_eq!(parallel_sum(vec![5, 6, 7, 8], 4), 26);
+    }
+
+    #[test]
+    fn parallel_sum_counts_the_numbers_left_over_by_an_uneven_split() {
+        for workers in 1..=12 {
+            assert_eq!(
+                parallel_sum((1..=10).collect(), workers),
+                55,
+                "with {workers} workers"
+            );
+        }
+    }
+
+    #[test]
+    fn parallel_sum_does_not_overflow_below_u64_max() {
+        assert_eq!(parallel_sum(vec![u64::MAX - 3, 1, 1, 1], 2), u64::MAX);
+        assert_eq!(parallel_sum(vec![u64::MAX, 0], 2), u64::MAX);
+    }
+
+    #[test]
+    fn parallel_sum_keeps_partial_sums_beyond_u32() {
+        let big = u32::MAX as u64;
+        assert_eq!(parallel_sum(vec![big, big, big, big], 2), 4 * big);
+    }
+
+    #[test]
+    fn parallel_sum_of_zeros_is_zero() {
+        assert_eq!(parallel_sum(vec![0; 9], 3), 0);
     }
 }

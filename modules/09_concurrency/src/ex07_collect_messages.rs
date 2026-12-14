@@ -30,4 +30,38 @@ mod tests {
     fn no_threads_no_messages() {
         assert!(collect_messages(0).is_empty());
     }
+
+    #[test]
+    fn one_thread_leaves_one_message() {
+        assert_eq!(collect_messages(1), vec!["hello from 0"]);
+    }
+
+    #[test]
+    fn messages_are_sorted_as_text() {
+        let messages = collect_messages(12);
+        assert_eq!(
+            messages,
+            vec![
+                "hello from 0",
+                "hello from 1",
+                "hello from 10",
+                "hello from 11",
+                "hello from 2",
+                "hello from 3",
+                "hello from 4",
+                "hello from 5",
+                "hello from 6",
+                "hello from 7",
+                "hello from 8",
+                "hello from 9",
+            ]
+        );
+    }
+
+    #[test]
+    fn messages_of_many_threads_are_all_different_and_present() {
+        let mut expected: Vec<String> = (0..50).map(|i| format!("hello from {i}")).collect();
+        expected.sort();
+        assert_eq!(collect_messages(50), expected);
+    }
 }
