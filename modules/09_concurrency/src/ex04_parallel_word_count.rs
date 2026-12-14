@@ -33,7 +33,7 @@ mod tests {
         }
     }
 
-    #[test]
+    #[test_guard::test]
     fn word_count_merges_all_texts() {
         let texts = vec!["a b a".to_string(), "B c".to_string(), "a".to_string()];
         let counts = within_timeout(move || parallel_word_count(texts));
@@ -49,7 +49,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn word_count_of_no_text() {
         assert!(within_timeout(|| parallel_word_count(vec![])).is_empty());
     }
@@ -67,17 +67,17 @@ mod tests {
         items.iter().map(|(w, n)| (w.to_string(), *n)).collect()
     }
 
-    #[test]
+    #[test_guard::test]
     fn word_count_of_one_text() {
         assert_eq!(count(&["x y x"]), entries(&[("x", 2), ("y", 1)]));
     }
 
-    #[test]
+    #[test_guard::test]
     fn word_count_ignores_case_within_a_text() {
         assert_eq!(count(&["Go go GO gO"]), entries(&[("go", 4)]));
     }
 
-    #[test]
+    #[test_guard::test]
     fn word_count_splits_on_any_whitespace_and_repeated_separators() {
         assert_eq!(
             count(&["  a\tb\n\nc   a  "]),
@@ -85,23 +85,23 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn word_count_of_blank_texts_is_empty() {
         assert!(count(&["", "   ", "\n\t"]).is_empty());
     }
 
-    #[test]
+    #[test_guard::test]
     fn word_count_ignores_case_of_non_ascii_words() {
         assert_eq!(count(&["École école", "ÉCOLE"]), entries(&[("école", 3)]));
     }
 
-    #[test]
+    #[test_guard::test]
     fn word_count_adds_the_same_word_from_many_texts() {
         let texts = vec!["w w"; 25];
         assert_eq!(count(&texts), entries(&[("w", 50)]));
     }
 
-    #[test]
+    #[test_guard::test]
     fn word_count_keeps_words_of_different_texts_apart() {
         assert_eq!(
             count(&["one", "two", "three"]),
@@ -109,7 +109,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn word_count_of_a_text_after_blank_ones_is_not_lost() {
         assert_eq!(count(&["", "z", ""]), entries(&[("z", 1)]));
     }

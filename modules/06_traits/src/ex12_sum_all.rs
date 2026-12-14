@@ -59,51 +59,51 @@ mod tests {
         }
     }
 
-    #[test]
+    #[test_guard::test]
     fn sum_of_integers() {
         assert_eq!(sum_all(&[1, 2, 3]), 6);
     }
 
-    #[test]
+    #[test_guard::test]
     fn sum_of_floats() {
         assert_eq!(sum_all(&[0.5, 0.25]), 0.75);
     }
 
-    #[test]
+    #[test_guard::test]
     fn sum_of_a_custom_type() {
         assert_eq!(sum_all(&[Minutes(30), Minutes(45)]), Minutes(75));
     }
 
-    #[test]
+    #[test_guard::test]
     fn sum_of_nothing_is_the_default() {
         assert_eq!(sum_all::<Minutes>(&[]), Minutes(0));
     }
 
-    #[test]
+    #[test_guard::test]
     fn sum_of_nothing_is_zero_for_numbers() {
         assert_eq!(sum_all::<i32>(&[]), 0);
         assert_eq!(sum_all::<f64>(&[]), 0.0);
         assert_eq!(sum_all::<u8>(&[]), 0);
     }
 
-    #[test]
+    #[test_guard::test]
     fn sum_of_a_single_element() {
         assert_eq!(sum_all(&[42]), 42);
         assert_eq!(sum_all(&[Minutes(7)]), Minutes(7));
     }
 
-    #[test]
+    #[test_guard::test]
     fn sum_of_negative_numbers() {
         assert_eq!(sum_all(&[-1, -2, -3]), -6);
         assert_eq!(sum_all(&[5, -5]), 0);
     }
 
-    #[test]
+    #[test_guard::test]
     fn sum_includes_the_first_and_the_last_element() {
         assert_eq!(sum_all(&[1000, 10, 1]), 1011);
     }
 
-    #[test]
+    #[test_guard::test]
     fn sum_of_other_integer_types() {
         assert_eq!(sum_all(&[200u8, 55]), 255u8);
         assert_eq!(sum_all(&[1u64 << 40, 1u64 << 40]), 1u64 << 41);
@@ -111,12 +111,12 @@ mod tests {
         assert_eq!(sum_all(&[1i128 << 100, 1]), (1i128 << 100) + 1);
     }
 
-    #[test]
+    #[test_guard::test]
     fn sum_of_negative_floats() {
         assert_eq!(sum_all(&[-0.5, -0.25, 1.0]), 0.25);
     }
 
-    #[test]
+    #[test_guard::test]
     fn sum_of_a_user_defined_struct() {
         let points = [
             Point3 { x: 1, y: 2, z: 3 },
@@ -136,20 +136,20 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn sum_starts_from_the_default_value() {
         assert_eq!(sum_all::<Offset>(&[]), Offset(100));
         assert_eq!(sum_all(&[Offset(1)]), Offset(101));
         assert_eq!(sum_all(&[Offset(1), Offset(2)]), Offset(103));
     }
 
-    #[test]
+    #[test_guard::test]
     fn sum_of_a_long_slice() {
         let items: Vec<u64> = (1..=1000).collect();
         assert_eq!(sum_all(&items), 500_500);
     }
 
-    #[test]
+    #[test_guard::test]
     fn sum_does_not_modify_the_slice() {
         let items = [Minutes(1), Minutes(2)];
         sum_all(&items);

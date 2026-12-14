@@ -39,14 +39,14 @@ impl Account {
 mod tests {
     use super::*;
 
-    #[test]
+    #[test_guard::test]
     fn deposit_then_withdraw() {
         let mut account = Account::default();
         account.deposit(100).unwrap();
         assert_eq!(account.withdraw(30), Ok(70));
     }
 
-    #[test]
+    #[test_guard::test]
     fn zero_amounts_are_refused() {
         let mut account = Account::default();
         assert_eq!(
@@ -55,7 +55,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn overdraft_is_refused_and_explained() {
         let mut account = Account { balance: 50 };
         let error = account.withdraw(80).unwrap_err();
@@ -65,12 +65,12 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn zero_amount_message() {
         assert_eq!(BankError::ZeroAmount.to_string(), "amount must be positive");
     }
 
-    #[test]
+    #[test_guard::test]
     fn insufficient_funds_message_uses_both_numbers() {
         let error = BankError::InsufficientFunds {
             balance: 3,
@@ -82,7 +82,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn insufficient_funds_message_shows_large_numbers_in_full() {
         let error = BankError::InsufficientFunds {
             balance: 0,
@@ -94,14 +94,14 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn deposit_adds_to_the_balance() {
         let mut account = Account { balance: 5 };
         assert_eq!(account.deposit(7), Ok(()));
         assert_eq!(account.balance, 12);
     }
 
-    #[test]
+    #[test_guard::test]
     fn deposits_accumulate() {
         let mut account = Account::default();
         account.deposit(1).unwrap();
@@ -109,14 +109,14 @@ mod tests {
         assert_eq!(account.balance, 3);
     }
 
-    #[test]
+    #[test_guard::test]
     fn refused_deposit_leaves_the_balance_unchanged() {
         let mut account = Account { balance: 9 };
         assert_eq!(account.deposit(0), Err(BankError::ZeroAmount));
         assert_eq!(account.balance, 9);
     }
 
-    #[test]
+    #[test_guard::test]
     fn withdraw_updates_the_balance_and_returns_it() {
         let mut account = Account { balance: 100 };
         assert_eq!(account.withdraw(1), Ok(99));
@@ -125,13 +125,13 @@ mod tests {
         assert_eq!(account.balance, 0);
     }
 
-    #[test]
+    #[test_guard::test]
     fn withdraw_of_the_whole_balance_is_allowed() {
         let mut account = Account { balance: 50 };
         assert_eq!(account.withdraw(50), Ok(0));
     }
 
-    #[test]
+    #[test_guard::test]
     fn withdraw_of_one_more_than_the_balance_is_refused() {
         let mut account = Account { balance: 50 };
         assert_eq!(
@@ -144,7 +144,7 @@ mod tests {
         assert_eq!(account.balance, 50);
     }
 
-    #[test]
+    #[test_guard::test]
     fn withdraw_from_an_empty_account_is_refused() {
         let mut account = Account::default();
         assert_eq!(
@@ -157,7 +157,7 @@ mod tests {
         assert_eq!(account.balance, 0);
     }
 
-    #[test]
+    #[test_guard::test]
     fn zero_withdrawal_is_a_zero_amount_error_and_changes_nothing() {
         for balance in [0, 10] {
             let mut account = Account { balance };
@@ -170,7 +170,7 @@ mod tests {
         }
     }
 
-    #[test]
+    #[test_guard::test]
     fn account_works_after_a_refused_operation() {
         let mut account = Account { balance: 10 };
         account.withdraw(11).unwrap_err();
@@ -178,7 +178,7 @@ mod tests {
         assert_eq!(account.withdraw(4), Ok(6));
     }
 
-    #[test]
+    #[test_guard::test]
     fn account_handles_the_largest_balances() {
         let mut account = Account { balance: u64::MAX };
         assert_eq!(account.withdraw(1), Ok(u64::MAX - 1));

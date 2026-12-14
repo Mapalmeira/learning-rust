@@ -31,22 +31,22 @@ mod tests {
         }
     }
 
-    #[test]
+    #[test_guard::test]
     fn pipeline_squares_in_order() {
         assert_eq!(square_pipeline(vec![1, -2, 3]), vec![1, 4, 9]);
     }
 
-    #[test]
+    #[test_guard::test]
     fn pipeline_of_no_input() {
         assert_eq!(square_pipeline(vec![]), Vec::<i32>::new());
     }
 
-    #[test]
+    #[test_guard::test]
     fn pipeline_of_one_input() {
         assert_eq!(within_timeout(|| square_pipeline(vec![7])), vec![49]);
     }
 
-    #[test]
+    #[test_guard::test]
     fn pipeline_keeps_duplicates_and_zero() {
         assert_eq!(
             within_timeout(|| square_pipeline(vec![0, 3, 3, -3, 0])),
@@ -54,14 +54,14 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn pipeline_keeps_the_order_of_many_inputs() {
         let inputs: Vec<i32> = (-500..500).collect();
         let expected: Vec<i32> = inputs.iter().map(|x| x * x).collect();
         assert_eq!(within_timeout(move || square_pipeline(inputs)), expected);
     }
 
-    #[test]
+    #[test_guard::test]
     fn pipeline_handles_the_largest_square_that_fits() {
         assert_eq!(
             within_timeout(|| square_pipeline(vec![46_340, -46_340])),
@@ -69,7 +69,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn pipeline_returns_without_hanging() {
         assert_eq!(within_timeout(|| square_pipeline(vec![2, 3])), vec![4, 9]);
     }

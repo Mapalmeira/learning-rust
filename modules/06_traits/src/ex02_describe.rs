@@ -41,34 +41,34 @@ mod tests {
         item.describe()
     }
 
-    #[test]
+    #[test_guard::test]
     fn dog_name() {
         assert_eq!(Dog.name(), "a dog");
     }
 
-    #[test]
+    #[test_guard::test]
     fn dog_uses_the_default_description() {
         assert_eq!(Dog.describe(), "This is a dog.");
     }
 
-    #[test]
+    #[test_guard::test]
     fn cat_name() {
         assert_eq!(Cat { lives: 9 }.name(), "a cat");
     }
 
-    #[test]
+    #[test_guard::test]
     fn cat_overrides_the_description() {
         assert_eq!(Cat { lives: 9 }.describe(), "A cat with 9 lives.");
     }
 
-    #[test]
+    #[test_guard::test]
     fn cat_name_does_not_depend_on_its_lives() {
         for lives in [0u8, 1, 9, u8::MAX] {
             assert_eq!(Cat { lives }.name(), "a cat", "lives = {lives}");
         }
     }
 
-    #[test]
+    #[test_guard::test]
     fn cat_description_shows_the_number_of_lives() {
         let cases = [
             (0u8, "A cat with 0 lives."),
@@ -81,13 +81,13 @@ mod tests {
         }
     }
 
-    #[test]
+    #[test_guard::test]
     fn descriptions_through_a_generic_function() {
         assert_eq!(describe_generic(&Dog), "This is a dog.");
         assert_eq!(describe_generic(&Cat { lives: 3 }), "A cat with 3 lives.");
     }
 
-    #[test]
+    #[test_guard::test]
     fn descriptions_through_trait_objects() {
         let animals: Vec<Box<dyn Describe>> = vec![Box::new(Cat { lives: 2 }), Box::new(Dog)];
         let descriptions: Vec<String> = animals.iter().map(|a| a.describe()).collect();

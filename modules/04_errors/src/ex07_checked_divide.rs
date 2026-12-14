@@ -25,7 +25,7 @@ impl fmt::Display for DivideError {
 mod tests {
     use super::*;
 
-    #[test]
+    #[test_guard::test]
     fn divide_truncates_towards_zero() {
         assert_eq!(
             (checked_divide(7, 2), checked_divide(-7, 2)),
@@ -33,17 +33,17 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn divide_by_zero_is_an_error() {
         assert_eq!(checked_divide(1, 0), Err(DivideError::DivideByZero));
     }
 
-    #[test]
+    #[test_guard::test]
     fn smallest_number_by_minus_one_overflows() {
         assert_eq!(checked_divide(i32::MIN, -1), Err(DivideError::Overflow));
     }
 
-    #[test]
+    #[test_guard::test]
     fn divide_errors_are_printable() {
         assert_eq!(
             (
@@ -57,7 +57,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn divide_exact_results() {
         let cases = [
             (6, 3, 2),
@@ -75,7 +75,7 @@ mod tests {
         }
     }
 
-    #[test]
+    #[test_guard::test]
     fn divide_truncates_towards_zero_for_every_sign() {
         let cases = [
             (7, 2, 3),
@@ -91,7 +91,7 @@ mod tests {
         }
     }
 
-    #[test]
+    #[test_guard::test]
     fn divide_by_zero_wins_for_every_dividend() {
         for a in [0, 1, -1, i32::MAX, i32::MIN] {
             assert_eq!(
@@ -102,12 +102,12 @@ mod tests {
         }
     }
 
-    #[test]
+    #[test_guard::test]
     fn largest_number_by_minus_one_does_not_overflow() {
         assert_eq!(checked_divide(i32::MAX, -1), Ok(-i32::MAX));
     }
 
-    #[test]
+    #[test_guard::test]
     fn smallest_number_by_other_divisors_does_not_overflow() {
         assert_eq!(checked_divide(i32::MIN, 1), Ok(i32::MIN));
         assert_eq!(checked_divide(i32::MIN, 2), Ok(-1_073_741_824));
@@ -115,19 +115,19 @@ mod tests {
         assert_eq!(checked_divide(i32::MIN, i32::MAX), Ok(-1));
     }
 
-    #[test]
+    #[test_guard::test]
     fn divide_by_the_extremes() {
         assert_eq!(checked_divide(1, i32::MIN), Ok(0));
         assert_eq!(checked_divide(i32::MAX, i32::MAX), Ok(1));
         assert_eq!(checked_divide(-1, i32::MIN), Ok(0));
     }
 
-    #[test]
+    #[test_guard::test]
     fn divide_by_zero_message() {
         assert_eq!(DivideError::DivideByZero.to_string(), "division by zero");
     }
 
-    #[test]
+    #[test_guard::test]
     fn overflow_message() {
         assert_eq!(DivideError::Overflow.to_string(), "division overflowed");
     }

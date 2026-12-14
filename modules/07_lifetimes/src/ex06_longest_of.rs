@@ -9,23 +9,23 @@ pub fn longest_of<'a>(words: &[&'a str]) -> Option<&'a str> {
 mod tests {
     use super::*;
 
-    #[test]
+    #[test_guard::test]
     fn longest_of_several_words() {
         assert_eq!(longest_of(&["a", "abc", "ab"]), Some("abc"));
     }
 
-    #[test]
+    #[test_guard::test]
     fn longest_of_prefers_the_first_on_a_tie() {
         let words = ["ab", "cd"];
         assert!(std::ptr::eq(longest_of(&words).unwrap(), words[0]));
     }
 
-    #[test]
+    #[test_guard::test]
     fn longest_of_nothing() {
         assert_eq!(longest_of(&[]), None);
     }
 
-    #[test]
+    #[test_guard::test]
     fn result_outlives_the_slice() {
         let text = String::from("short longest mid");
         let result = {
@@ -35,45 +35,45 @@ mod tests {
         assert_eq!(result, Some("longest"));
     }
 
-    #[test]
+    #[test_guard::test]
     fn longest_of_a_single_word() {
         assert_eq!(longest_of(&["only"]), Some("only"));
     }
 
-    #[test]
+    #[test_guard::test]
     fn longest_of_a_single_empty_word() {
         assert_eq!(longest_of(&[""]), Some(""));
     }
 
-    #[test]
+    #[test_guard::test]
     fn longest_of_when_the_first_is_longest() {
         assert_eq!(longest_of(&["abc", "a", "ab"]), Some("abc"));
     }
 
-    #[test]
+    #[test_guard::test]
     fn longest_of_when_the_last_is_longest() {
         assert_eq!(longest_of(&["a", "ab", "abc"]), Some("abc"));
     }
 
-    #[test]
+    #[test_guard::test]
     fn longest_of_a_tie_in_the_middle_keeps_the_earlier_one() {
         let words = ["a", "bb", "cc", "d"];
         assert!(std::ptr::eq(longest_of(&words).unwrap(), words[1]));
     }
 
-    #[test]
+    #[test_guard::test]
     fn longest_of_a_tie_with_the_last_keeps_the_earlier_one() {
         let words = ["abc", "x", "def"];
         assert!(std::ptr::eq(longest_of(&words).unwrap(), words[0]));
     }
 
-    #[test]
+    #[test_guard::test]
     fn longest_of_all_empty_words_is_the_first() {
         let words = ["", "", ""];
         assert!(std::ptr::eq(longest_of(&words).unwrap(), words[0]));
     }
 
-    #[test]
+    #[test_guard::test]
     fn longest_of_measures_bytes_not_characters() {
         assert_eq!(longest_of(&["abc", "é→", "ab"]), Some("é→"));
         assert_eq!(longest_of(&["é", "a"]), Some("é"));
@@ -81,7 +81,7 @@ mod tests {
         assert!(std::ptr::eq(longest_of(&words).unwrap(), words[0]));
     }
 
-    #[test]
+    #[test_guard::test]
     fn longest_of_returns_the_original_slice_not_a_copy() {
         let text = String::from("aa bbb c");
         let words: Vec<&str> = text.split(' ').collect();

@@ -20,13 +20,13 @@ impl From<ParseIntError> for PointError {
 mod tests {
     use super::*;
 
-    #[test]
+    #[test_guard::test]
     fn conversion_wraps_the_parse_error() {
         let error = "x".parse::<i32>().unwrap_err();
         assert_eq!(PointError::from(error.clone()), PointError::Number(error));
     }
 
-    #[test]
+    #[test_guard::test]
     fn conversion_keeps_each_kind_of_parse_error() {
         let errors = [
             "".parse::<i32>().unwrap_err(),
@@ -39,13 +39,13 @@ mod tests {
         }
     }
 
-    #[test]
+    #[test_guard::test]
     fn conversion_is_not_the_format_error() {
         let error = "x".parse::<i32>().unwrap_err();
         assert_ne!(PointError::from(error), PointError::Format);
     }
 
-    #[test]
+    #[test_guard::test]
     fn conversion_is_usable_through_the_question_mark() {
         fn parse(text: &str) -> Result<i32, PointError> {
             Ok(text.parse::<i32>()?)

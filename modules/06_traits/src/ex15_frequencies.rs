@@ -16,34 +16,34 @@ mod tests {
         Spades,
     }
 
-    #[test]
+    #[test_guard::test]
     fn frequencies_of_characters() {
         let counts = frequencies(&['a', 'b', 'a']);
         assert_eq!((counts[&'a'], counts[&'b'], counts.len()), (2, 1, 2));
     }
 
-    #[test]
+    #[test_guard::test]
     fn frequencies_of_strings() {
         let words = ["x".to_string(), "y".to_string(), "x".to_string()];
         assert_eq!(frequencies(&words)["x"], 2);
     }
 
-    #[test]
+    #[test_guard::test]
     fn frequencies_of_nothing() {
         assert!(frequencies::<i32>(&[]).is_empty());
     }
 
-    #[test]
+    #[test_guard::test]
     fn frequencies_of_a_single_element() {
         assert_eq!(frequencies(&[7]), HashMap::from([(7, 1)]));
     }
 
-    #[test]
+    #[test_guard::test]
     fn frequencies_of_identical_elements() {
         assert_eq!(frequencies(&[4, 4, 4, 4]), HashMap::from([(4, 4)]));
     }
 
-    #[test]
+    #[test_guard::test]
     fn frequencies_of_distinct_elements() {
         assert_eq!(
             frequencies(&[1, 2, 3]),
@@ -51,7 +51,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn frequencies_do_not_depend_on_the_position_of_the_elements() {
         assert_eq!(frequencies(&[1, 1, 2, 2, 2]), frequencies(&[2, 1, 2, 1, 2]));
         assert_eq!(
@@ -60,7 +60,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn frequencies_of_negative_numbers() {
         assert_eq!(
             frequencies(&[-1, 1, -1, 0]),
@@ -68,7 +68,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn frequencies_of_string_slices_are_case_sensitive() {
         assert_eq!(
             frequencies(&["Go", "go", "Go"]),
@@ -76,7 +76,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn frequencies_of_the_empty_string() {
         assert_eq!(
             frequencies(&["", "a", ""]),
@@ -84,7 +84,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn frequencies_of_chars_beyond_ascii() {
         assert_eq!(
             frequencies(&['é', 'e', 'é', '日']),
@@ -92,7 +92,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn frequencies_of_tuples_and_booleans() {
         assert_eq!(
             frequencies(&[(1, 'a'), (1, 'b'), (1, 'a')]),
@@ -104,7 +104,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn frequencies_of_a_user_defined_type() {
         let cards = [Suit::Hearts, Suit::Spades, Suit::Hearts];
         assert_eq!(
@@ -113,7 +113,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn frequencies_of_a_long_slice() {
         let items: Vec<u32> = (0..1000).map(|n| n % 7).collect();
         let counts = frequencies(&items);
@@ -123,7 +123,7 @@ mod tests {
         assert_eq!(counts[&6], 142);
     }
 
-    #[test]
+    #[test_guard::test]
     fn frequencies_do_not_consume_the_input() {
         let words = vec!["a".to_string(), "b".to_string()];
         frequencies(&words);

@@ -29,7 +29,7 @@ mod tests {
         }
     }
 
-    #[test]
+    #[test_guard::test]
     fn all_values_arrive() {
         assert_eq!(
             within_timeout(|| multi_producer(2, 3)),
@@ -37,32 +37,32 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn many_producers() {
         assert_eq!(within_timeout(|| multi_producer(20, 50)).len(), 1000);
     }
 
-    #[test]
+    #[test_guard::test]
     fn no_producers_nothing_received() {
         assert!(within_timeout(|| multi_producer(0, 10)).is_empty());
     }
 
-    #[test]
+    #[test_guard::test]
     fn one_producer_with_one_value() {
         assert_eq!(within_timeout(|| multi_producer(1, 1)), vec![1]);
     }
 
-    #[test]
+    #[test_guard::test]
     fn producers_that_send_nothing() {
         assert!(within_timeout(|| multi_producer(3, 0)).is_empty());
     }
 
-    #[test]
+    #[test_guard::test]
     fn two_producers_with_one_value_each() {
         assert_eq!(within_timeout(|| multi_producer(2, 1)), vec![1, 1001]);
     }
 
-    #[test]
+    #[test_guard::test]
     fn values_of_three_producers_are_sorted() {
         assert_eq!(
             within_timeout(|| multi_producer(3, 2)),
@@ -70,7 +70,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn many_producers_deliver_every_value_once() {
         let mut expected = Vec::new();
         for p in 0..20 {
@@ -81,7 +81,7 @@ mod tests {
         assert_eq!(within_timeout(|| multi_producer(20, 50)), expected);
     }
 
-    #[test]
+    #[test_guard::test]
     fn no_producers_and_no_values() {
         assert!(within_timeout(|| multi_producer(0, 0)).is_empty());
     }

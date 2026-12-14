@@ -24,52 +24,52 @@ pub fn parse_age(text: &str) -> Result<u8, AgeError> {
 mod tests {
     use super::*;
 
-    #[test]
+    #[test_guard::test]
     fn age_from_plain_number() {
         assert_eq!(parse_age("42"), Ok(42));
     }
 
-    #[test]
+    #[test_guard::test]
     fn age_ignores_surrounding_spaces() {
         assert_eq!(parse_age(" 7 "), Ok(7));
     }
 
-    #[test]
+    #[test_guard::test]
     fn age_accepts_the_maximum() {
         assert_eq!(parse_age("150"), Ok(150));
     }
 
-    #[test]
+    #[test_guard::test]
     fn age_rejects_text() {
         assert_eq!(parse_age("abc"), Err(AgeError::NotANumber));
     }
 
-    #[test]
+    #[test_guard::test]
     fn age_rejects_negative_numbers() {
         assert_eq!(parse_age("-3"), Err(AgeError::Negative));
     }
 
-    #[test]
+    #[test_guard::test]
     fn age_rejects_numbers_above_the_maximum() {
         assert_eq!(parse_age("200"), Err(AgeError::TooOld(200)));
     }
 
-    #[test]
+    #[test_guard::test]
     fn age_accepts_the_minimum() {
         assert_eq!(parse_age("0"), Ok(0));
     }
 
-    #[test]
+    #[test_guard::test]
     fn age_rejects_one_above_the_maximum() {
         assert_eq!(parse_age("151"), Err(AgeError::TooOld(151)));
     }
 
-    #[test]
+    #[test_guard::test]
     fn age_rejects_minus_one() {
         assert_eq!(parse_age("-1"), Err(AgeError::Negative));
     }
 
-    #[test]
+    #[test_guard::test]
     fn age_above_u8_is_too_old_not_not_a_number() {
         let cases = [
             ("255", 255),
@@ -87,7 +87,7 @@ mod tests {
         }
     }
 
-    #[test]
+    #[test_guard::test]
     fn age_below_i8_is_negative_not_not_a_number() {
         for text in [
             "-128",
@@ -100,7 +100,7 @@ mod tests {
         }
     }
 
-    #[test]
+    #[test_guard::test]
     fn age_accepts_a_leading_plus_sign() {
         assert_eq!(parse_age("+5"), Ok(5));
         assert_eq!(parse_age("+0"), Ok(0));
@@ -108,14 +108,14 @@ mod tests {
         assert_eq!(parse_age("+151"), Err(AgeError::TooOld(151)));
     }
 
-    #[test]
+    #[test_guard::test]
     fn age_rejects_a_sign_without_digits_or_two_signs() {
         for text in ["+", "-", "+-5", "-+5", "++5", "--5", "+ 5"] {
             assert_eq!(parse_age(text), Err(AgeError::NotANumber), "input {text:?}");
         }
     }
 
-    #[test]
+    #[test_guard::test]
     fn age_beyond_i64_is_not_a_number() {
         for text in [
             "9223372036854775808",
@@ -127,14 +127,14 @@ mod tests {
         }
     }
 
-    #[test]
+    #[test_guard::test]
     fn age_rejects_text_that_is_not_an_integer() {
         for text in ["", "   ", "4 2", "1.5", "12a", "a12", "-", "٤٢", "四十二"] {
             assert_eq!(parse_age(text), Err(AgeError::NotANumber), "input {text:?}");
         }
     }
 
-    #[test]
+    #[test_guard::test]
     fn age_ignores_many_surrounding_spaces() {
         assert_eq!(parse_age("   150   "), Ok(150));
         assert_eq!(parse_age("  -3  "), Err(AgeError::Negative));

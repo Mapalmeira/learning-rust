@@ -9,12 +9,12 @@ pub fn common_prefix<'a>(a: &'a str, b: &str) -> &'a str {
 mod tests {
     use super::*;
 
-    #[test]
+    #[test_guard::test]
     fn common_prefix_of_two_words() {
         assert_eq!(common_prefix("interstellar", "internet"), "inter");
     }
 
-    #[test]
+    #[test_guard::test]
     fn one_word_is_a_prefix_of_the_other() {
         assert_eq!(
             (
@@ -25,17 +25,17 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn no_common_prefix() {
         assert_eq!(common_prefix("abc", "xyz"), "");
     }
 
-    #[test]
+    #[test_guard::test]
     fn prefix_with_multibyte_characters() {
         assert_eq!(common_prefix("ação", "açúcar"), "aç");
     }
 
-    #[test]
+    #[test_guard::test]
     fn prefix_outlives_the_second_text() {
         let a = String::from("prefix-a");
         let prefix = {
@@ -45,58 +45,58 @@ mod tests {
         assert_eq!(prefix, "prefix-");
     }
 
-    #[test]
+    #[test_guard::test]
     fn identical_strings_share_everything() {
         assert_eq!(common_prefix("same", "same"), "same");
     }
 
-    #[test]
+    #[test_guard::test]
     fn empty_strings_have_an_empty_prefix() {
         assert_eq!(common_prefix("", "abc"), "");
         assert_eq!(common_prefix("abc", ""), "");
         assert_eq!(common_prefix("", ""), "");
     }
 
-    #[test]
+    #[test_guard::test]
     fn the_prefix_may_be_a_single_character() {
         assert_eq!(common_prefix("abc", "axy"), "a");
     }
 
-    #[test]
+    #[test_guard::test]
     fn only_the_leading_run_counts() {
         assert_eq!(common_prefix("abXcd", "abYcd"), "ab");
     }
 
-    #[test]
+    #[test_guard::test]
     fn comparison_is_case_sensitive() {
         assert_eq!(common_prefix("Rust", "rust"), "");
     }
 
-    #[test]
+    #[test_guard::test]
     fn characters_with_the_same_first_byte_are_different() {
         // 'é' is C3 A9 and 'è' is C3 A8.
         assert_eq!(common_prefix("éa", "èa"), "");
         assert_eq!(common_prefix("aé", "aè"), "a");
     }
 
-    #[test]
+    #[test_guard::test]
     fn a_shared_multibyte_prefix_is_kept_whole() {
         assert_eq!(common_prefix("→→x", "→→y"), "→→");
         assert_eq!(common_prefix("🦀🦀", "🦀🦀🦀"), "🦀🦀");
     }
 
-    #[test]
+    #[test_guard::test]
     fn a_multibyte_character_against_ascii() {
         assert_eq!(common_prefix("é", "e"), "");
         assert_eq!(common_prefix("e", "é"), "");
     }
 
-    #[test]
+    #[test_guard::test]
     fn a_combining_accent_is_a_separate_character() {
         assert_eq!(common_prefix("e\u{301}x", "ey"), "e");
     }
 
-    #[test]
+    #[test_guard::test]
     fn the_prefix_is_a_slice_of_the_first_text() {
         let a = String::from("héllo");
         let b = String::from("hélium");
@@ -105,7 +105,7 @@ mod tests {
         assert_eq!(prefix.as_ptr(), a.as_ptr());
     }
 
-    #[test]
+    #[test_guard::test]
     fn the_prefix_is_the_whole_first_text_when_it_is_a_prefix_of_the_second() {
         let a = "ab";
         assert!(std::ptr::eq(common_prefix(a, "abc"), a));

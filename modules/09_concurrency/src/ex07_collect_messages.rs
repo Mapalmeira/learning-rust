@@ -14,7 +14,7 @@ pub fn collect_messages(threads: usize) -> Vec<String> {
 mod tests {
     use super::*;
 
-    #[test]
+    #[test_guard::test]
     fn every_thread_leaves_a_message() {
         assert_eq!(
             collect_messages(3),
@@ -22,22 +22,22 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn many_threads_lose_no_message() {
         assert_eq!(collect_messages(50).len(), 50);
     }
 
-    #[test]
+    #[test_guard::test]
     fn no_threads_no_messages() {
         assert!(collect_messages(0).is_empty());
     }
 
-    #[test]
+    #[test_guard::test]
     fn one_thread_leaves_one_message() {
         assert_eq!(collect_messages(1), vec!["hello from 0"]);
     }
 
-    #[test]
+    #[test_guard::test]
     fn messages_are_sorted_as_text() {
         let messages = collect_messages(12);
         assert_eq!(
@@ -59,14 +59,14 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn messages_of_many_threads_are_all_different_and_present() {
         let mut expected: Vec<String> = (0..50).map(|i| format!("hello from {i}")).collect();
         expected.sort();
         assert_eq!(collect_messages(50), expected);
     }
 
-    #[test]
+    #[test_guard::test]
     fn ten_comes_before_two_in_text_order() {
         let messages = collect_messages(11);
         let ten = messages.iter().position(|m| m == "hello from 10").unwrap();

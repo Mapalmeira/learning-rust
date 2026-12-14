@@ -28,7 +28,7 @@ mod tests {
     #[derive(Debug, PartialEq)]
     struct Token(u8);
 
-    #[test]
+    #[test_guard::test]
     fn swap_exchanges_the_values() {
         let pair = Pair {
             first: "a".to_string(),
@@ -43,7 +43,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn largest_of_numbers() {
         assert_eq!(
             *Pair {
@@ -55,7 +55,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn largest_prefers_first_on_a_tie() {
         let pair = Pair {
             first: "x".to_string(),
@@ -64,7 +64,7 @@ mod tests {
         assert!(std::ptr::eq(pair.largest(), &pair.first));
     }
 
-    #[test]
+    #[test_guard::test]
     fn swap_of_integers() {
         assert_eq!(
             Pair {
@@ -79,7 +79,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn swapping_twice_restores_the_pair() {
         let pair = Pair {
             first: 'a',
@@ -88,7 +88,7 @@ mod tests {
         assert_eq!(pair.clone().swap().swap(), pair);
     }
 
-    #[test]
+    #[test_guard::test]
     fn swap_of_equal_values_changes_nothing() {
         assert_eq!(
             Pair {
@@ -103,7 +103,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn swap_moves_values_that_cannot_be_cloned() {
         let pair = Pair {
             first: Token(1),
@@ -118,7 +118,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn swap_moves_the_same_allocations() {
         let a = Rc::new(1);
         let b = Rc::new(2);
@@ -132,7 +132,7 @@ mod tests {
         assert_eq!((Rc::strong_count(&a), Rc::strong_count(&b)), (2, 2));
     }
 
-    #[test]
+    #[test_guard::test]
     fn largest_when_the_first_is_larger() {
         let pair = Pair {
             first: 9,
@@ -142,7 +142,7 @@ mod tests {
         assert!(std::ptr::eq(pair.largest(), &pair.first));
     }
 
-    #[test]
+    #[test_guard::test]
     fn largest_returns_a_reference_to_the_second_when_it_is_larger() {
         let pair = Pair {
             first: 2,
@@ -151,7 +151,7 @@ mod tests {
         assert!(std::ptr::eq(pair.largest(), &pair.second));
     }
 
-    #[test]
+    #[test_guard::test]
     fn largest_of_negative_numbers() {
         assert_eq!(
             *Pair {
@@ -171,7 +171,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn largest_of_floats() {
         assert_eq!(
             *Pair {
@@ -191,7 +191,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn largest_of_chars_and_strings() {
         assert_eq!(
             *Pair {
@@ -208,7 +208,7 @@ mod tests {
         assert_eq!(words.largest(), "pear");
     }
 
-    #[test]
+    #[test_guard::test]
     fn largest_of_equal_numbers_is_the_first() {
         let pair = Pair {
             first: 5,
@@ -217,7 +217,7 @@ mod tests {
         assert!(std::ptr::eq(pair.largest(), &pair.first));
     }
 
-    #[test]
+    #[test_guard::test]
     fn largest_leaves_the_pair_unchanged() {
         let pair = Pair {
             first: 1,

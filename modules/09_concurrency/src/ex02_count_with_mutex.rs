@@ -13,34 +13,34 @@ pub fn count_with_mutex(threads: usize, increments: usize) -> usize {
 mod tests {
     use super::*;
 
-    #[test]
+    #[test_guard::test]
     fn mutex_counter_loses_no_increment() {
         assert_eq!(count_with_mutex(8, 1000), 8000);
     }
 
-    #[test]
+    #[test_guard::test]
     fn mutex_counter_without_threads() {
         assert_eq!(count_with_mutex(0, 1000), 0);
     }
 
-    #[test]
+    #[test_guard::test]
     fn mutex_counter_of_one_thread_and_one_increment() {
         assert_eq!(count_with_mutex(1, 1), 1);
     }
 
-    #[test]
+    #[test_guard::test]
     fn mutex_counter_without_increments() {
         assert_eq!(count_with_mutex(5, 0), 0);
     }
 
-    #[test]
+    #[test_guard::test]
     fn mutex_counter_multiplies_threads_by_increments() {
         assert_eq!(count_with_mutex(3, 5), 15);
         assert_eq!(count_with_mutex(5, 3), 15);
         assert_eq!(count_with_mutex(1, 1000), 1000);
     }
 
-    #[test]
+    #[test_guard::test]
     fn mutex_counter_with_many_threads() {
         assert_eq!(count_with_mutex(100, 100), 10_000);
     }

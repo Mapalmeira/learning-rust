@@ -9,12 +9,12 @@ pub fn get_at(numbers: &[i32], index: usize) -> Result<i32, String> {
 mod tests {
     use super::*;
 
-    #[test]
+    #[test_guard::test]
     fn element_inside_the_slice() {
         assert_eq!(get_at(&[10, 20, 30], 1), Ok(20));
     }
 
-    #[test]
+    #[test_guard::test]
     fn index_past_the_end() {
         assert_eq!(
             get_at(&[10, 20, 30], 3),
@@ -22,18 +22,18 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn empty_slice_has_no_element() {
         assert!(get_at(&[], 0).is_err());
     }
 
-    #[test]
+    #[test_guard::test]
     fn first_and_last_elements() {
         let numbers = [10, 20, 30];
         assert_eq!((get_at(&numbers, 0), get_at(&numbers, 2)), (Ok(10), Ok(30)));
     }
 
-    #[test]
+    #[test_guard::test]
     fn single_element_slice() {
         assert_eq!(get_at(&[-5], 0), Ok(-5));
         assert_eq!(
@@ -42,14 +42,14 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn elements_keep_their_sign_and_extreme_values() {
         let numbers = [i32::MIN, 0, i32::MAX];
         assert_eq!(get_at(&numbers, 0), Ok(i32::MIN));
         assert_eq!(get_at(&numbers, 2), Ok(i32::MAX));
     }
 
-    #[test]
+    #[test_guard::test]
     fn message_of_an_empty_slice() {
         assert_eq!(
             get_at(&[], 0),
@@ -57,7 +57,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn message_names_the_index_and_the_length_in_that_order() {
         assert_eq!(
             get_at(&[1, 2], 7),
@@ -65,7 +65,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn message_for_the_largest_index() {
         assert_eq!(
             get_at(&[1, 2, 3], usize::MAX),

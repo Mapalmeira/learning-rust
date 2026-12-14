@@ -10,7 +10,7 @@ pub fn parse_bool(text: &str) -> Result<bool, String> {
 mod tests {
     use super::*;
 
-    #[test]
+    #[test_guard::test]
     fn yes_answers() {
         assert_eq!(
             (parse_bool("yes"), parse_bool(" Y "), parse_bool("TRUE")),
@@ -18,7 +18,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn no_answers() {
         assert_eq!(
             (parse_bool("No"), parse_bool("false")),
@@ -26,7 +26,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn other_text_is_an_error() {
         assert_eq!(
             parse_bool("  maybe "),
@@ -34,7 +34,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn every_accepted_word_in_any_case() {
         let yes = [
             "yes", "Yes", "YES", "yEs", "y", "Y", "true", "True", "TRUE", "tRuE",
@@ -50,14 +50,14 @@ mod tests {
         }
     }
 
-    #[test]
+    #[test_guard::test]
     fn answers_are_trimmed_before_matching() {
         assert_eq!(parse_bool("   no"), Ok(false));
         assert_eq!(parse_bool("yes   "), Ok(true));
         assert_eq!(parse_bool("  false  "), Ok(false));
     }
 
-    #[test]
+    #[test_guard::test]
     fn error_message_keeps_the_case_of_the_input() {
         assert_eq!(
             parse_bool(" Maybe "),
@@ -65,7 +65,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn empty_text_is_an_error() {
         assert_eq!(
             parse_bool(""),
@@ -73,7 +73,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn whitespace_only_text_is_an_error_with_empty_text() {
         assert_eq!(
             parse_bool("   "),
@@ -81,7 +81,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn near_misses_are_errors() {
         for text in [
             "ye",
@@ -105,7 +105,7 @@ mod tests {
         }
     }
 
-    #[test]
+    #[test_guard::test]
     fn error_message_shows_non_ascii_text_unchanged() {
         assert_eq!(
             parse_bool(" sí "),

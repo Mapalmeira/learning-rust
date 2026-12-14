@@ -15,17 +15,17 @@ impl fmt::Display for AgeError {
 mod tests {
     use super::*;
 
-    #[test]
+    #[test_guard::test]
     fn display_not_a_number() {
         assert_eq!(AgeError::NotANumber.to_string(), "not a number");
     }
 
-    #[test]
+    #[test_guard::test]
     fn display_negative() {
         assert_eq!(AgeError::Negative.to_string(), "age cannot be negative");
     }
 
-    #[test]
+    #[test_guard::test]
     fn display_too_old() {
         assert_eq!(
             AgeError::TooOld(200).to_string(),
@@ -33,7 +33,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn display_too_old_shows_the_rejected_number() {
         assert_eq!(
             AgeError::TooOld(151).to_string(),
@@ -41,7 +41,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn display_too_old_shows_a_huge_number_in_full() {
         assert_eq!(
             AgeError::TooOld(i64::MAX).to_string(),
@@ -49,7 +49,7 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn display_works_through_format_macro() {
         assert_eq!(
             format!("error: {}", AgeError::Negative),

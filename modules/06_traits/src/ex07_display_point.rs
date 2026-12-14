@@ -30,29 +30,29 @@ pub fn format_points(points: &[Point]) -> String {
 mod tests {
     use super::*;
 
-    #[test]
+    #[test_guard::test]
     fn point_is_printed_with_parentheses() {
         assert_eq!(Point { x: 3, y: -4 }.to_string(), "(3, -4)");
     }
 
-    #[test]
+    #[test_guard::test]
     fn point_from_a_tuple() {
         let point: Point = (1, 2).into();
         assert_eq!(point, Point { x: 1, y: 2 });
     }
 
-    #[test]
+    #[test_guard::test]
     fn list_of_points_is_printed() {
         let points = [Point::from((1, 2)), Point::from((3, 4))];
         assert_eq!(format_points(&points), "[(1, 2), (3, 4)]");
     }
 
-    #[test]
+    #[test_guard::test]
     fn empty_list_of_points() {
         assert_eq!(format_points(&[]), "[]");
     }
 
-    #[test]
+    #[test_guard::test]
     fn point_display_for_several_values() {
         let cases = [
             ((0, 0), "(0, 0)"),
@@ -67,20 +67,20 @@ mod tests {
         }
     }
 
-    #[test]
+    #[test_guard::test]
     fn point_display_works_inside_format_strings() {
         let point = Point { x: 1, y: 2 };
         assert_eq!(format!("at {point}!"), "at (1, 2)!");
         assert_eq!(format!("{}", point), "(1, 2)");
     }
 
-    #[test]
+    #[test_guard::test]
     fn point_from_a_tuple_keeps_the_order_of_the_coordinates() {
         let point = Point::from((7, -9));
         assert_eq!((point.x, point.y), (7, -9));
     }
 
-    #[test]
+    #[test_guard::test]
     fn point_from_a_tuple_with_extreme_values() {
         let point: Point = (i32::MIN, i32::MAX).into();
         assert_eq!(
@@ -92,12 +92,12 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn list_with_a_single_point_has_no_separator() {
         assert_eq!(format_points(&[Point { x: 1, y: 2 }]), "[(1, 2)]");
     }
 
-    #[test]
+    #[test_guard::test]
     fn list_of_three_points_separates_them_with_comma_and_space() {
         let points = [
             Point::from((1, 2)),
@@ -107,13 +107,13 @@ mod tests {
         assert_eq!(format_points(&points), "[(1, 2), (-3, 4), (0, 0)]");
     }
 
-    #[test]
+    #[test_guard::test]
     fn list_keeps_the_order_of_the_points() {
         let points = [Point::from((3, 4)), Point::from((1, 2))];
         assert_eq!(format_points(&points), "[(3, 4), (1, 2)]");
     }
 
-    #[test]
+    #[test_guard::test]
     fn list_repeats_equal_points() {
         let p = Point { x: 1, y: 1 };
         assert_eq!(format_points(&[p, p]), "[(1, 1), (1, 1)]");

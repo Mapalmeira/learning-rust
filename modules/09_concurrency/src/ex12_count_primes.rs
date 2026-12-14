@@ -14,12 +14,12 @@ pub fn count_primes(limit: u32, workers: usize) -> usize {
 mod tests {
     use super::*;
 
-    #[test]
+    #[test_guard::test]
     fn primes_below_one_hundred() {
         assert_eq!(count_primes(100, 4), 25);
     }
 
-    #[test]
+    #[test_guard::test]
     fn result_does_not_depend_on_the_workers() {
         assert_eq!(
             (count_primes(10_000, 1), count_primes(10_000, 7)),
@@ -27,12 +27,12 @@ mod tests {
         );
     }
 
-    #[test]
+    #[test_guard::test]
     fn no_primes_below_two() {
         assert_eq!(count_primes(2, 3), 0);
     }
 
-    #[test]
+    #[test_guard::test]
     #[should_panic(expected = "at least one worker")]
     fn zero_workers_panics() {
         count_primes(10, 0);
@@ -42,7 +42,7 @@ mod tests {
         (2..limit).filter(|n| (2..*n).all(|d| n % d != 0)).count()
     }
 
-    #[test]
+    #[test_guard::test]
     fn small_limits() {
         let table = [
             (0, 0),
@@ -60,19 +60,19 @@ mod tests {
         }
     }
 
-    #[test]
+    #[test_guard::test]
     fn the_limit_itself_is_not_counted() {
         assert_eq!(count_primes(97, 3), 24);
         assert_eq!(count_primes(98, 3), 25);
     }
 
-    #[test]
+    #[test_guard::test]
     fn squares_of_primes_are_not_primes() {
         assert_eq!(count_primes(26, 1), 9);
         assert_eq!(count_primes(50, 1), 15);
     }
 
-    #[test]
+    #[test_guard::test]
     fn matches_a_naive_count_for_every_worker_count() {
         for limit in 0..120 {
             for workers in [1, 2, 3, 5, 16] {
@@ -85,18 +85,18 @@ mod tests {
         }
     }
 
-    #[test]
+    #[test_guard::test]
     fn more_workers_than_numbers() {
         assert_eq!(count_primes(10, 100), 4);
         assert_eq!(count_primes(0, 5), 0);
     }
 
-    #[test]
+    #[test_guard::test]
     fn as_many_workers_as_numbers() {
         assert_eq!(count_primes(10, 10), 4);
     }
 
-    #[test]
+    #[test_guard::test]
     fn primes_below_one_thousand() {
         assert_eq!(count_primes(1000, 4), 168);
     }
