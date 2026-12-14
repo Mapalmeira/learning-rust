@@ -7,7 +7,7 @@ use std::thread;
 /// The threads borrow the data directly: no copies and no `Arc`.
 ///
 /// # Panics
-/// Panics when `workers` is 0, with a message that contains `at least one worker`.
+/// Panics when `workers` is 0, even when `numbers` is empty, with a message that contains `at least one worker`.
 pub fn scoped_max(numbers: &[i32], workers: usize) -> Option<i32> {
     todo!()
 }
@@ -94,5 +94,11 @@ mod tests {
         let numbers = vec![3, 1, 2];
         scoped_max(&numbers, 2);
         assert_eq!(numbers, vec![3, 1, 2]);
+    }
+
+    #[test]
+    #[should_panic(expected = "at least one worker")]
+    fn zero_workers_panics_even_without_numbers() {
+        scoped_max(&[], 0);
     }
 }

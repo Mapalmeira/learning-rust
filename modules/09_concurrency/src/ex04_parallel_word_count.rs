@@ -3,6 +3,7 @@ use std::sync::mpsc;
 use std::thread;
 
 /// Exercise 4. Counts the words of several texts at once, ignoring case.
+/// A word is a maximal run of non-whitespace characters.
 ///
 /// Start one thread per text. Each thread counts its own text and sends its `HashMap` through a channel.
 /// The main thread merges all received maps into one total.

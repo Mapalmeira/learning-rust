@@ -6,7 +6,7 @@ use std::thread;
 /// then add the partial sums.
 ///
 /// # Panics
-/// Panics when `workers` is 0, with a message that contains `at least one worker`.
+/// Panics when `workers` is 0, even when `numbers` is empty, with a message that contains `at least one worker`.
 pub fn parallel_sum(numbers: Vec<u64>, workers: usize) -> u64 {
     todo!()
 }
@@ -78,5 +78,11 @@ mod tests {
     #[test]
     fn parallel_sum_of_zeros_is_zero() {
         assert_eq!(parallel_sum(vec![0; 9], 3), 0);
+    }
+
+    #[test]
+    #[should_panic(expected = "at least one worker")]
+    fn parallel_sum_rejects_zero_workers_even_without_numbers() {
+        parallel_sum(vec![], 0);
     }
 }

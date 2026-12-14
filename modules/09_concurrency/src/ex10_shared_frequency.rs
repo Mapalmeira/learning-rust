@@ -4,6 +4,7 @@ use std::thread;
 
 /// Exercise 10. Counts the letters of all `texts` in lower case, one thread per text,
 /// with every thread updating one shared `BTreeMap<char, usize>`.
+/// Letters of any alphabet count, such as `é`; every other character is ignored.
 ///
 /// Each thread locks the shared map once, not once per letter.
 pub fn shared_frequency(texts: Vec<String>) -> BTreeMap<char, usize> {

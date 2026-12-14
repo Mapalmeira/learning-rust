@@ -3,6 +3,7 @@ use std::thread;
 
 /// Exercise 7. Starts `threads` threads; thread `i` pushes the text `"hello from <i>"` onto one shared list.
 /// Returns the list sorted, because the threads finish in any order.
+/// The list is sorted as text, so `"hello from 10"` comes before `"hello from 2"`.
 ///
 /// The list is returned without being cloned.
 pub fn collect_messages(threads: usize) -> Vec<String> {
@@ -63,5 +64,14 @@ mod tests {
         let mut expected: Vec<String> = (0..50).map(|i| format!("hello from {i}")).collect();
         expected.sort();
         assert_eq!(collect_messages(50), expected);
+    }
+
+    #[test]
+    fn ten_comes_before_two_in_text_order() {
+        let messages = collect_messages(11);
+        let ten = messages.iter().position(|m| m == "hello from 10").unwrap();
+        let two = messages.iter().position(|m| m == "hello from 2").unwrap();
+        assert!(ten < two, "{messages:?}");
+        assert_eq!(messages.len(), 11);
     }
 }
