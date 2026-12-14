@@ -60,4 +60,91 @@ mod tests {
     fn blank_duration() {
         assert_eq!(parse_duration("  ").unwrap_err().to_string(), "empty duration");
     }
+
+    #[test]
+    fn each_unit_alone() {
+        assert_eq!(
+            (parse_duration("1h"), parse_duration("1m"), parse_duration("1s")),
+            (Ok(3600), Ok(60), Ok(1))
+        );
+    }
+
+    #[test]
+    fn zero_is_a_valid_duration() {
+        assert_eq!(parse_duration("0s"), Ok(0));
+        assert_eq!(parse_duration("0h0m0s"), Ok(0));
+    }
+
+    #[test]
+    fn numbers_may_have_several_digits() {
+        assert_eq!(parse_duration("90m"), Ok(5400));
+        assert_eq!(parse_duration("100s"), Ok(100));
+        assert_eq!(parse_duration("007s"), Ok(7));
+    }
+
+    #[test]
+    fn repeated_units_add_up() {
+        assert_eq!(parse_duration("1h1h"), Ok(7200));
+        assert_eq!(parse_duration("30s30s30s"), Ok(90));
+    }
+
+    #[test]
+    fn all_three_units_together() {
+        assert_eq!(parse_duration("2h5s"), Ok(7205));
+        assert_eq!(parse_duration("1h2m3s"), Ok(3723));
+        assert_eq!(parse_duration("3s2m1h"), Ok(3723));
+    }
+
+    #[test]
+    fn results_beyond_32_bits_are_exact() {
+        assert_eq!(parse_duration("5000000000s"), Ok(5_000_000_000));
+        assert_eq!(parse_duration("2000000h"), Ok(7_200_000_000));
+    }
+
+    #[test]
+    fn surrounding_spaces_are_ignored() {
+        assert_eq!(parse_duration("   45s"), Ok(45));
+        assert_eq!(parse_duration("45s   "), Ok(45));
+    }
+
+    #[test]
+    fn empty_text_is_empty() {
+        assert_eq!(parse_duration(""), Err(DurationError::Empty));
+        assert_eq!(parse_duration("  "), Err(DurationError::Empty));
+    }
+
+    #[test]
+    fn number_without_unit_after_a_valid_part() {
+        assert_eq!(parse_duration("5"), Err(DurationError::MissingUnit));
+        assert_eq!(parse_duration("1h30"), Err(DurationError::MissingUnit));
+    }
+
+    #[test]
+    fn unknown_unit_holds_the_letter() {
+        assert_eq!(parse_duration("5x3s"), Err(DurationError::UnknownUnit('x')));
+        assert_eq!(parse_duration("1h2d"), Err(DurationError::UnknownUnit('d')));
+    }
+
+    #[test]
+    fn units_are_lower_case() {
+        assert_eq!(parse_duration("1H"), Err(DurationError::UnknownUnit('H')));
+        assert_eq!(parse_duration("1M"), Err(DurationError::UnknownUnit('M')));
+        assert_eq!(parse_duration("1S"), Err(DurationError::UnknownUnit('S')));
+    }
+
+    #[test]
+    fn unknown_unit_may_be_a_multibyte_character() {
+        let error = parse_duration("3é").unwrap_err();
+        assert_eq!(
+            (error.to_string(), error),
+            ("unknown unit 'é'".to_string(), DurationError::UnknownUnit('é'))
+        );
+    }
+
+    #[test]
+    fn display_of_each_error() {
+        assert_eq!(DurationError::Empty.to_string(), "empty duration");
+        assert_eq!(DurationError::MissingUnit.to_string(), "number without unit");
+        assert_eq!(DurationError::UnknownUnit('s').to_string(), "unknown unit 's'");
+    }
 }

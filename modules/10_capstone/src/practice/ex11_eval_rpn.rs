@@ -65,4 +65,103 @@ mod tests {
         );
         assert_eq!(RpnError::LeftOver(2).to_string(), "expected one result, found 2");
     }
+
+    #[test]
+    fn a_single_number_is_its_own_result() {
+        assert_eq!(eval_rpn("5"), Ok(5));
+        assert_eq!(eval_rpn("0"), Ok(0));
+    }
+
+    #[test]
+    fn each_operator_computes_a_op_b() {
+        assert_eq!(eval_rpn("7 2 +"), Ok(9));
+        assert_eq!(eval_rpn("7 2 -"), Ok(5));
+        assert_eq!(eval_rpn("7 2 *"), Ok(14));
+        assert_eq!(eval_rpn("7 2 /"), Ok(3));
+    }
+
+    #[test]
+    fn the_second_operand_is_the_latest() {
+        assert_eq!(eval_rpn("2 7 -"), Ok(-5));
+        assert_eq!(eval_rpn("2 8 /"), Ok(0));
+        assert_eq!(eval_rpn("1 2 3 - -"), Ok(2));
+    }
+
+    #[test]
+    fn negative_numbers_are_operands() {
+        assert_eq!(eval_rpn("-3"), Ok(-3));
+        assert_eq!(eval_rpn("-3 -4 *"), Ok(12));
+        assert_eq!(eval_rpn("1 -3 +"), Ok(-2));
+        assert_eq!(eval_rpn("-3 -"), Err(RpnError::StackUnderflow));
+    }
+
+    #[test]
+    fn a_lone_minus_is_the_subtraction_operator() {
+        assert_eq!(eval_rpn("-"), Err(RpnError::StackUnderflow));
+        assert_eq!(eval_rpn("3 2 -"), Ok(1));
+    }
+
+    #[test]
+    fn tokens_may_be_separated_by_any_whitespace() {
+        assert_eq!(eval_rpn("  3   4\t+\n"), Ok(7));
+    }
+
+    #[test]
+    fn values_beyond_32_bits_are_exact() {
+        assert_eq!(eval_rpn("3000000000 3 *"), Ok(9_000_000_000));
+    }
+
+    #[test]
+    fn deeper_expressions() {
+        assert_eq!(eval_rpn("5 1 2 + 4 * + 3 -"), Ok(14));
+        assert_eq!(eval_rpn("2 3 4 * +"), Ok(14));
+    }
+
+    #[test]
+    fn an_empty_expression_has_no_result() {
+        assert_eq!(eval_rpn(""), Err(RpnError::LeftOver(0)));
+        assert_eq!(eval_rpn("   \n"), Err(RpnError::LeftOver(0)));
+    }
+
+    #[test]
+    fn leftover_counts_the_numbers_on_the_stack() {
+        assert_eq!(eval_rpn("1 2 3"), Err(RpnError::LeftOver(3)));
+        assert_eq!(eval_rpn("1 2 + 3"), Err(RpnError::LeftOver(2)));
+    }
+
+    #[test]
+    fn an_operator_without_enough_operands_underflows() {
+        assert_eq!(eval_rpn("+"), Err(RpnError::StackUnderflow));
+        assert_eq!(eval_rpn("1 +"), Err(RpnError::StackUnderflow));
+        assert_eq!(eval_rpn("1 2 + +"), Err(RpnError::StackUnderflow));
+        assert_eq!(eval_rpn("*"), Err(RpnError::StackUnderflow));
+    }
+
+    #[test]
+    fn division_by_zero_for_any_dividend() {
+        assert_eq!(eval_rpn("0 0 /"), Err(RpnError::DivideByZero));
+        assert_eq!(eval_rpn("-5 0 /"), Err(RpnError::DivideByZero));
+        assert_eq!(eval_rpn("4 2 2 - /"), Err(RpnError::DivideByZero));
+    }
+
+    #[test]
+    fn zero_as_dividend_is_fine() {
+        assert_eq!(eval_rpn("0 5 /"), Ok(0));
+    }
+
+    #[test]
+    fn bad_tokens_keep_the_whole_token() {
+        assert_eq!(eval_rpn("12a"), Err(RpnError::BadToken("12a".to_string())));
+        assert_eq!(eval_rpn("1.5"), Err(RpnError::BadToken("1.5".to_string())));
+        assert_eq!(eval_rpn("1 2 ++"), Err(RpnError::BadToken("++".to_string())));
+        assert_eq!(eval_rpn("é"), Err(RpnError::BadToken("é".to_string())));
+    }
+
+    #[test]
+    fn display_of_each_error() {
+        assert_eq!(RpnError::StackUnderflow.to_string(), "not enough operands");
+        assert_eq!(RpnError::DivideByZero.to_string(), "division by zero");
+        assert_eq!(RpnError::LeftOver(0).to_string(), "expected one result, found 0");
+        assert_eq!(RpnError::BadToken("é".to_string()).to_string(), "bad token 'é'");
+    }
 }

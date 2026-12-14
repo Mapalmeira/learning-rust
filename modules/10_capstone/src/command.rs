@@ -180,4 +180,175 @@ mod tests {
             "wrong arguments for GET"
         );
     }
+
+    fn get(key: &str) -> Command {
+        Command::Get {
+            key: key.to_string(),
+        }
+    }
+
+    fn del(key: &str) -> Command {
+        Command::Delete {
+            key: key.to_string(),
+        }
+    }
+
+    #[test]
+    fn set_value_keeps_repeated_spaces_inside() {
+        assert_eq!("SET a x  y   z".parse(), Ok(set("a", "x  y   z")));
+    }
+
+    #[test]
+    fn set_value_ends_where_the_line_ends() {
+        assert_eq!("  SET a b c  ".parse(), Ok(set("a", "b c")));
+    }
+
+    #[test]
+    fn set_value_may_look_like_a_command() {
+        assert_eq!("SET a SET b".parse(), Ok(set("a", "SET b")));
+        assert_eq!("SET a COUNT".parse(), Ok(set("a", "COUNT")));
+    }
+
+    #[test]
+    fn set_value_is_not_changed_to_upper_case() {
+        assert_eq!("set Key Value".parse(), Ok(set("Key", "Value")));
+    }
+
+    #[test]
+    fn names_are_case_insensitive_in_any_mixture() {
+        assert_eq!("sEt a 1".parse(), Ok(set("a", "1")));
+        assert_eq!("gEt a".parse(), Ok(get("a")));
+        assert_eq!("Del a".parse(), Ok(del("a")));
+        assert_eq!("count".parse(), Ok(Command::Count));
+        assert_eq!("CoUnT".parse(), Ok(Command::Count));
+    }
+
+    #[test]
+    fn keys_keep_their_case() {
+        assert_eq!("GET Key".parse(), Ok(get("Key")));
+        assert_eq!("del KEY".parse(), Ok(del("KEY")));
+    }
+
+    #[test]
+    fn keys_and_values_may_be_unicode() {
+        assert_eq!(
+            "SET clé valeur é ü 日本".parse(),
+            Ok(set("clé", "valeur é ü 日本"))
+        );
+        assert_eq!("GET 日本".parse(), Ok(get("日本")));
+        assert_eq!("DEL ñandú".parse(), Ok(del("ñandú")));
+    }
+
+    #[test]
+    fn keys_may_contain_punctuation() {
+        assert_eq!("SET a:b=c d=e".parse(), Ok(set("a:b=c", "d=e")));
+    }
+
+    #[test]
+    fn empty_line_is_empty() {
+        assert_eq!("".parse::<Command>(), Err(ParseError::Empty));
+    }
+
+    #[test]
+    fn unknown_command_keeps_its_case() {
+        assert_eq!(
+            "fly".parse::<Command>(),
+            Err(ParseError::UnknownCommand("fly".to_string()))
+        );
+    }
+
+    #[test]
+    fn unknown_command_name_ignores_surrounding_spaces_and_arguments() {
+        assert_eq!(
+            "  Fly  away now ".parse::<Command>(),
+            Err(ParseError::UnknownCommand("Fly".to_string()))
+        );
+    }
+
+    #[test]
+    fn unknown_command_may_be_unicode() {
+        assert_eq!(
+            "Ünïcode x".parse::<Command>(),
+            Err(ParseError::UnknownCommand("Ünïcode".to_string()))
+        );
+    }
+
+    #[test]
+    fn names_must_match_completely() {
+        for line in ["GETS a", "SETA b c", "COUNTS", "G a", "DELETE a", "COUN"] {
+            assert!(
+                matches!(line.parse::<Command>(), Err(ParseError::UnknownCommand(_))),
+                "{line:?} must be an unknown command"
+            );
+        }
+    }
+
+    #[test]
+    fn bad_arguments_name_the_command_in_upper_case() {
+        assert_eq!("get".parse::<Command>(), Err(ParseError::BadArguments("GET")));
+        assert_eq!("set".parse::<Command>(), Err(ParseError::BadArguments("SET")));
+        assert_eq!("dEl".parse::<Command>(), Err(ParseError::BadArguments("DEL")));
+        assert_eq!(
+            "count x".parse::<Command>(),
+            Err(ParseError::BadArguments("COUNT"))
+        );
+    }
+
+    #[test]
+    fn set_without_arguments_is_rejected() {
+        assert_eq!("SET".parse::<Command>(), Err(ParseError::BadArguments("SET")));
+        assert_eq!(
+            "  SET   ".parse::<Command>(),
+            Err(ParseError::BadArguments("SET"))
+        );
+    }
+
+    #[test]
+    fn set_with_only_a_key_and_spaces_is_rejected() {
+        assert_eq!(
+            "SET a   ".parse::<Command>(),
+            Err(ParseError::BadArguments("SET"))
+        );
+    }
+
+    #[test]
+    fn del_with_wrong_number_of_arguments_is_rejected() {
+        assert_eq!("DEL".parse::<Command>(), Err(ParseError::BadArguments("DEL")));
+        assert_eq!(
+            "DEL a b".parse::<Command>(),
+            Err(ParseError::BadArguments("DEL"))
+        );
+    }
+
+    #[test]
+    fn get_with_three_arguments_is_rejected() {
+        assert_eq!(
+            "GET a b c".parse::<Command>(),
+            Err(ParseError::BadArguments("GET"))
+        );
+    }
+
+    #[test]
+    fn get_ignores_trailing_spaces() {
+        assert_eq!("GET a  ".parse(), Ok(get("a")));
+    }
+
+    #[test]
+    fn display_bad_arguments_for_each_command() {
+        for name in ["SET", "GET", "DEL", "COUNT"] {
+            assert_eq!(
+                ParseError::BadArguments(name).to_string(),
+                format!("wrong arguments for {name}"),
+                "command {name}"
+            );
+        }
+    }
+
+    #[test]
+    fn display_unknown_command_with_unicode() {
+        assert_eq!(
+            ParseError::UnknownCommand("é".to_string()).to_string(),
+            "unknown command 'é'"
+        );
+    }
 }

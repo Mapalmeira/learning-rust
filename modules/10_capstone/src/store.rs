@@ -201,4 +201,229 @@ mod tests {
             vec!["ERR unknown command 'oops'", "0"]
         );
     }
+
+    fn del(key: &str) -> Command {
+        Command::Delete {
+            key: key.to_string(),
+        }
+    }
+
+    #[test]
+    fn display_empty_value_is_empty_text() {
+        assert_eq!(Response::Value(String::new()).to_string(), "");
+    }
+
+    #[test]
+    fn display_value_is_printed_as_it_is() {
+        assert_eq!(
+            Response::Value("  Ada  Lovelace é ".to_string()).to_string(),
+            "  Ada  Lovelace é "
+        );
+    }
+
+    #[test]
+    fn display_count_of_zero_and_of_many() {
+        assert_eq!(Response::Count(0).to_string(), "0");
+        assert_eq!(Response::Count(1_234_567).to_string(), "1234567");
+    }
+
+    #[test]
+    fn replacing_a_value_answers_ok() {
+        let mut store = Store::new();
+        store.execute(set("a", "1"));
+        assert_eq!(store.execute(set("a", "2")), Response::Ok);
+    }
+
+    #[test]
+    fn empty_store_has_no_keys() {
+        assert_eq!(Store::new().execute(Command::Count), Response::Count(0));
+    }
+
+    #[test]
+    fn empty_value_is_a_value() {
+        let mut store = Store::new();
+        store.execute(set("a", ""));
+        assert_eq!(
+            (store.execute(get("a")), store.execute(Command::Count)),
+            (Response::Value(String::new()), Response::Count(1))
+        );
+    }
+
+    #[test]
+    fn empty_key_can_be_stored() {
+        let mut store = Store::new();
+        store.execute(set("", "x"));
+        assert_eq!(
+            (store.execute(get("")), store.execute(Command::Count)),
+            (Response::Value("x".to_string()), Response::Count(1))
+        );
+    }
+
+    #[test]
+    fn keys_are_case_sensitive() {
+        let mut store = Store::new();
+        store.execute(set("a", "1"));
+        assert_eq!(store.execute(get("A")), Response::NotFound);
+    }
+
+    #[test]
+    fn unicode_keys_and_values_round_trip() {
+        let mut store = Store::new();
+        store.execute(set("clé", "日本 é"));
+        assert_eq!(
+            store.execute(get("clé")),
+            Response::Value("日本 é".to_string())
+        );
+    }
+
+    #[test]
+    fn deleting_twice_finds_nothing_the_second_time() {
+        let mut store = Store::new();
+        store.execute(set("a", "1"));
+        assert_eq!(
+            (store.execute(del("a")), store.execute(del("a"))),
+            (Response::Ok, Response::NotFound)
+        );
+    }
+
+    #[test]
+    fn delete_keeps_the_other_keys() {
+        let mut store = Store::new();
+        store.execute(set("a", "1"));
+        store.execute(set("b", "2"));
+        store.execute(del("a"));
+        assert_eq!(
+            (store.execute(get("b")), store.execute(Command::Count)),
+            (Response::Value("2".to_string()), Response::Count(1))
+        );
+    }
+
+    #[test]
+    fn deleting_a_missing_key_keeps_the_count() {
+        let mut store = Store::new();
+        store.execute(set("a", "1"));
+        store.execute(del("b"));
+        assert_eq!(store.execute(Command::Count), Response::Count(1));
+    }
+
+    #[test]
+    fn count_goes_down_after_a_delete() {
+        let mut store = Store::new();
+        store.execute(set("a", "1"));
+        store.execute(set("b", "2"));
+        store.execute(del("a"));
+        assert_eq!(store.execute(Command::Count), Response::Count(1));
+    }
+
+    #[test]
+    fn a_deleted_key_can_be_set_again() {
+        let mut store = Store::new();
+        store.execute(set("a", "1"));
+        store.execute(del("a"));
+        store.execute(set("a", "2"));
+        assert_eq!(store.execute(get("a")), Response::Value("2".to_string()));
+    }
+
+    #[test]
+    fn run_line_answers_ok_to_set_and_delete() {
+        let mut store = Store::new();
+        assert_eq!(store.run_line("SET a 1"), "OK");
+        assert_eq!(store.run_line("DEL a"), "OK");
+    }
+
+    #[test]
+    fn run_line_answers_nil_for_missing_keys() {
+        let mut store = Store::new();
+        assert_eq!(store.run_line("GET a"), "(nil)");
+        assert_eq!(store.run_line("DEL a"), "(nil)");
+    }
+
+    #[test]
+    fn run_line_answers_the_count() {
+        let mut store = Store::new();
+        store.run_line("SET a 1");
+        store.run_line("SET b 2");
+        assert_eq!(store.run_line("count"), "2");
+    }
+
+    #[test]
+    fn run_line_keeps_spaces_of_the_value() {
+        let mut store = Store::new();
+        store.run_line("SET name Ada  Lovelace");
+        assert_eq!(store.run_line("GET name"), "Ada  Lovelace");
+    }
+
+    #[test]
+    fn run_line_of_a_blank_line_is_an_error() {
+        let mut store = Store::new();
+        assert_eq!(store.run_line(""), "ERR empty command");
+        assert_eq!(store.run_line("   "), "ERR empty command");
+    }
+
+    #[test]
+    fn run_line_reports_wrong_arguments() {
+        let mut store = Store::new();
+        assert_eq!(store.run_line("get"), "ERR wrong arguments for GET");
+        assert_eq!(store.run_line("SET a"), "ERR wrong arguments for SET");
+        assert_eq!(store.run_line("COUNT 1"), "ERR wrong arguments for COUNT");
+    }
+
+    #[test]
+    fn run_line_reports_the_unknown_command_as_typed() {
+        assert_eq!(
+            Store::new().run_line("Fly away"),
+            "ERR unknown command 'Fly'"
+        );
+    }
+
+    #[test]
+    fn run_line_error_leaves_the_store_unchanged() {
+        let mut store = Store::new();
+        store.run_line("SET a");
+        store.run_line("nonsense a 1");
+        assert_eq!(store.run_line("COUNT"), "0");
+    }
+
+    #[test]
+    fn run_script_of_nothing_is_empty() {
+        assert_eq!(Store::new().run_script(""), Vec::<String>::new());
+        assert_eq!(Store::new().run_script(" \n\n  \n"), Vec::<String>::new());
+    }
+
+    #[test]
+    fn run_script_runs_lines_in_order() {
+        assert_eq!(
+            Store::new().run_script("SET a 1\nSET a 2\nGET a"),
+            vec!["OK", "OK", "2"]
+        );
+    }
+
+    #[test]
+    fn run_script_reports_each_error_at_its_place() {
+        assert_eq!(
+            Store::new().run_script("GET\nSET a 1\nbad line\nGET a"),
+            vec![
+                "ERR wrong arguments for GET",
+                "OK",
+                "ERR unknown command 'bad'",
+                "1"
+            ]
+        );
+    }
+
+    #[test]
+    fn run_script_accepts_indented_lines_and_a_final_newline() {
+        assert_eq!(
+            Store::new().run_script("  SET a 1  \n  GET a\n"),
+            vec!["OK", "1"]
+        );
+    }
+
+    #[test]
+    fn run_script_keeps_the_state_between_calls() {
+        let mut store = Store::new();
+        store.run_script("SET a 1");
+        assert_eq!(store.run_script("GET a\nCOUNT"), vec!["1", "1"]);
+        assert_eq!(store.run_line("GET a"), "1");
+    }
 }
