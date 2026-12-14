@@ -32,4 +32,25 @@ mod tests {
             "200 is above the maximum age of 150"
         );
     }
+
+    #[test]
+    fn display_too_old_shows_the_rejected_number() {
+        assert_eq!(
+            AgeError::TooOld(151).to_string(),
+            "151 is above the maximum age of 150"
+        );
+    }
+
+    #[test]
+    fn display_too_old_shows_a_huge_number_in_full() {
+        assert_eq!(
+            AgeError::TooOld(i64::MAX).to_string(),
+            "9223372036854775807 is above the maximum age of 150"
+        );
+    }
+
+    #[test]
+    fn display_works_through_format_macro() {
+        assert_eq!(format!("error: {}", AgeError::Negative), "error: age cannot be negative");
+    }
 }

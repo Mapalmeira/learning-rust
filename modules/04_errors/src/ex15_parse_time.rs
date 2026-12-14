@@ -21,6 +21,7 @@ impl From<ParseIntError> for TimeError {
 /// Exercise 15b. Parses a 24-hour time such as `"14:05"` into `(hours, minutes)`.
 ///
 /// The hour is at most 23 and the minute at most 59. A negative number is a `Number` error, not an `OutOfRange` one.
+/// A text with no colon or with more than one is a `Format` error, and an empty hour or minute is a `Number` error.
 pub fn parse_time(text: &str) -> Result<(u8, u8), TimeError> {
     todo!()
 }
@@ -55,5 +56,89 @@ mod tests {
             (parse_time("24:00"), parse_time("12:60")),
             (Err(TimeError::OutOfRange), Err(TimeError::OutOfRange))
         );
+    }
+
+    fn number_error(text: &str) -> TimeError {
+        TimeError::Number(text.parse::<u8>().unwrap_err())
+    }
+
+    #[test]
+    fn hours_and_minutes_stay_in_order() {
+        assert_eq!(parse_time("9:41"), Ok((9, 41)));
+        assert_eq!(parse_time("12:30"), Ok((12, 30)));
+    }
+
+    #[test]
+    fn single_digit_parts_and_leading_zeros_are_accepted() {
+        assert_eq!(parse_time("7:5"), Ok((7, 5)));
+        assert_eq!(parse_time("07:05"), Ok((7, 5)));
+        assert_eq!(parse_time("0:0"), Ok((0, 0)));
+    }
+
+    #[test]
+    fn last_valid_hour_and_minute_separately() {
+        assert_eq!(parse_time("23:00"), Ok((23, 0)));
+        assert_eq!(parse_time("0:59"), Ok((0, 59)));
+    }
+
+    #[test]
+    fn hour_above_23_is_out_of_range() {
+        for text in ["24:00", "24:59", "25:00", "99:00", "100:00"] {
+            assert_eq!(parse_time(text), Err(TimeError::OutOfRange), "input {text:?}");
+        }
+    }
+
+    #[test]
+    fn minute_above_59_is_out_of_range() {
+        for text in ["0:60", "23:60", "12:61", "12:99", "12:100"] {
+            assert_eq!(parse_time(text), Err(TimeError::OutOfRange), "input {text:?}");
+        }
+    }
+
+    #[test]
+    fn numbers_above_u8_are_out_of_range_not_number_errors() {
+        for text in ["255:00", "256:00", "1000:00", "12:255", "12:256", "12:1000"] {
+            assert_eq!(parse_time(text), Err(TimeError::OutOfRange), "input {text:?}");
+        }
+    }
+
+    #[test]
+    fn negative_parts_are_number_errors() {
+        for text in ["-1:00", "12:-5", "-5:-5", "-24:00", "12:-60"] {
+            assert!(matches!(parse_time(text), Err(TimeError::Number(_))), "input {text:?}");
+        }
+    }
+
+    #[test]
+    fn text_without_exactly_one_colon_is_a_format_error() {
+        for text in ["", "   ", "1405", "14.05", "14 05", "1:2:3", "12:30:", "::"] {
+            assert_eq!(parse_time(text), Err(TimeError::Format), "input {text:?}");
+        }
+    }
+
+    #[test]
+    fn invalid_hour_or_minute_text_holds_the_parse_error() {
+        assert_eq!(parse_time("ab:05"), Err(number_error("ab")));
+        assert_eq!(parse_time("12:xx"), Err(number_error("xx")));
+        assert_eq!(parse_time("é:00"), Err(number_error("é")));
+    }
+
+    #[test]
+    fn empty_hour_or_minute_is_a_number_error() {
+        assert_eq!(parse_time(":30"), Err(number_error("")));
+        assert_eq!(parse_time("12:"), Err(number_error("")));
+        assert_eq!(parse_time(":"), Err(number_error("")));
+    }
+
+    #[test]
+    fn conversion_wraps_every_kind_of_parse_error() {
+        let errors = [
+            "".parse::<u8>().unwrap_err(),
+            "x".parse::<u8>().unwrap_err(),
+            "999".parse::<u8>().unwrap_err(),
+        ];
+        for error in errors {
+            assert_eq!(TimeError::from(error.clone()), TimeError::Number(error));
+        }
     }
 }

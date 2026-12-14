@@ -42,4 +42,53 @@ mod tests {
     fn empty_key_is_rejected() {
         assert_eq!(parse_key_value(" = Ada"), Err(KeyValueError::EmptyKey));
     }
+
+    #[test]
+    fn plain_pair_without_spaces() {
+        assert_eq!(parse_key_value("a=b"), Ok(("a", "b")));
+    }
+
+    #[test]
+    fn spaces_inside_key_and_value_are_kept() {
+        assert_eq!(
+            parse_key_value("first name = Ada  Lovelace"),
+            Ok(("first name", "Ada  Lovelace"))
+        );
+    }
+
+    #[test]
+    fn only_the_first_equals_separates() {
+        assert_eq!(parse_key_value("a=b=c=d"), Ok(("a", "b=c=d")));
+        assert_eq!(parse_key_value("a==b"), Ok(("a", "=b")));
+        assert_eq!(parse_key_value("a = = b"), Ok(("a", "= b")));
+    }
+
+    #[test]
+    fn empty_value_with_spaces_is_empty() {
+        assert_eq!(parse_key_value("key =   "), Ok(("key", "")));
+    }
+
+    #[test]
+    fn empty_text_has_no_equals() {
+        assert_eq!(parse_key_value(""), Err(KeyValueError::MissingEquals));
+        assert_eq!(parse_key_value("   "), Err(KeyValueError::MissingEquals));
+    }
+
+    #[test]
+    fn missing_equals_wins_for_a_line_with_only_spaces_and_text() {
+        assert_eq!(parse_key_value("  name Ada "), Err(KeyValueError::MissingEquals));
+    }
+
+    #[test]
+    fn empty_key_with_any_value_is_rejected() {
+        for line in ["=", "=value", "   =value", "= a=b", "=="] {
+            assert_eq!(parse_key_value(line), Err(KeyValueError::EmptyKey), "input {line:?}");
+        }
+    }
+
+    #[test]
+    fn non_ascii_text_is_kept_whole() {
+        assert_eq!(parse_key_value(" clé = vâleur é "), Ok(("clé", "vâleur é")));
+        assert_eq!(parse_key_value("名前=ア"), Ok(("名前", "ア")));
+    }
 }

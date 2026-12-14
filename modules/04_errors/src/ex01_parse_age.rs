@@ -52,4 +52,54 @@ mod tests {
     fn age_rejects_numbers_above_the_maximum() {
         assert_eq!(parse_age("200"), Err(AgeError::TooOld(200)));
     }
+
+    #[test]
+    fn age_accepts_the_minimum() {
+        assert_eq!(parse_age("0"), Ok(0));
+    }
+
+    #[test]
+    fn age_rejects_one_above_the_maximum() {
+        assert_eq!(parse_age("151"), Err(AgeError::TooOld(151)));
+    }
+
+    #[test]
+    fn age_rejects_minus_one() {
+        assert_eq!(parse_age("-1"), Err(AgeError::Negative));
+    }
+
+    #[test]
+    fn age_above_u8_is_too_old_not_not_a_number() {
+        let cases = [
+            ("255", 255),
+            ("256", 256),
+            ("1000", 1000),
+            ("4294967296", 4_294_967_296),
+            ("9223372036854775807", i64::MAX),
+        ];
+        for (text, number) in cases {
+            assert_eq!(parse_age(text), Err(AgeError::TooOld(number)), "input {text:?}");
+        }
+    }
+
+    #[test]
+    fn age_below_i8_is_negative_not_not_a_number() {
+        for text in ["-128", "-129", "-256", "-4294967296", "-9223372036854775808"] {
+            assert_eq!(parse_age(text), Err(AgeError::Negative), "input {text:?}");
+        }
+    }
+
+    #[test]
+    fn age_rejects_text_that_is_not_an_integer() {
+        for text in ["", "   ", "4 2", "1.5", "12a", "a12", "-", "٤٢", "四十二"] {
+            assert_eq!(parse_age(text), Err(AgeError::NotANumber), "input {text:?}");
+        }
+    }
+
+    #[test]
+    fn age_ignores_many_surrounding_spaces() {
+        assert_eq!(parse_age("   150   "), Ok(150));
+        assert_eq!(parse_age("  -3  "), Err(AgeError::Negative));
+        assert_eq!(parse_age("  151  "), Err(AgeError::TooOld(151)));
+    }
 }

@@ -47,4 +47,57 @@ mod tests {
             ("division by zero".to_string(), "division overflowed".to_string())
         );
     }
+
+    #[test]
+    fn divide_exact_results() {
+        let cases = [(6, 3, 2), (0, 5, 0), (0, -5, 0), (5, 1, 5), (5, -1, -5), (-5, -1, 5), (-6, 3, -2), (6, -3, -2), (-6, -3, 2)];
+        for (a, b, expected) in cases {
+            assert_eq!(checked_divide(a, b), Ok(expected), "{a} / {b}");
+        }
+    }
+
+    #[test]
+    fn divide_truncates_towards_zero_for_every_sign() {
+        let cases = [(7, 2, 3), (-7, 2, -3), (7, -2, -3), (-7, -2, 3), (1, 2, 0), (-1, 2, 0), (1, -2, 0)];
+        for (a, b, expected) in cases {
+            assert_eq!(checked_divide(a, b), Ok(expected), "{a} / {b}");
+        }
+    }
+
+    #[test]
+    fn divide_by_zero_wins_for_every_dividend() {
+        for a in [0, 1, -1, i32::MAX, i32::MIN] {
+            assert_eq!(checked_divide(a, 0), Err(DivideError::DivideByZero), "{a} / 0");
+        }
+    }
+
+    #[test]
+    fn largest_number_by_minus_one_does_not_overflow() {
+        assert_eq!(checked_divide(i32::MAX, -1), Ok(-i32::MAX));
+    }
+
+    #[test]
+    fn smallest_number_by_other_divisors_does_not_overflow() {
+        assert_eq!(checked_divide(i32::MIN, 1), Ok(i32::MIN));
+        assert_eq!(checked_divide(i32::MIN, 2), Ok(-1_073_741_824));
+        assert_eq!(checked_divide(i32::MIN, i32::MIN), Ok(1));
+        assert_eq!(checked_divide(i32::MIN, i32::MAX), Ok(-1));
+    }
+
+    #[test]
+    fn divide_by_the_extremes() {
+        assert_eq!(checked_divide(1, i32::MIN), Ok(0));
+        assert_eq!(checked_divide(i32::MAX, i32::MAX), Ok(1));
+        assert_eq!(checked_divide(-1, i32::MIN), Ok(0));
+    }
+
+    #[test]
+    fn divide_by_zero_message() {
+        assert_eq!(DivideError::DivideByZero.to_string(), "division by zero");
+    }
+
+    #[test]
+    fn overflow_message() {
+        assert_eq!(DivideError::Overflow.to_string(), "division overflowed");
+    }
 }

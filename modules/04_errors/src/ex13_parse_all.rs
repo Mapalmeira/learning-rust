@@ -27,4 +27,55 @@ mod tests {
         let expected = "x".parse::<i32>().unwrap_err();
         assert_eq!(parse_all(&["1", "x", ""]), Err(expected));
     }
+
+    #[test]
+    fn single_input_is_parsed() {
+        assert_eq!(parse_all(&["7"]), Ok(vec![7]));
+    }
+
+    #[test]
+    fn order_of_the_inputs_is_kept() {
+        assert_eq!(parse_all(&["3", "1", "2", "1"]), Ok(vec![3, 1, 2, 1]));
+    }
+
+    #[test]
+    fn limits_of_i32_are_accepted() {
+        assert_eq!(
+            parse_all(&["2147483647", "-2147483648", "0"]),
+            Ok(vec![i32::MAX, i32::MIN, 0])
+        );
+    }
+
+    #[test]
+    fn numbers_beyond_i32_are_errors() {
+        assert_eq!(
+            parse_all(&["2147483648"]),
+            Err("2147483648".parse::<i32>().unwrap_err())
+        );
+        assert_eq!(
+            parse_all(&["-2147483649"]),
+            Err("-2147483649".parse::<i32>().unwrap_err())
+        );
+    }
+
+    #[test]
+    fn empty_text_is_an_error() {
+        assert_eq!(parse_all(&[""]), Err("".parse::<i32>().unwrap_err()));
+    }
+
+    #[test]
+    fn whitespace_only_text_is_an_error() {
+        assert_eq!(parse_all(&["   "]), Err("".parse::<i32>().unwrap_err()));
+    }
+
+    #[test]
+    fn first_error_wins_over_later_errors() {
+        assert_eq!(parse_all(&["x", ""]), Err("x".parse::<i32>().unwrap_err()));
+        assert_eq!(parse_all(&["", "x"]), Err("".parse::<i32>().unwrap_err()));
+    }
+
+    #[test]
+    fn spaces_inside_a_number_are_an_error() {
+        assert_eq!(parse_all(&["1 2"]), Err("1 2".parse::<i32>().unwrap_err()));
+    }
 }

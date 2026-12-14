@@ -25,4 +25,32 @@ mod tests {
         let error = "x".parse::<i32>().unwrap_err();
         assert_eq!(PointError::from(error.clone()), PointError::Number(error));
     }
+
+    #[test]
+    fn conversion_keeps_each_kind_of_parse_error() {
+        let errors = [
+            "".parse::<i32>().unwrap_err(),
+            "x".parse::<i32>().unwrap_err(),
+            "99999999999".parse::<i32>().unwrap_err(),
+            "-99999999999".parse::<i32>().unwrap_err(),
+        ];
+        for error in errors {
+            assert_eq!(PointError::from(error.clone()), PointError::Number(error));
+        }
+    }
+
+    #[test]
+    fn conversion_is_not_the_format_error() {
+        let error = "x".parse::<i32>().unwrap_err();
+        assert_ne!(PointError::from(error), PointError::Format);
+    }
+
+    #[test]
+    fn conversion_is_usable_through_the_question_mark() {
+        fn parse(text: &str) -> Result<i32, PointError> {
+            Ok(text.parse::<i32>()?)
+        }
+        let expected = "q".parse::<i32>().unwrap_err();
+        assert_eq!((parse("7"), parse("q")), (Ok(7), Err(PointError::Number(expected))));
+    }
 }
