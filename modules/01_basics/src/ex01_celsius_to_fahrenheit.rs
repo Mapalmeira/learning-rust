@@ -11,17 +11,17 @@ mod tests {
 
     #[test]
     fn celsius_boiling_point() {
-        assert_eq!(celsius_to_fahrenheit(100.0), 212.0);
+        assert_close(celsius_to_fahrenheit(100.0), 212.0);
     }
 
     #[test]
     fn celsius_freezing_point() {
-        assert_eq!(celsius_to_fahrenheit(0.0), 32.0);
+        assert_close(celsius_to_fahrenheit(0.0), 32.0);
     }
 
     #[test]
     fn celsius_below_zero() {
-        assert_eq!(celsius_to_fahrenheit(-40.0), -40.0);
+        assert_close(celsius_to_fahrenheit(-40.0), -40.0);
     }
 
     fn assert_close(actual: f64, expected: f64) {

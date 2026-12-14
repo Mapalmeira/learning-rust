@@ -2,6 +2,7 @@
 ///
 /// Each step maps an even `n` to `n / 2` and an odd `n` to `3 * n + 1`.
 /// For example `6 -> 3 -> 10 -> 5 -> 16 -> 8 -> 4 -> 2 -> 1` takes 8 steps.
+/// No value of the sequence exceeds `u64::MAX`.
 ///
 /// # Panics
 /// Panics when `n` is 0, because the sequence never reaches 1.

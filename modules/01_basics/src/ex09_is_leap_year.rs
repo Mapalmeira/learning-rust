@@ -2,6 +2,7 @@
 ///
 /// A year is a leap year when it is divisible by 4, except years divisible by 100,
 /// which are leap years only when they are also divisible by 400.
+/// The rule applies to every `u32`, year 0 included.
 pub fn is_leap_year(year: u32) -> bool {
     todo!()
 }
