@@ -1,6 +1,7 @@
 /// Exercise 13. Parses every text of `inputs` as an age from 0 to 150 and keeps only the valid ones, in order.
 ///
-/// Invalid texts are skipped, not reported. Spaces around the numbers are ignored.
+/// Invalid texts are skipped, not reported. Any whitespace around a number is ignored.
+/// A leading `+` and leading zeros are accepted (`"+5"` and `"007"` are valid ages).
 pub fn valid_ages(inputs: &[&str]) -> Vec<u8> {
     todo!()
 }
@@ -67,5 +68,35 @@ mod tests {
     #[test]
     fn the_first_and_the_last_input_are_considered() {
         assert_eq!(valid_ages(&["1", "bad", "2"]), vec![1, 2]);
+    }
+
+    #[test]
+    fn a_leading_plus_sign_is_accepted() {
+        assert_eq!(valid_ages(&["+5", "+0", "+150", "+151"]), vec![5, 0, 150]);
+    }
+
+    #[test]
+    fn leading_zeros_are_accepted() {
+        assert_eq!(valid_ages(&["007", "000", "0150", "0151"]), vec![7, 0, 150]);
+    }
+
+    #[test]
+    fn a_plus_sign_alone_or_doubled_is_invalid() {
+        assert_eq!(valid_ages(&["+", "++5", "+-5", "5+"]), Vec::<u8>::new());
+    }
+
+    #[test]
+    fn tabs_and_newlines_around_a_number_are_ignored() {
+        assert_eq!(valid_ages(&["\t30", "40\n", "\n 50 \t", "\r\n60"]), vec![30, 40, 50, 60]);
+    }
+
+    #[test]
+    fn whitespace_inside_a_number_is_invalid() {
+        assert_eq!(valid_ages(&["4\t2", "4\n2"]), Vec::<u8>::new());
+    }
+
+    #[test]
+    fn whitespace_only_texts_of_any_kind_are_skipped() {
+        assert_eq!(valid_ages(&["\t", "\n", " \t\n "]), Vec::<u8>::new());
     }
 }

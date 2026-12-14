@@ -1,6 +1,6 @@
 /// Exercise 5. Returns `true` when `a` and `b` contain the same letters, ignoring case, spaces and punctuation.
 ///
-/// `"Dormitory"` and `"dirty room!"` are anagrams.
+/// `"Dormitory"` and `"dirty room!"` are anagrams. Only letters count: digits are ignored like punctuation.
 pub fn is_anagram(a: &str, b: &str) -> bool {
     todo!()
 }
@@ -61,5 +61,26 @@ mod tests {
         assert!(is_anagram("Éa", "aé"));
         assert!(!is_anagram("éa", "ea"));
         assert!(!is_anagram("éa", "a"));
+    }
+
+    #[test]
+    fn digits_are_ignored_like_punctuation() {
+        assert!(is_anagram("a1", "a"));
+    }
+
+    #[test]
+    fn different_digits_do_not_matter() {
+        assert!(is_anagram("a1", "a2"));
+    }
+
+    #[test]
+    fn digits_do_not_make_different_letters_anagrams() {
+        assert!(!is_anagram("a1b", "a1c"));
+    }
+
+    #[test]
+    fn text_with_only_digits_has_no_letters_to_compare() {
+        assert!(is_anagram("123", "!?"));
+        assert!(!is_anagram("123", "a"));
     }
 }

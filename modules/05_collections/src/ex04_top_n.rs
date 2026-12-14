@@ -3,6 +3,7 @@ use std::collections::HashMap;
 /// Exercise 4. Returns the `n` most frequent entries of `counts`.
 ///
 /// Sort by count, highest first. Entries with equal counts are sorted alphabetically by word.
+/// Words are compared as plain text, so an uppercase letter sorts before a lowercase one.
 pub fn top_n(counts: &HashMap<String, usize>, n: usize) -> Vec<(String, usize)> {
     todo!()
 }
@@ -97,5 +98,14 @@ mod tests {
     fn top_n_with_a_zero_count_entry_keeps_it_last() {
         let counts = counts_of(&[("a", 0), ("b", 1)]);
         assert_eq!(top_n(&counts, 2), entries(&[("b", 1), ("a", 0)]));
+    }
+
+    #[test]
+    fn top_n_sorts_uppercase_before_lowercase_on_equal_counts() {
+        let counts = counts_of(&[("apple", 1), ("Zebra", 1), ("Banana", 1)]);
+        assert_eq!(
+            top_n(&counts, 3),
+            entries(&[("Banana", 1), ("Zebra", 1), ("apple", 1)])
+        );
     }
 }

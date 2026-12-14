@@ -1,6 +1,6 @@
 /// Exercise 9. Adds up the squares of the odd numbers of `numbers`. Negative odd numbers count too.
 ///
-/// Solve it with a single iterator chain.
+/// The sum fits in an `i64`. Solve it with a single iterator chain.
 pub fn sum_of_odd_squares(numbers: &[i64]) -> i64 {
     todo!()
 }

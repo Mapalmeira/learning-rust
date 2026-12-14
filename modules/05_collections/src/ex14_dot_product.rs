@@ -1,5 +1,5 @@
 /// Exercise 14. Returns the dot product of `a` and `b`, the sum of `a[i] * b[i]`,
-/// or `None` when the slices have different lengths.
+/// or `None` when the slices have different lengths. The sum fits in an `i32`.
 pub fn dot_product(a: &[i32], b: &[i32]) -> Option<i32> {
     todo!()
 }
