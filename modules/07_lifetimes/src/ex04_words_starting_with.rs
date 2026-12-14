@@ -1,4 +1,5 @@
 /// Exercise 4. Returns the words of `text` that start with `prefix`, in order. Words are separated by whitespace, and an empty `prefix` matches every word.
+/// Whitespace means any Unicode whitespace character, such as a tab, a newline or U+00A0.
 ///
 /// The words must stay valid after `prefix` is gone.
 pub fn words_starting_with<'a>(text: &'a str, prefix: &str) -> Vec<&'a str> {
@@ -94,5 +95,16 @@ mod tests {
             words_starting_with(&text, &prefix)
         };
         assert_eq!(words, vec!["tea", "ten"]);
+    }
+
+    #[test]
+    fn words_are_split_on_unicode_whitespace() {
+        assert_eq!(words_starting_with("a1\u{a0}a2\u{2003}b a3", "a"), vec!["a1", "a2", "a3"]);
+    }
+
+    #[test]
+    fn non_breaking_space_is_not_part_of_a_word() {
+        assert_eq!(words_starting_with("go\u{a0}gopher", "go"), vec!["go", "gopher"]);
+        assert!(words_starting_with("ab\u{a0}cd", "ab\u{a0}").is_empty());
     }
 }

@@ -1,6 +1,6 @@
 /// Exercise 5. Returns the first sentence of `text`: everything up to and including the first `.`, `!` or `?`.
 ///
-/// When there is no such mark, the whole text is the sentence. Leading spaces are not part of it.
+/// Leading whitespace is not part of the sentence. When there is no such mark, the sentence is the rest of the text, and its trailing whitespace stays.
 pub fn first_sentence(text: &str) -> &str {
     todo!()
 }
@@ -95,5 +95,31 @@ mod tests {
         let sentence = first_sentence(&text);
         assert_eq!(sentence.as_ptr() as usize, text.as_ptr() as usize + 3);
         assert_eq!(sentence.len(), 3);
+    }
+
+    #[test]
+    fn leading_tabs_and_newlines_are_not_part_of_the_sentence() {
+        assert_eq!(first_sentence("\t\n Hello. World."), "Hello.");
+        assert_eq!(first_sentence("\n\nGo!"), "Go!");
+    }
+
+    #[test]
+    fn leading_whitespace_is_dropped_when_there_is_no_mark() {
+        assert_eq!(first_sentence("\t open end "), "open end ");
+    }
+
+    #[test]
+    fn a_text_of_only_tabs_and_newlines_has_an_empty_sentence() {
+        assert_eq!(first_sentence("\t\n\t"), "");
+    }
+
+    #[test]
+    fn leading_unicode_whitespace_is_not_part_of_the_sentence() {
+        assert_eq!(first_sentence("\u{a0}Hi. Bye."), "Hi.");
+    }
+
+    #[test]
+    fn whitespace_inside_the_sentence_is_kept() {
+        assert_eq!(first_sentence("a\tb\nc. d"), "a\tb\nc.");
     }
 }

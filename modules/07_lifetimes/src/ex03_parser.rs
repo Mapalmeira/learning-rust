@@ -1,4 +1,5 @@
 /// Splits a text into whitespace-separated tokens, one at a time, without copying.
+/// Whitespace means any Unicode whitespace character, such as a tab, a newline or U+00A0.
 pub struct Parser<'a> {
     remaining: &'a str,
 }
@@ -109,5 +110,23 @@ mod tests {
             tokens = std::iter::from_fn(|| parser.next_token()).take(100).collect();
         }
         assert_eq!(tokens, vec!["one", "two", "three"]);
+    }
+
+    #[test]
+    fn parser_splits_on_non_breaking_and_other_unicode_spaces() {
+        let mut parser = Parser::new("a\u{a0}b\u{2003}c\u{3000}d");
+        let tokens: Vec<_> = std::iter::from_fn(|| parser.next_token()).take(100).collect();
+        assert_eq!(tokens, vec!["a", "b", "c", "d"]);
+    }
+
+    #[test]
+    fn parser_skips_leading_and_trailing_unicode_whitespace() {
+        let mut parser = Parser::new("\u{a0}\u{a0}x\u{a0}");
+        assert_eq!((parser.next_token(), parser.next_token()), (Some("x"), None));
+    }
+
+    #[test]
+    fn parser_of_only_unicode_whitespace_yields_nothing() {
+        assert_eq!(Parser::new("\u{a0}\t\u{2003}\n").next_token(), None);
     }
 }

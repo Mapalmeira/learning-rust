@@ -7,7 +7,10 @@ pub struct Setting<'a> {
 
 /// Exercise 7. Parses a configuration text with one `key = value` setting per line.
 ///
-/// Each line is split at its first `=`. Keys and values are trimmed. Blank lines, lines starting with `#` and lines without `=` are skipped.
+/// Lines end with `\n` or `\r\n`; the line ending is not part of the line.
+/// Each line is split at its first `=`. Keys and values are trimmed.
+/// Blank lines, comments and lines without `=` are skipped.
+/// A line is a comment when its first non-whitespace character is `#`. A line whose key is empty after trimming is skipped.
 /// No string is copied: the settings borrow from `text`.
 pub fn parse_config<'a>(text: &'a str) -> Vec<Setting<'a>> {
     todo!()
@@ -115,5 +118,43 @@ mod tests {
         assert_eq!(settings[0].key.as_ptr() as usize, base + 2);
         assert_eq!(settings[0].value.as_ptr() as usize, base + 8);
         assert_eq!(settings[1].value.as_ptr() as usize, base + text.len() - 1);
+    }
+
+    #[test]
+    fn crlf_line_endings_are_not_part_of_the_value() {
+        assert_eq!(pairs(&parse_config("a=1\r\nb = 2\r\n\r\n# c\r\nc=3\r\n")), vec![("a", "1"), ("b", "2"), ("c", "3")]);
+    }
+
+    #[test]
+    fn crlf_values_are_slices_of_the_text() {
+        let text = String::from("a=1\r\nb=2");
+        let settings = parse_config(&text);
+        let base = text.as_ptr() as usize;
+        assert_eq!(settings[0].value.as_ptr() as usize, base + 2);
+        assert_eq!(settings[0].value.len(), 1);
+        assert_eq!(settings[1].value.as_ptr() as usize, base + 7);
+    }
+
+    #[test]
+    fn indented_comments_are_skipped() {
+        assert!(parse_config("  # note\n\t# a = b\n \u{a0}#x=1").is_empty());
+    }
+
+    #[test]
+    fn a_line_with_an_empty_key_is_skipped() {
+        assert!(parse_config(" = value").is_empty());
+        assert!(parse_config("=").is_empty());
+        assert!(parse_config("   =   ").is_empty());
+        assert!(parse_config("\t= v").is_empty());
+    }
+
+    #[test]
+    fn lines_with_an_empty_key_do_not_hide_other_settings() {
+        assert_eq!(pairs(&parse_config("= x\na=1\n=\nb=2")), vec![("a", "1"), ("b", "2")]);
+    }
+
+    #[test]
+    fn a_hash_after_the_key_does_not_make_a_comment() {
+        assert_eq!(pairs(&parse_config("a#b = c")), vec![("a#b", "c")]);
     }
 }

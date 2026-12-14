@@ -1,6 +1,6 @@
 /// Exercise 2. Returns the first longest line of `text`, or `""` when `text` is empty.
 ///
-/// Length is measured in bytes.
+/// Length is measured in bytes. Lines end with `\n` or `\r\n`; the line ending is not part of the line.
 pub fn longest_line(text: &str) -> &str {
     todo!()
 }
@@ -78,5 +78,30 @@ mod tests {
     fn longest_line_measures_bytes_not_characters() {
         assert_eq!(longest_line("abc\né→"), "é→");
         assert_eq!(longest_line("cd\né"), "cd");
+    }
+
+    #[test]
+    fn longest_line_excludes_the_carriage_return() {
+        assert_eq!(longest_line("ab\r\nabc\r\nb\r\n"), "abc");
+    }
+
+    #[test]
+    fn longest_line_tie_with_crlf_endings_keeps_the_first() {
+        // Counting the `\r` would make the first line longer than the second.
+        assert_eq!(longest_line("ab\r\ncd"), "ab");
+        assert_eq!(longest_line("ab\ncd\r\n"), "ab");
+        assert_eq!(longest_line("ab\r\ncd\r\n"), "ab");
+    }
+
+    #[test]
+    fn longest_line_with_crlf_is_a_slice_of_the_text() {
+        let text = String::from("a\r\nbbb\r\nc");
+        let line = longest_line(&text);
+        assert_eq!((line, line.as_ptr() as usize), ("bbb", text.as_ptr() as usize + 3));
+    }
+
+    #[test]
+    fn longest_line_of_only_crlf_endings_is_empty() {
+        assert_eq!(longest_line("\r\n\r\n"), "");
     }
 }
