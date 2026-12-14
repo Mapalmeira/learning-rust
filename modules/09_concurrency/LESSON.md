@@ -1,18 +1,15 @@
 # Module 9: Concurrency
 
-Concurrent programs fail in ways that are hard to reproduce: two threads change the same data at once and the result depends on timing. This is a data race.
+Concurrent programs fail in ways that are hard to reproduce: when two threads change the same data at once, the result depends on timing, a defect known as a data race.
 
-Python threads avoid the worst of it with the global interpreter lock, which also prevents real parallelism.
-Java protects shared data with `synchronized` and `volatile`, and nothing checks that you did it everywhere.
-Go encourages channels ("share memory by communicating"), but the compiler still lets two goroutines write the same variable.
-
-Rust prevents data races at compile time. Ownership and borrowing, which you already know, do the work.
-A program that compiles has no data races. Logic errors such as deadlocks remain possible.
+Each of the languages already known handles this differently. Python threads avoid the worst of it through the global interpreter lock, which also prevents real parallelism.
+Java protects shared data with `synchronized` and `volatile`, but nothing checks that every access is covered, and Go encourages channels ("share memory by communicating") while the compiler still lets two goroutines write the same variable.
+Rust instead prevents data races at compile time, using the ownership and borrowing rules of the earlier modules, so a program that compiles has none. Logic errors such as deadlocks remain possible.
 
 ## Threads
 
-`thread::spawn` starts an operating system thread and returns a handle. `handle.join()` waits for the thread and returns its result.
-The closure given to `spawn` may outlive the function that created it, so it cannot borrow local variables. It must own them, which you request with `move`:
+`thread::spawn` starts an operating system thread and returns a handle, and `handle.join()` waits for the thread and returns its result.
+Because the closure given to `spawn` may outlive the function that created it, it cannot borrow local variables and must own them instead, which the `move` keyword requests:
 
 ```rust
 use std::thread;
@@ -38,8 +35,8 @@ fn main() {
 
 ## Message passing
 
-A channel connects threads without shared memory. `mpsc` means multiple producers, single consumer: you can clone the sender, but there is one receiver.
-Sending a value moves it, so the sender cannot touch it afterwards.
+A channel connects threads without shared memory. The name `mpsc` stands for multiple producers, single consumer: the sender can be cloned, but there is only one receiver.
+Sending a value moves it, so the sending thread cannot touch the value afterwards.
 
 ```rust
 use std::sync::mpsc;
@@ -58,17 +55,14 @@ fn main() {
 }
 ```
 
-The receiver's iterator ends when every sender is dropped. Forgetting the `drop(tx)` above is the classic mistake: the program then hangs, because one sender is still alive.
+The receiver's iterator ends only when every sender has been dropped, so forgetting the `drop(tx)` above is the classic mistake: the original sender stays alive and the program hangs.
 Messages from different threads arrive in an unpredictable order, which is why the example sorts them.
 
 ## Shared state with `Arc<Mutex<T>>`
 
-Sometimes threads need to share data. Two pieces are needed:
+When threads must share data, two types work together. `Arc<T>` is `Rc<T>` with an atomic reference counter, which makes it safe to share across threads, and `Mutex<T>` lets one thread at a time reach the data inside it: `lock()` waits for its turn and returns a guard, and dropping the guard releases the lock.
 
-- `Arc<T>` is `Rc<T>` with an atomic counter, safe to share across threads.
-- `Mutex<T>` allows one thread at a time to reach the data inside. `lock()` waits for its turn and returns a guard. When the guard is dropped, the lock is released.
-
-In Java or Python, the lock and the data it protects are separate things, and you must remember to take the lock. In Rust the data lives inside the mutex. You cannot read it without locking.
+In Java or Python the lock and the data it protects are separate objects, so the programmer must remember to take the lock. In Rust the data lives inside the mutex and cannot be read without locking it.
 
 ```rust
 use std::sync::{Arc, Mutex};
@@ -91,13 +85,13 @@ fn main() {
 }
 ```
 
-`unwrap()` on `lock()` handles a poisoned mutex, the state after another thread panicked while holding the lock.
-Keep critical sections short, and avoid holding one lock while waiting for another, as that can deadlock.
+The `unwrap()` on `lock()` deals with a poisoned mutex, the state left when another thread panicked while holding the lock.
+Critical sections should stay short, and a thread should not hold one lock while waiting for another, because that can deadlock.
 
 ## `Send` and `Sync`
 
-How does the compiler know what is safe? Two marker traits describe it. A type is `Send` when it can move to another thread, and `Sync` when several threads can hold `&T` at once.
-The compiler implements them automatically for types built from safe parts. `Rc` has non-atomic counters, so it is neither:
+The compiler decides what is safe to share through two marker traits. A type is `Send` when it can move to another thread, and `Sync` when several threads can hold `&T` at once.
+The compiler implements both automatically for types built from parts that have them, so `Rc`, whose counters are not atomic, is neither:
 
 ```rust,compile_fail
 use std::rc::Rc;
@@ -109,11 +103,11 @@ fn main() {
 }
 ```
 
-The error says that `Rc<i32>` cannot be sent between threads safely. This is the mechanism that turns data races into compile errors.
+The error reports that `Rc<i32>` cannot be sent between threads safely, and this check is the mechanism that turns data races into compile errors.
 
 ## Scoped threads
 
-When threads finish before the function returns, they may borrow local data. `thread::scope` guarantees that, and removes the need for `move` and `Arc`:
+Threads may borrow local data when they are certain to finish before the function returns. `thread::scope` provides that guarantee by joining every thread spawned inside it, which removes the need for `move` and `Arc`:
 
 ```rust
 use std::thread;
@@ -132,8 +126,8 @@ fn main() {
 
 ## Beyond this module
 
-`RwLock` allows many readers or one writer. Atomic types such as `AtomicUsize` update a single number without a lock.
-Rust's `async`/`await` is a separate model for many tasks on few threads, similar to Python's asyncio. It needs a runtime library such as `tokio`, and this course does not cover it. The ownership ideas you learn here carry over.
+`RwLock` allows many readers or one writer, and atomic types such as `AtomicUsize` update a single number without a lock.
+Rust's `async`/`await` is a separate model that runs many tasks on few threads, similar to Python's asyncio. It requires a runtime library such as `tokio` and is not covered by this course, although the ownership ideas of this module carry over to it.
 
 ## Further reading
 

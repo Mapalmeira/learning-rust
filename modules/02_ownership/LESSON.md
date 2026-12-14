@@ -1,16 +1,14 @@
 # Module 2: Ownership
 
-This is the most important module of the course. Everything unusual about Rust follows from it.
+Ownership is the most important idea of the course, because nearly everything unusual about Rust follows from it.
 
 ## The problem
 
-A program needs memory for its data, and that memory must be released exactly once, after the last use.
-Releasing too early leaves a dangling reference. Releasing twice, or never, corrupts memory or leaks it.
+A program needs memory for its data, and that memory must be released exactly once, after the last use: releasing too early leaves a dangling reference, and releasing twice or never corrupts memory or leaks it.
 
-Python, Java and Go solve this with a garbage collector. It tracks references at run time and frees memory for you, at the cost of a runtime, extra memory and pauses.
+Python, Java and Go solve this with a garbage collector, which tracks references at run time and frees memory automatically, at the cost of a runtime, extra memory and pauses.
 C and C++ leave the work to the programmer, which produces some of the most serious bugs in software.
-
-Rust takes a third path. The compiler decides at compile time where each value is released, using three rules. The cost is zero at run time, and the price is that you must learn to think in these rules.
+Rust takes a third path: the compiler decides at compile time where each value is released, by applying three rules. The run-time cost is zero, but the programmer must learn to design code around these rules.
 
 ## The three rules
 
@@ -18,7 +16,7 @@ Rust takes a third path. The compiler decides at compile time where each value i
 2. There is only one owner at a time.
 3. When the owner goes out of scope, the value is dropped (its memory is freed).
 
-Assignment follows from rule 2. Giving a value to another variable *moves* it, and the old variable stops being usable:
+Rule 2 determines the meaning of assignment: giving a value to another variable *moves* it, and the old variable stops being usable.
 
 ```rust,compile_fail
 fn main() {
@@ -28,10 +26,10 @@ fn main() {
 }
 ```
 
-In Python, `b = a` makes two names for one object. In Rust the second name would break rule 2, so the compiler forbids using the first.
+In Python, `b = a` makes two names for one object. In Rust two owners would break rule 2, so the compiler forbids using the first name once the second one exists.
 
-Small values on the stack, such as integers, booleans, chars and floats, implement the `Copy` trait. They are copied bit by bit and both variables stay valid.
-For other types, a duplicate is made explicitly with `.clone()`:
+Small values on the stack, such as integers, booleans, chars and floats, implement the `Copy` trait: they are copied bit by bit and both variables stay valid.
+Other types are duplicated explicitly with `.clone()`:
 
 ```rust
 fn main() {
@@ -43,7 +41,7 @@ fn main() {
 }
 ```
 
-Passing a value to a function moves it as well:
+Passing a value to a function moves it in the same way:
 
 ```rust
 fn consume(text: String) -> usize {
@@ -57,11 +55,11 @@ fn main() {
 }
 ```
 
-Moving everything in and out of functions would be tedious. Borrowing solves that.
+Moving every value into a function and back out again would be tedious, and borrowing avoids that.
 
 ## Borrowing
 
-A reference lets code use a value without owning it. `&T` is a shared (read-only) reference and `&mut T` is a mutable one.
+A reference lets code use a value without owning it. A `&T` is a shared (read-only) reference, and a `&mut T` is a mutable one.
 
 ```rust
 fn length(text: &str) -> usize {
@@ -82,10 +80,10 @@ fn main() {
 
 The compiler enforces two rules about references:
 
-1. At any moment you can have either any number of `&T` references or exactly one `&mut T`, never both.
+1. At any moment a value can have either any number of `&T` references or exactly one `&mut T`, never both.
 2. A reference can never outlive the value it points to.
 
-The first rule prevents data races and also bugs that exist in every language. Here is one you may have seen in Java as a `ConcurrentModificationException` or in Python as a silently wrong loop:
+The first rule prevents data races as well as bugs that occur in every language, such as modifying a collection while holding a pointer into it, which surfaces in Java as a `ConcurrentModificationException` and in Python as a silently wrong loop:
 
 ```rust,compile_fail
 fn main() {
@@ -96,7 +94,7 @@ fn main() {
 }
 ```
 
-Two mutable references to one value are rejected for the same reason:
+The same rule rejects two mutable references to one value:
 
 ```rust,compile_fail
 fn main() {
@@ -108,13 +106,13 @@ fn main() {
 }
 ```
 
-A borrow lasts until the reference's last use, not until the end of its block. This makes the rules easier to satisfy than they first appear.
+A borrow lasts until the last use of the reference rather than until the end of its block, which makes these rules easier to satisfy than they first appear.
 
 ## Strings and slices
 
-Text has two main types. `String` owns its characters on the heap and can grow. `&str` is a borrowed view of text that lives somewhere else, such as inside a `String` or in the program's binary (string literals are `&'static str`).
+Text has two main types: `String` owns its characters on the heap and can grow, whereas `&str` is a borrowed view of text stored elsewhere, such as inside a `String` or in the program's binary (string literals are `&'static str`).
 
-A slice is a reference to a part of a collection. `&str` is a slice of text and `&[T]` is a slice of an array or vector:
+A slice is a reference to a part of a collection: `&str` is a slice of text, and `&[T]` is a slice of an array or vector.
 
 ```rust
 fn main() {
@@ -126,9 +124,9 @@ fn main() {
 }
 ```
 
-A slice copies nothing. It stores a pointer and a length.
+A slice copies nothing, because it consists only of a pointer and a length.
 
-Strings are UTF-8, so one character can take one to four bytes. Rust therefore refuses to index a string with an integer, because `s[1]` would not mean "the second character":
+Strings are UTF-8, so one character can take one to four bytes, and `s[1]` would therefore not mean "the second character". Rust refuses to index a string with an integer for this reason:
 
 ```rust,compile_fail
 fn main() {
@@ -137,13 +135,13 @@ fn main() {
 }
 ```
 
-Use `s.chars()` to walk over characters and `s.char_indices()` to also get each byte position. A range such as `&s[0..5]` counts bytes and panics when it cuts a character in half.
+To walk over characters, `s.chars()` is used, and `s.char_indices()` also yields each byte position. A range such as `&s[0..5]` counts bytes and panics when it cuts a character in half.
 
-A useful habit follows: functions that only read should accept `&str` instead of `&String`, and `&[T]` instead of `&Vec<T>`. Callers can then pass anything that can be viewed as a slice.
+Functions that only read should accept `&str` instead of `&String` and `&[T]` instead of `&Vec<T>`, so that callers can pass anything that can be viewed as a slice.
 
 ## Why this is worth it
 
-After a while, ownership becomes a design tool. A function signature tells you what it does with its arguments: `String` means it keeps or consumes them, `&T` means it only looks, and `&mut T` means it changes them.
+Ownership also works as a design tool, because a function signature states what the function does with its arguments: `String` means that it keeps or consumes them, `&T` that it only reads them, and `&mut T` that it changes them.
 Python and Java signatures say nothing about this.
 
 ## Further reading

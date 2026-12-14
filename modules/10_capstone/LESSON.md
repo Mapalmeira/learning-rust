@@ -1,6 +1,6 @@
 # Module 10: Capstone, a key-value shell
 
-This module joins everything into one small program. It is a miniature version of a store like Redis: you type commands such as `SET name Ada`, and the program answers.
+This module joins the previous ones into one small program, a miniature version of a store such as Redis. The program reads commands such as `SET name Ada` and answers each of them.
 
 ```text
 SET name Ada Lovelace    ->  OK
@@ -13,10 +13,9 @@ FLY away                 ->  ERR unknown command 'FLY'
 
 ## Packages, crates and modules
 
-Until now each exercise was one file. Real projects split code into modules. This capstone shows the layout.
+The earlier modules kept each piece of code in a single file, whereas real projects split code into modules, and this capstone shows the usual layout.
 
-A *package* is what Cargo builds: a `Cargo.toml` and its sources. A *crate* is one compilation unit, either a library (`src/lib.rs`) or a binary (`src/main.rs`). This package has both.
-The library holds the logic and is tested by `cargo test`. The binary is a thin shell that reads input and prints output. Keeping logic in a library is the habit that makes programs testable.
+A *package* is what Cargo builds: a `Cargo.toml` and its sources. A *crate* is one compilation unit, either a library (`src/lib.rs`) or a binary (`src/main.rs`), and this package contains both. The library holds the logic and is tested by `cargo test`, while the binary is a thin shell that reads input and prints output. Keeping the logic in a library makes a program testable, because tests can call it directly without starting the binary.
 
 A *module* groups items under a name. `mod command;` in `lib.rs` tells the compiler to load `src/command.rs`. Items are private to their module until marked `pub`, and `use` brings a name into scope:
 
@@ -40,21 +39,21 @@ fn main() {
 }
 ```
 
-In `lib.rs`, `pub use command::{Command, ParseError};` re-exports names, so users of the crate write `capstone::Command` and do not need to know the internal file layout.
+In `lib.rs`, `pub use command::{Command, ParseError};` re-exports these names, so that users of the crate write `capstone::Command` without knowing the internal file layout.
 
 ## The design
 
 The program has three layers, each with one job:
 
-1. `command.rs` converts a line of text into a `Command` value or a `ParseError`. This is *parsing*.
-2. `store.rs` holds a `HashMap` and executes a `Command`, answering with a `Response`. This is *logic*.
-3. `main.rs` reads lines, calls `Store::run_line` and prints the result. This is *input and output*, and it is already written for you.
+1. `command.rs` converts a line of text into a `Command` value or a `ParseError` (*parsing*).
+2. `store.rs` holds a `HashMap` and executes a `Command`, answering with a `Response` (*logic*).
+3. `main.rs` reads lines, calls `Store::run_line` and prints the result (*input and output*). This file is already complete.
 
-Separating the layers keeps each easy to test. The parser tests need no store, and the store tests build commands directly without parsing text.
+Separating the layers keeps each one easy to test: the parser tests need no store, and the store tests build commands directly instead of parsing text.
 
 ## A new trait: `FromStr`
 
-`FromStr` is the standard trait for types that can be parsed from text. Once you implement it, `line.parse::<Command>()` works, the same way `"42".parse::<i32>()` does:
+`FromStr` is the standard trait for types that can be parsed from text. Once a type implements it, `line.parse::<Command>()` works in the same way as `"42".parse::<i32>()`:
 
 ```rust
 use std::str::FromStr;
@@ -77,23 +76,23 @@ fn main() {
 
 ## Running the shell
 
-When all tests pass, the program can be run:
+Once all tests pass, the program can be run with `cargo run -p capstone`:
 
 ```bash
 cargo run -p capstone
 ```
 
-It reads commands from standard input. They can be typed and confirmed with Enter, or piped in as a script:
+It reads commands from standard input, either typed and confirmed with Enter or piped in as a script:
 
 ```bash
 printf 'SET a 1\nGET a\nCOUNT\n' | cargo run -q -p capstone
 ```
 
-`cargo run -p capstone -- --help` prints the command list. The `--` separates Cargo's options from the program's own.
+`cargo run -p capstone -- --help` prints the command list, where `--` separates Cargo's own options from those of the program.
 
 ## Extensions
 
-These are optional. Each one stretches one area of the course.
+The following extensions are optional, and each one stretches one area of the course.
 
 - Add an `INCR <key>` command that adds one to a numeric value. It needs a new error case when the stored text is not a number (module 4).
 - Make `Store` save its data to a file on exit and load it on start, using `std::fs` and a `Result`-based API (modules 4 and 5).
@@ -103,7 +102,7 @@ These are optional. Each one stretches one area of the course.
 
 ## What next
 
-You now know the core of Rust. These are the natural next topics:
+With the core of Rust covered, the natural next topics are the following:
 
 - `serde` for reading and writing JSON and other formats, and `clap` for command-line parsing.
 - `async`/`await` with `tokio` for network services.
@@ -111,7 +110,7 @@ You now know the core of Rust. These are the natural next topics:
 - `unsafe` Rust and foreign function interfaces, for the cases the compiler cannot verify.
 - A real project: a web service with `axum`, or a command-line tool with `clap`.
 
-Read the second half of the Rust Book, and read other people's code. The standard library source is clear and well documented.
+Beyond these topics, the second half of the Rust Book and the code of other projects are good sources of practice. The standard library source is particularly clear and well documented.
 
 ## Further reading
 

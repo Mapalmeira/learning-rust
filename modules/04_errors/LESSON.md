@@ -1,11 +1,10 @@
 # Module 4: Error handling
 
-A program must cope with failures: bad input, missing files, dropped connections. Languages differ a lot in how they report them.
+A program must cope with failures such as bad input, missing files and dropped connections, and languages differ considerably in how they report them.
 
-Python and Java use exceptions. A failure jumps up the call stack until someone catches it, and a function's signature rarely says what can be thrown (Java's checked exceptions try, with mixed success).
-Go returns an `error` next to the value and the caller checks `if err != nil`. That is explicit, but the compiler lets you ignore the error.
-
-Rust takes the explicit route of Go and makes the compiler enforce it. It has no exceptions.
+Python and Java use exceptions: a failure jumps up the call stack until some caller catches it, so a function's signature rarely says what can be thrown (Java's checked exceptions try to, with mixed success).
+Go instead returns an `error` next to the value and the caller checks `if err != nil`, which is explicit but lets the caller ignore the error without any complaint from the compiler.
+Rust follows the explicit approach of Go and has the compiler enforce it; the language has no exceptions.
 
 ## `Result`
 
@@ -18,11 +17,11 @@ enum Result<T, E> {
 }
 ```
 
-You cannot reach the value without handling the error case, and the compiler warns when you drop a `Result` unused. You can handle it with `match`, or with helper methods.
+The value inside an `Ok` cannot be reached without handling the error case, and the compiler warns when a `Result` is dropped unused. The error case is handled with `match` or with helper methods.
 
 ## The `?` operator
 
-Go programmers write `if err != nil { return err }` after every call. Rust folds that into one character. `expression?` unwraps an `Ok`, or returns the `Err` from the current function:
+Go code repeats `if err != nil { return err }` after every call, and Rust folds that pattern into one character: `expression?` unwraps an `Ok`, or returns the `Err` from the current function.
 
 ```rust
 use std::num::ParseIntError;
@@ -39,14 +38,14 @@ fn main() {
 ```
 
 The program prints `Ok(42)` and then `Err(ParseIntError { kind: InvalidDigit })`.
-The `?` operator works only in functions whose return type can carry the error: `Result` for a `Result`, `Option` for an `Option`.
+The `?` operator works only in functions whose return type can carry the error, that is, `Result` when applied to a `Result` and `Option` when applied to an `Option`.
 
 ## Panics
 
-Some failures are bugs rather than expected conditions: an index out of range, an integer overflow in debug mode, a violated invariant.
+Some failures are bugs rather than expected conditions, for example an index out of range, an integer overflow in debug mode or a violated invariant.
 Rust handles these with `panic!`, which stops the thread (and normally the program) with a message.
 
-`unwrap()` and `expect("message")` turn an `Err` or `None` into a panic. They are fine in tests, in examples and when failure is impossible. In real code, prefer `?`, `match` or a default value:
+`unwrap()` and `expect("message")` turn an `Err` or `None` into a panic. They are acceptable in tests, in examples and when failure is impossible, but real code should prefer `?`, `match` or a default value:
 
 ```rust
 fn main() {
@@ -56,15 +55,15 @@ fn main() {
 }
 ```
 
-A good rule: if the caller can reasonably recover, return a `Result`. If the program has a bug, panic.
+A good rule is to return a `Result` when the caller can reasonably recover and to panic when the failure reveals a bug in the program.
 
 ## Custom error types
 
-Real programs combine several kinds of failure. The usual pattern is an enum with one variant per source, and implementations of three traits:
+Real programs combine several kinds of failure, and the usual pattern for representing them is an enum with one variant per source, together with implementations of three traits:
 
 - `Display` produces the message for users,
 - `Error` marks the type as an error (an empty `impl` is enough),
-- `From` converts a lower-level error into yours, which makes `?` convert automatically.
+- `From` converts a lower-level error into the custom one, which makes `?` convert automatically.
 
 ```rust
 use std::error::Error;
@@ -114,14 +113,13 @@ fn main() {
 }
 ```
 
-The two `?` operators have different error types, yet both compile, because each `From` impl tells the compiler how to convert.
-The `#[derive(Debug)]` line is required: `Error` needs `Debug` and `Display`.
+The two `?` operators handle different error types, yet both compile, because each `From` implementation tells the compiler how to convert. The `#[derive(Debug)]` line is required, since the `Error` trait demands both `Debug` and `Display`.
 
-Writing this boilerplate by hand is the best way to learn it. Libraries such as `thiserror` generate it later.
+Writing this boilerplate by hand is the best way to learn it, and libraries such as `thiserror` can generate it once it is familiar.
 
 ## Quick and flexible: `Box<dyn Error>`
 
-For small programs and `main`, you can use `Box<dyn Error>` as the error type. Any error converts into it with `?`:
+Small programs and `main` can use `Box<dyn Error>` as the error type, because any error converts into it with `?`:
 
 ```rust
 use std::error::Error;
@@ -134,7 +132,7 @@ fn main() -> Result<(), Box<dyn Error>> {
 ```
 
 If `main` returns `Err`, the program prints the error and exits with a failure code.
-Use enums for libraries, where callers want to match on the cause, and `Box<dyn Error>` for applications.
+Enums suit libraries, whose callers often want to match on the cause, whereas `Box<dyn Error>` suits applications, which usually only report the error.
 
 ## Further reading
 

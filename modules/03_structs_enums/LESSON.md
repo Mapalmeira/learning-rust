@@ -1,18 +1,16 @@
 # Module 3: Structs, enums and pattern matching
 
-This module is about modelling data. Rust has no classes and no inheritance.
-It has structs for data that belongs together, enums for data that can be one of several shapes, and `match` to take both apart safely.
+This module is about modelling data. Rust has no classes and no inheritance; instead, structs group data that belongs together, enums describe data that can take one of several shapes, and `match` takes both apart safely.
 
 ## Structs and methods
 
-A struct groups named fields, like a Go struct, a Java record or a Python dataclass.
-Methods live in a separate `impl` block. The first parameter says how a method uses the value:
+A struct groups named fields, like a Go struct, a Java record or a Python dataclass. Methods live in a separate `impl` block, and the first parameter of a method says how it uses the value:
 
 - `&self` reads it,
 - `&mut self` changes it,
 - `self` consumes it (module 2 explains why that matters).
 
-A function inside `impl` without `self` is an associated function. It is called with `::`, and by convention `new` creates a value:
+A function inside `impl` without `self` is an associated function; it is called with `::`, and by convention a function named `new` creates a value:
 
 ```rust
 #[derive(Debug)]
@@ -42,14 +40,11 @@ fn main() {
 }
 ```
 
-`#[derive(Debug)]` asks the compiler to write the code behind `{:?}`. You will use `derive` constantly. Module 6 explains how it works.
-
-There are also tuple structs (`struct Meters(f64);`) and unit structs (`struct Marker;`).
+`#[derive(Debug)]` asks the compiler to write the code behind `{:?}`. The attribute `derive` appears constantly in Rust code, and module 6 explains how it works. Besides structs with named fields, Rust has tuple structs (`struct Meters(f64);`) and unit structs (`struct Marker;`).
 
 ## Enums
 
-In Java and Go an enum is a list of named constants. A Rust enum is much more: each variant can carry its own data.
-You may know the idea as a sum type, a tagged union, or a Java sealed interface with record implementations.
+In Java and Go an enum is a list of named constants, whereas a Rust enum lets each variant carry its own data. The same idea is known as a sum type or tagged union, and in Java it corresponds to a sealed interface with record implementations.
 
 ```rust
 enum Message {
@@ -59,12 +54,11 @@ enum Message {
 }
 ```
 
-A value of type `Message` is exactly one of the three variants, and only that variant's data exists.
-This lets you make illegal states impossible to represent. A `Move` never has a stray `text` field to forget to clear.
+A value of type `Message` is exactly one of the three variants, and only that variant's data exists. Illegal states therefore cannot be represented: a `Move` never has a stray `text` field that must be remembered and cleared.
 
 ## `match`
 
-`match` inspects a value and runs the arm whose pattern fits, binding the data on the way:
+The `match` expression inspects a value and runs the arm whose pattern fits, binding the data on the way:
 
 ```rust
 enum Message {
@@ -88,7 +82,7 @@ fn main() {
 }
 ```
 
-The compiler checks that `match` is exhaustive. When you add a variant to an enum later, every `match` that ignores it stops compiling, so the compiler lists the places you must update:
+The compiler checks that every `match` is exhaustive, that is, that it covers all variants. Consequently, when a variant is added to an enum later, every `match` that ignores it stops compiling, and the compiler lists the places that need updating:
 
 ```rust,compile_fail
 enum Light {
@@ -107,7 +101,7 @@ fn main() {
 }
 ```
 
-Patterns can match ranges, add conditions (guards) and ignore values with `_`:
+Patterns can also match ranges, add conditions (called guards) and ignore values with `_`:
 
 ```rust
 fn classify(n: i32) -> &'static str {
@@ -124,7 +118,7 @@ fn main() {
 }
 ```
 
-For a single pattern, `if let` is shorter than `match`, and `let ... else` handles the failing case early:
+When only one pattern matters, `if let` is shorter than `match`, and `let ... else` handles the failing case early:
 
 ```rust
 fn first_char(text: &str) -> char {
@@ -141,8 +135,7 @@ fn main() {
 
 ## `Option`: no `null`
 
-Tony Hoare called the null reference his billion-dollar mistake. In Python, Java and Go any reference or pointer can be `None`/`null`/`nil` and the compiler cannot tell you which.
-Rust has no null. A value that may be missing has the type `Option<T>`, an ordinary enum:
+Tony Hoare called the null reference his billion-dollar mistake: in Python, Java and Go any reference or pointer can be `None`, `null` or `nil`, and the compiler cannot tell which ones are. Rust has no null; a value that may be missing has the type `Option<T>`, an ordinary enum:
 
 ```rust,ignore
 enum Option<T> {
@@ -151,7 +144,7 @@ enum Option<T> {
 }
 ```
 
-You cannot use an `Option<i32>` as an `i32`. The type forces you to deal with the missing case first:
+Because an `Option<i32>` cannot be used as an `i32`, the type forces the missing case to be handled first:
 
 ```rust
 fn main() {
@@ -168,8 +161,7 @@ fn main() {
 }
 ```
 
-`Option` has many helpers. `map` transforms the inside, `unwrap_or` supplies a default, and `is_some` and `is_none` test it.
-The `?` operator, used on an `Option` inside a function that returns `Option`, returns `None` early. Module 4 uses it a lot for `Result`.
+`Option` has many helpers: `map` transforms the inside, `unwrap_or` supplies a default, and `is_some` and `is_none` test it. The `?` operator, used on an `Option` inside a function that returns `Option`, returns `None` early; module 4 uses it extensively with `Result`.
 
 ## Further reading
 

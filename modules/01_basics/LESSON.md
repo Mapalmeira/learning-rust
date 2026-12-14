@@ -1,12 +1,12 @@
 # Module 1: Basics
 
-Rust is compiled to native code like Go, statically typed like Java and Go, and has no garbage collector and no runtime.
+Rust is compiled to native code like Go and statically typed like Java and Go, but it has neither a garbage collector nor a runtime.
 This module covers the everyday syntax: variables, types, functions and control flow.
-Most of it will feel familiar. The differences are small but they set the tone for the rest of the course.
+Most of it is familiar to programmers of those languages, and the few differences, although small, set the tone for the rest of the course.
 
 ## The tools
 
-`cargo` is Rust's build tool and package manager. It plays the role of `go build`, `pip` and `mvn` at once.
+`cargo` is Rust's build tool and package manager, and it covers the roles of `go build`, `pip` and `mvn` at once.
 
 ```bash
 cargo new hello      # create a project
@@ -17,8 +17,8 @@ cargo build --release  # optimized build
 
 ## Variables are immutable by default
 
-In Python and Java a variable can be reassigned unless you say otherwise. Rust reverses that default.
-A binding made with `let` cannot change. Add `mut` to allow it. The reason is readability: when you see a `let` without `mut`, you know the value never changes below that line.
+In Python a variable can always be reassigned, and in Java it can be unless it is declared `final`. Rust reverses that default: a binding made with `let` cannot change unless it is declared with `mut`.
+The reason is readability, since a `let` without `mut` guarantees that the value stays the same for the rest of its scope.
 
 ```rust
 fn main() {
@@ -30,8 +30,7 @@ fn main() {
 }
 ```
 
-The program prints `10 6`. Shadowing creates a fresh variable, so it can even change the type (`let x = x.to_string();`).
-Assigning to an immutable variable is a compile error:
+The program prints `10 6`. Shadowing creates a fresh variable, so it can even change the type (`let x = x.to_string();`), whereas assigning to an immutable variable is a compile error:
 
 ```rust,compile_fail
 fn main() {
@@ -40,18 +39,18 @@ fn main() {
 }
 ```
 
-Constants use `const`, need an explicit type and are evaluated at compile time: `const MAX_USERS: u32 = 100;`.
+Constants are declared with `const`, require an explicit type and are evaluated at compile time: `const MAX_USERS: u32 = 100;`.
 
 ## Types
 
 Rust has these scalar types:
 
-- Signed integers `i8 i16 i32 i64 i128 isize` and unsigned integers `u8 u16 u32 u64 u128 usize`. The default is `i32`. `usize` is the size of a pointer and the type of indexes and lengths.
-- Floats `f32` and `f64` (the default).
+- Signed integers `i8 i16 i32 i64 i128 isize` and unsigned integers `u8 u16 u32 u64 u128 usize`. The default is `i32`, and `usize` has the size of a pointer and is the type of indexes and lengths.
+- Floats `f32` and `f64`, the latter being the default.
 - `bool`, and `char`, which is a four-byte Unicode scalar value written with single quotes.
 
-Compound types are tuples, such as `(i32, f64)`, and fixed-size arrays, such as `[i32; 3]`.
-Growable lists are `Vec<T>`, which module 5 covers.
+Compound types include tuples, such as `(i32, f64)`, and fixed-size arrays, such as `[i32; 3]`.
+Growable lists are provided by `Vec<T>`, which module 5 covers.
 
 ```rust
 fn main() {
@@ -63,7 +62,7 @@ fn main() {
 }
 ```
 
-Destructuring also works in an assignment, which lets you update two variables at once without a temporary. The right side is computed completely before anything is assigned:
+Destructuring also works in an assignment, which updates two variables at once without a temporary because the right side is computed completely before anything is assigned:
 
 ```rust
 fn main() {
@@ -73,11 +72,11 @@ fn main() {
 }
 ```
 
-`{}` prints a value for humans and `{:?}` prints a debugging form. Both work inside `println!`, which is a macro (names ending in `!` are macros).
+Inside `println!`, which is a macro (names ending in `!` are macros), `{}` prints a value in a form meant for humans and `{:?}` prints a debugging form.
 
 ### No implicit conversions
 
-Go also refuses to mix `int` and `int64`, and Rust is just as strict. You choose the conversion explicitly:
+Go refuses to mix `int` and `int64`, and Rust is equally strict, so every conversion between numeric types is written explicitly:
 
 ```rust
 fn main() {
@@ -89,12 +88,12 @@ fn main() {
 }
 ```
 
-Prefer `from` and `try_from` over `as`, because `as` hides data loss.
+`from` and `try_from` are preferable to `as`, because `as` hides data loss.
 
 ### Overflow
 
-In a debug build, `255_u8 + 1` panics. In a release build it wraps around to 0.
-When overflow is possible, say what you want:
+Integer overflow behaves differently by build mode: `255_u8 + 1` panics in a debug build and wraps around to 0 in a release build.
+Code in which overflow is possible should therefore state the intended behaviour through a dedicated method:
 
 ```rust
 fn main() {
@@ -103,13 +102,12 @@ fn main() {
 }
 ```
 
-This prints `None 4 255`: `checked_add` returns `None` on overflow, `wrapping_add` wraps and `saturating_add` stops at the maximum.
+This prints `None 4 255`, because `checked_add` returns `None` on overflow, `wrapping_add` wraps around and `saturating_add` stops at the maximum.
 
 ## Functions and expressions
 
 A function declares the types of its parameters and of its result.
-Rust is an expression-based language: almost everything produces a value, and the last expression of a block is the block's value.
-That is why a function ends without `return` and without a semicolon:
+Rust is an expression-based language, in which almost everything produces a value and the last expression of a block is the value of the block, so a function can end without `return` and without a semicolon:
 
 ```rust
 fn square(n: i32) -> i32 {
@@ -122,8 +120,8 @@ fn main() {
 }
 ```
 
-Notice that `if` is an expression too, which replaces the ternary operator `?:`.
-A semicolon turns an expression into a statement that produces no value, so adding one to the last line is an error:
+Since `if` is an expression too, it replaces the ternary operator `?:`.
+A semicolon turns an expression into a statement that produces no value, so adding one to the last line of the function body is an error:
 
 ```rust,compile_fail
 fn square(n: i32) -> i32 {
@@ -135,11 +133,11 @@ fn main() {
 }
 ```
 
-Use `return` only for early exits.
+The `return` keyword is therefore reserved for early exits.
 
 ## Control flow
 
-`if` conditions need no parentheses and must be a `bool`. Rust has no "truthy" values:
+The condition of an `if` needs no parentheses and must be a `bool`, because Rust has no "truthy" values:
 
 ```rust,compile_fail
 fn main() {
@@ -149,7 +147,7 @@ fn main() {
 }
 ```
 
-There are three loops. `for` iterates over a range or any collection, `while` checks a condition, and `loop` runs until `break`. A `loop` can return a value through `break`:
+Rust has three loops: `for` iterates over a range or any collection, `while` repeats as long as a condition holds, and `loop` runs until a `break`, which can also carry the value of the loop expression:
 
 ```rust
 fn main() {

@@ -1,12 +1,12 @@
 # Module 6: Generics and traits
 
-Code that works for many types needs two tools. Generics let one function or struct handle any type. Traits say what a type must be able to do to qualify.
+Code that works for many types needs two tools: generics, which let one function or struct handle any type, and traits, which state what a type must be able to do to qualify.
 
 ## Generics
 
-A generic function names its type parameters in angle brackets. Java and Go (since 1.18) have the same idea.
-The compiler checks the body once, against the declared bounds, and then generates a specialised copy for every type you use (monomorphization), as C++ templates do.
-Java erases generics at run time, which costs speed and boxes values. Rust generics cost nothing at run time.
+A generic function names its type parameters in angle brackets, as in Java and in Go since version 1.18.
+The compiler checks the body once against the declared bounds and then generates a specialised copy for every concrete type that is used (monomorphization), as C++ templates do.
+Java instead erases generics at run time, which costs speed and boxes values, whereas Rust generics add no run-time cost.
 
 ```rust
 fn pair_max<T: PartialOrd>(a: T, b: T) -> T {
@@ -18,8 +18,8 @@ fn main() {
 }
 ```
 
-The bound `T: PartialOrd` says "any type that supports comparison with `>`". Without it, the body would not compile, because the compiler knows nothing about `T`.
-When bounds get long, move them into a `where` clause:
+The bound `T: PartialOrd` restricts `T` to types that support comparison with `>`; without it the body would not compile, because the compiler knows nothing about `T`.
+When the bounds become long, a `where` clause keeps the signature readable:
 
 ```rust
 use std::fmt::{Debug, Display};
@@ -39,14 +39,11 @@ fn main() {
 
 ## Traits
 
-A trait is a set of methods that a type can implement. It is Rust's counterpart to a Java interface or a Go interface.
-Two differences matter:
+A trait is a set of methods that a type can implement, and it plays the role of a Java interface or a Go interface.
+Two differences from those languages matter. First, a type implements a trait explicitly with `impl Trait for Type`, whereas Go checks the implementation implicitly, by method names.
+Second, a trait can be implemented for a type that the implementing crate did not define, such as `i32` or `Vec<T>`. The orphan rule limits this freedom: either the trait or the type must belong to the current crate, which prevents two libraries from providing conflicting implementations.
 
-- A type implements a trait explicitly with `impl Trait for Type`. Go checks this implicitly, by method names.
-- You can implement your own trait for a type you did not write, such as `i32` or `Vec<T>`.
-  The orphan rule limits this: either the trait or the type must belong to your crate. That keeps two libraries from defining conflicting impls.
-
-A trait can provide default method bodies, which implementors may override:
+A trait can also provide default method bodies, which implementors may override:
 
 ```rust
 trait Speak {
@@ -76,7 +73,7 @@ fn main() {
 }
 ```
 
-The orphan rule in action:
+The orphan rule rejects the following program, because both `Display` and `Vec<i32>` come from the standard library:
 
 ```rust,compile_fail
 use std::fmt;
@@ -92,15 +89,15 @@ fn main() {}
 
 ### Static and dynamic dispatch
 
-`&impl Speak` and `fn f<T: Speak>(x: &T)` are static dispatch. The compiler generates code per type and the call is direct and inlinable.
-`Box<dyn Speak>` is dynamic dispatch through a table of function pointers, like a Java interface call. Use it when one collection must hold values of different types, as in `Vec<Box<dyn Speak>>`.
-Choose static dispatch by default and `dyn` when you need a mixed collection.
+`&impl Speak` and `fn f<T: Speak>(x: &T)` use static dispatch: the compiler generates code for each type, so the call is direct and can be inlined.
+`Box<dyn Speak>` uses dynamic dispatch through a table of function pointers, like a Java interface call, and it is the way to hold values of different types in one collection, as in `Vec<Box<dyn Speak>>`.
+Static dispatch is therefore the default choice, and `dyn` is reserved for mixed collections.
 
-## Traits you will meet everywhere
+## Common standard traits
 
-Many standard behaviours are traits, and `#[derive(...)]` writes the implementation for you when every field supports it:
+Many standard behaviours are traits, and `#[derive(...)]` writes the implementation automatically when every field supports it:
 
-| Trait | What it gives you |
+| Trait | Capability |
 |-------|-------------------|
 | `Debug` | `{:?}` formatting |
 | `Display` | `{}` formatting, written by hand |
@@ -128,7 +125,8 @@ fn main() {
 
 ## Operator overloading
 
-Operators are traits in `std::ops`. Implementing `Add` gives your type the `+` operator, `Mul` gives `*`, and so on. Python has `__add__` and Go has no overloading at all. Each trait names an associated type `Output` for the result.
+Operators are traits in `std::ops`: implementing `Add` gives a type the `+` operator, `Mul` gives `*`, and so on. Each of these traits declares an associated type `Output` for the result.
+Python offers the same capability through methods such as `__add__`, while Go has no operator overloading at all.
 
 ## Further reading
 

@@ -1,15 +1,15 @@
 # Module 5: Collections, iterators and closures
 
-Real programs spend most of their time moving data through lists and maps. This module covers the standard collections and Rust's style of processing them: lazy iterator chains built from closures.
+Real programs spend most of their time moving data through lists and maps. This module covers the standard collections and the Rust style of processing them, which combines closures with lazy iterator chains.
 
 ## The main collections
 
-`Vec<T>` is the growable array, like a Python list or a Java `ArrayList`. `String` is a growable text buffer (module 2).
-`HashMap<K, V>` is the hash map, like a Python dict or a Go map. `BTreeMap<K, V>` keeps its keys sorted. `HashSet<T>` and `BTreeSet<T>` hold unique values.
+`Vec<T>` is the growable array, like a Python list or a Java `ArrayList`, and `String` is a growable text buffer (module 2).
+`HashMap<K, V>` is the hash map, like a Python dict or a Go map, whereas `BTreeMap<K, V>` keeps its keys sorted. `HashSet<T>` and `BTreeSet<T>` hold unique values.
 
-Iteration order of a `HashMap` is unspecified and can change between runs. Use a `BTreeMap` when you need a stable order, as in the exercises.
+The iteration order of a `HashMap` is unspecified and can change between runs, so a `BTreeMap` is the better choice whenever a stable order matters.
 
-The `entry` API is the idiomatic way to update a map. It looks up a key once and lets you insert a default when it is missing:
+The idiomatic way to update a map is the `entry` API, which looks up a key once and inserts a default when the key is missing:
 
 ```rust
 use std::collections::HashMap;
@@ -23,15 +23,13 @@ fn main() {
 }
 ```
 
-Here `scores["ada"]` panics when the key is missing, while `scores.get("alan")` returns an `Option`. This matches Rust's habit: the safe version returns `Option`, the shortcut panics.
+In this example `scores["ada"]` panics when the key is missing, whereas `scores.get("alan")` returns an `Option`. The two forms follow a common Rust convention: the safe version returns an `Option`, and the shortcut panics.
 
 ## Closures
 
-A closure is an anonymous function that can use variables from the place where it is written. The syntax is `|parameters| body`.
-Python has `lambda`, Java has lambdas, Go has function literals.
+A closure is an anonymous function that can use variables from the place where it is written, with the syntax `|parameters| body`. Python has `lambda`, Java has lambdas and Go has function literals.
 
-Rust closures differ in how they capture variables. The compiler picks the weakest way that works: a shared borrow, a mutable borrow, or a move.
-The keyword `move` forces ownership into the closure, which you need when the closure outlives the current function.
+Rust closures differ from these in how they capture variables. The compiler picks the weakest capture that works, which is a shared borrow, a mutable borrow or a move. The keyword `move` forces the closure to take ownership of what it uses, and it is required when the closure outlives the function that created it.
 
 ```rust
 fn main() {
@@ -45,12 +43,11 @@ fn main() {
 }
 ```
 
-Closures implement one or more of three traits, from most to least restrictive for the caller: `Fn` (reads its captures), `FnMut` (changes them) and `FnOnce` (consumes them, so it can run once).
-Functions that accept closures declare which one they need, for example `f: impl Fn(i32) -> i32`.
+Every closure implements one or more of three traits, listed here from the most to the least restrictive for the caller: `Fn` (reads its captures), `FnMut` (changes them) and `FnOnce` (consumes them, so it can run only once). A function that accepts a closure declares which trait it needs, for example `f: impl Fn(i32) -> i32`.
 
 ## Iterators
 
-An iterator produces a sequence of values one at a time. You build a pipeline from three kinds of parts:
+An iterator produces a sequence of values one at a time. A pipeline is built from three kinds of parts:
 
 1. A source: `v.iter()` yields references, `v.iter_mut()` yields mutable references, `v.into_iter()` yields owned values, and ranges such as `0..10` are iterators.
 2. Adapters, which turn one iterator into another: `map`, `filter`, `enumerate`, `zip`, `take`, `skip`, `rev`, `flat_map`.
@@ -67,10 +64,9 @@ fn main() {
 }
 ```
 
-This is the same style as a Python list comprehension or a Java stream. The `**n` appears because `iter()` yields `&i32` and `filter` hands its closure a reference to that item.
-When the type annotations feel noisy, write `collect::<Vec<_>>()` (the "turbofish") and let the compiler fill in the `_`.
+This style resembles a Python list comprehension or a Java stream. The `**n` is needed because `iter()` yields `&i32` and `filter` hands its closure a reference to that item. To avoid long type annotations, `collect::<Vec<_>>()` (the "turbofish") lets the compiler fill in the `_`.
 
-Iterators are lazy. Building a chain does no work. Only a consumer drives it, and only as far as it needs:
+Iterators are lazy: building a chain does no work, and only a consumer drives it, and only as far as it needs:
 
 ```rust
 fn main() {
@@ -83,14 +79,13 @@ fn main() {
 }
 ```
 
-The output shows `computing 1`, `computing 2` and then `[1, 4]`. The compiler turns such chains into loops as fast as hand-written ones, so there is no speed reason to avoid them.
+The output shows `computing 1`, `computing 2` and then `[1, 4]`. Because the compiler turns such chains into loops as fast as hand-written ones, speed is no reason to avoid them.
 
 `collect` builds whatever collection the type says: a `Vec`, a `HashMap`, a `String`, or even a `Result<Vec<_>, _>` that stops at the first error.
 
 ## Sorting
 
-`v.sort()` sorts by the natural order. `v.sort_by(|a, b| ...)` takes a comparison closure that returns an `Ordering`, and `v.sort_by_key(|x| ...)` sorts by a derived key.
-To sort by several criteria, chain them with `Ordering::then_with`. Floats have no total order (because of `NaN`), so `sort` does not work on them: use `sort_by(|a, b| a.total_cmp(b))`.
+`v.sort()` sorts by the natural order, `v.sort_by(|a, b| ...)` takes a comparison closure that returns an `Ordering`, and `v.sort_by_key(|x| ...)` sorts by a derived key. Several criteria are combined by chaining them with `Ordering::then_with`. Floats have no total order because of `NaN`, so `sort` does not accept them, and `sort_by(|a, b| a.total_cmp(b))` is used instead.
 
 ## Further reading
 
