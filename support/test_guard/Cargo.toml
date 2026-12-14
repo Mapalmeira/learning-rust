@@ -3,3 +3,6 @@ name = "test_guard"
 version.workspace = true
 edition.workspace = true
 publish.workspace = true
+
+[dependencies]
+test_guard_macros = { path = "../test_guard_macros" }

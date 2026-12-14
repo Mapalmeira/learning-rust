@@ -68,6 +68,13 @@ dependencies = [
 [[package]]
 name = "test_guard"
 version = "0.1.0"
+dependencies = [
+ "test_guard_macros",
+]
+
+[[package]]
+name = "test_guard_macros"
+version = "0.1.0"
 
 [[package]]
 name = "traits"

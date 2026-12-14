@@ -7,7 +7,13 @@
 //!   fails and the process stops with a message instead of exhausting the machine.
 //! - [`bounded`] runs one call with a time limit and turns an endless loop into a test failure.
 //!
+//! - [`test`] is `#[test]` with the time limit of [`bounded`] around the whole test body.
+//!
 //! Only the test builds of the modules depend on this crate.
+
+extern crate self as test_guard;
+
+pub use test_guard_macros::test;
 
 use std::alloc::{GlobalAlloc, Layout, System};
 use std::io::Write;
@@ -119,7 +125,7 @@ static TEST_ALLOCATOR: CappedAlloc = CappedAlloc::new(64 << 20);
 
 #[cfg(test)]
 mod tests {
-    use super::*;
+    use super::bounded;
 
     #[test]
     fn bounded_returns_the_result() {
