@@ -5,39 +5,73 @@ version = 4
 [[package]]
 name = "basics"
 version = "0.1.0"
+dependencies = [
+ "test_guard",
+]
 
 [[package]]
 name = "capstone"
 version = "0.1.0"
+dependencies = [
+ "test_guard",
+]
 
 [[package]]
 name = "collections"
 version = "0.1.0"
+dependencies = [
+ "test_guard",
+]
 
 [[package]]
 name = "concurrency"
 version = "0.1.0"
+dependencies = [
+ "test_guard",
+]
 
 [[package]]
 name = "errors"
 version = "0.1.0"
+dependencies = [
+ "test_guard",
+]
 
 [[package]]
 name = "lifetimes"
 version = "0.1.0"
+dependencies = [
+ "test_guard",
+]
 
 [[package]]
 name = "ownership"
 version = "0.1.0"
+dependencies = [
+ "test_guard",
+]
 
 [[package]]
 name = "smart_pointers"
 version = "0.1.0"
+dependencies = [
+ "test_guard",
+]
 
 [[package]]
 name = "structs_enums"
+version = "0.1.0"
+dependencies = [
+ "test_guard",
+]
+
+[[package]]
+name = "test_guard"
 version = "0.1.0"
 
 [[package]]
 name = "traits"
 version = "0.1.0"
+dependencies = [
+ "test_guard",
+]
